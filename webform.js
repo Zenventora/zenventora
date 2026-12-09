@@ -30,6 +30,15 @@
     const value = typeof field.value === "string" ? field.value.trim() : "";
     let message = "";
 
+    if (field.name === "webinar_date") {
+      const date = value ? new Date(value + "T00:00:00") : null;
+      if (!value) message = "Please choose your preferred Sunday.";
+      else if (!date || Number.isNaN(date.getTime()) || date.getDay() !== 0) message = "Webinar bookings are available only on Sundays.";
+      else if (field.min && value < field.min) message = "Please choose an upcoming Sunday.";
+      setError(field, message);
+      return !message;
+    }
+
     if (field.type === "checkbox") {
       if (field.required && !field.checked) message = "Please agree to the privacy notice before submitting.";
       setError(field, message);
@@ -111,6 +120,12 @@
       }
 
       const data = Object.fromEntries(new FormData(form).entries());
+      if (form.dataset.webinarRegistration === "true") {
+        const selectedSunday = data.webinar_date;
+        delete data.webinar_date;
+        const slotDetails = "Webinar preferred slot: " + selectedSunday + " (Sunday, 4:00 PM–5:00 PM IST). Availability must be checked by ZenVentora before payment QR is sent.";
+        data.message = [slotDetails, data.message].filter(Boolean).join("\\n\\n");
+      }
       data.form_type = form.dataset.formType;
       data.privacy_consent = form.querySelector('[name="privacy_consent"]')?.checked === true;
       data.source_page = window.location.href;
