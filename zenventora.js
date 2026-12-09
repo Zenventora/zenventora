@@ -335,3 +335,33 @@ function init() {
     else updateCtas(null);
   });
 }
+
+
+// Add the Webinars destination consistently to the existing shared site header/footer.
+// This is intentionally limited to navigation links; it does not alter page content or layouts.
+function installWebinarsNavigation() {
+  const path = window.location.pathname;
+  const webinarHref = path.startsWith("/webinars") ? "/webinars/" : "/webinars/";
+  document.querySelectorAll("[data-nav-menu]").forEach(menu => {
+    if (menu.querySelector('a[data-global-webinars-link]')) return;
+    const link = document.createElement("a");
+    link.href = webinarHref;
+    link.textContent = "Webinars";
+    link.dataset.globalWebinarsLink = "true";
+    if (path.startsWith("/webinars")) { link.classList.add("active"); link.setAttribute("aria-current", "page"); }
+    const account = menu.querySelector("[data-account-actions]");
+    if (account) menu.insertBefore(link, account); else menu.appendChild(link);
+  });
+  document.querySelectorAll(".site-footer .footer-grid").forEach(grid => {
+    if (grid.querySelector('a[data-global-webinars-link]')) return;
+    const quickLinks = [...grid.children].find(col => col.querySelector("h3") && /quick links|services|website|online solutions|e-menu|webinars/i.test(col.querySelector("h3").textContent));
+    const target = quickLinks || grid.children[1] || grid;
+    const link = document.createElement("a");
+    link.href = "/webinars/";
+    link.textContent = "Webinars";
+    link.dataset.globalWebinarsLink = "true";
+    target.appendChild(link);
+  });
+}
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", installWebinarsNavigation, { once: true });
+else installWebinarsNavigation();
