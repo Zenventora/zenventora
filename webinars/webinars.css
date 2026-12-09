@@ -103,3 +103,29 @@
   font-size:.82rem;
   line-height:1.55;
 }
+
+
+/* Webinar directory alignment: centre sparse card rows and align FAQ content with its heading. */
+.webinars-page .webinar-cards {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 420px));
+  justify-content: center;
+  align-items: stretch;
+}
+.webinars-page .webinar-card {
+  width: 100%;
+  min-width: 0;
+}
+.webinars-page .webinar-faq-list {
+  width: min(850px, 100%);
+  max-width: 850px;
+  margin: 0;
+}
+@media (max-width: 760px) {
+  .webinars-page .webinar-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .webinars-page .webinar-faq-list {
+    width: 100%;
+    max-width: none;
+  }
+}
