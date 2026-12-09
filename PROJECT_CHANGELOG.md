@@ -90,3 +90,19 @@ The complete historical chat transcript has not yet been supplied in this worksp
 - **Commit:** Pending.
 - **Deployment:** Not verified.
 - **Open issues / follow-up:** Run a real registration on the deployed page from iPhone Safari and confirm the existing Online Solutions endpoint stores the webinar title/ID. Confirm the live Render deployment after GitHub push.
+
+
+### 2026-12-09 — Restore Website Enquiry form submission handler
+
+- **Reason / request:** A repository-wide form audit found that the Website Enquiry page contained a `data-webform` form and loaded the shared form CSS, but did not load the shared `webform.js` submit/validation handler.
+- **Files and pages affected:** Updated `website/enquiry.html` to load the existing shared `webform.js` handler.
+- **Before → after:** Website Enquiry form markup was present but the shared JavaScript handler was absent; it now uses the same shared validation and secure submission flow as Online Solutions Enquiry, Contact, Partner With Us and eMenu Demo Request.
+- **Design / brand impact:** No visual design, branding, typography, layout or content changes.
+- **User journey impact:** Restores client-side validation, duplicate-submit protection, submit status, and POST to the existing enquiry endpoint using the page's existing `data-form-type="website"`. No endpoint or backend behavior was changed.
+- **SEO checks:** No metadata, canonical, schema, sitemap or content changes.
+- **AEO checks:** No content changes.
+- **Technical checks:** Static audit checked the website's dedicated enquiry pages, contact, partnership and eMenu demo forms. All those pages now reference the shared handler. Account signup pages are separate authentication flows and intentionally do not use `webform.js`.
+- **Verification performed and result:** Confirmed the missing script in the source and added the same shared handler used by the other forms. A live submission test could not be performed; Supabase project access denied inspection of the Edge Function in this session.
+- **Commit:** `622874e19b7bfcbdb85c67e8eda2b67cf1235c14`.
+- **Deployment:** Not verified.
+- **Open issues / follow-up:** Test the Website Enquiry form on the deployed site and confirm the backend accepts the current `website` form type.
