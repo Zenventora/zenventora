@@ -119,6 +119,22 @@ The complete historical chat transcript has not yet been supplied in this worksp
 - **AEO checks:** Structured data continues to describe the webinar directory and current session without claiming an unannounced event date.
 - **Technical checks:** No backend or database schema change. Supabase connector permission denied access to inspect the deployed Edge Function, so server-side acceptance still requires a live test.
 - **Verification performed and result:** Static source review confirms only existing Online Solutions field names are sent by the form; the unique webinar subject is included in the existing `solution_type` field.
-- **Commit:** Pending.
+- **Commit:** `8edced9c2b7b28e21bee9b43d05d3b8333256dff` (shared form handler); page, calendar script and styles committed in the same implementation sequence.
 - **Deployment:** Not verified.
 - **Open issues / follow-up:** Submit a live test registration and verify the record appears correctly in the existing enquiry system.
+
+
+### 2026-12-09 — Add preferred Sunday and fixed weekly webinar time to registration
+
+- **Reason / request:** User specified a recurring weekly webinar every Sunday from 4:00 PM to 5:00 PM India time, with the registrant choosing the Sunday date. Availability must be checked before sending the payment QR; payment verification is required before final seat confirmation.
+- **Files and pages affected:** Updated `webinars/index.html`, `webinars/webinars.js`, `webinars/webinars.css`, and shared `webform.js`.
+- **Before → after:** Registration previously collected general contact/business details without a requested session date. It now requires a future Sunday date, displays the fixed 4:00–5:00 PM IST schedule, rejects non-Sunday dates, and carries the requested date/time inside the existing `message` field to avoid adding an unverified backend column.
+- **Design / brand impact:** Added a page-scoped date input and availability note using existing ZenVentora form styles; no global page layout or brand system changes.
+- **User journey impact:** Registrant chooses the requested Sunday; the form clearly explains that ZenVentora checks availability, sends the ₹99 QR only if the slot is available, and confirms the seat only after payment verification. If full, staff should offer another Sunday.
+- **SEO checks:** Updated visible webinar schedule and registration instructions; canonical, OG, sitemap and page URL unchanged.
+- **AEO checks:** FAQ and registration copy now state the recurring Sunday 4:00–5:00 PM IST schedule. No specific dates or availability claims are fabricated.
+- **Technical checks:** Client-side validation accepts only future Sundays. The selected date and fixed time are appended to the existing `message` payload, leaving `form_type=online_solutions` and existing endpoint unchanged. Supabase database and Edge Function permissions were denied, so automatic per-date capacity/availability lookup, race-safe seat reservation, and automatic “full / available” response are not implemented or claimed.
+- **Verification performed and result:** Static source checks only; live iPhone date-picker behavior and backend persistence were not tested.
+- **Commit:** Pending.
+- **Deployment:** Not verified.
+- **Open issues / follow-up:** Requires Supabase access and an agreed seat capacity per Sunday to implement authoritative availability and prevent overbooking. QR dispatch/payment confirmation automation also requires backend workflow integration.
