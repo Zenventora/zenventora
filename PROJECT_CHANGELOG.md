@@ -71,6 +71,22 @@ The complete historical chat transcript has not yet been supplied in this worksp
 - **AEO checks:** Added concise session summary, clear topic list, registration steps, FAQ answers and a dedicated llms.txt section. No unprovided date/time or joining link was invented.
 - **Technical checks:** Added keyboard-dismissable modal, Escape handling, focus return/trap, browser history support, query-string deep linking, reduced-motion styling and responsive layouts. Existing webform backend only accepts the established Online Solutions workflow; automatic QR dispatch and payment verification remain manual/operational and are not claimed as automated.
 - **Verification performed and result:** Source structure and existing form handler were inspected before implementation. Static source checks only; live browser/mobile submission, backend persistence, email delivery, QR dispatch and deployment are not verified in this commit.
-- **Commit:** Pending.
+- **Commit:** See commit history for the associated implementation commits; changelog entry recorded in the same change sequence.
 - **Deployment:** Not verified.
 - **Open issues / follow-up:** Add future sessions as additional card/modal data entries with unique IDs; configure automated QR dispatch/payment status only after the operational process and backend fields are agreed.
+
+
+### 2026-12-09 — Fix webinar consent layout and harden shared enquiry form consent rows
+
+- **Reason / request:** Mobile screenshot showed the privacy-consent sentence collapsing into a narrow vertical strip at the far right of the webinar registration form, making the form look broken and difficult to submit.
+- **Files and pages affected:** Updated `webinars/index.html`, `webinars/webinars.css`, and shared `webform.css`.
+- **Before → after:** Webinar page did not load the shared `webform.css`; its modal form inherited incomplete generic styles. It now loads the same shared form stylesheet as the existing enquiry pages. The webinar form uses a single full-width column, an explicit horizontal checkbox/text row, flexible text width, and a stacked details/form modal below tablet width.
+- **Design / brand impact:** Kept existing ZenVentora colours, typography, buttons and form component styles. Added scoped webinar modal overrides and a shared consent-row hardening rule for existing forms; no page-specific branding or unrelated sections were redesigned.
+- **User journey impact:** Consent text now has a flexible readable column next to the checkbox. Modal body scrolling is locked while open, form content is width-constrained, and the existing Online Solutions form handler and endpoint are unchanged.
+- **SEO checks:** No page URL or content changed. Existing canonical, metadata, structured data, sitemap and llms.txt entries are preserved.
+- **AEO checks:** No content or entity claims changed.
+- **Technical checks:** Source-level audit confirmed the other dedicated forms already load `webform.css` (`online-solutions/enquiry.html`, `website/enquiry.html`, `contact.html`, `partner-with-us.html`, and `emenu/request-demo.html`). Shared checkbox/text flex sizing is hardened across those forms. Supabase Edge Function permissions prevented inspection of the live endpoint schema, so backend acceptance of additional webinar context fields is not independently verified.
+- **Verification performed and result:** Verified the missing shared stylesheet reference and CSS cascade at source level; checked that all five existing enquiry/demo pages reference the shared form stylesheet. No live iPhone Safari or real submission test was available in this session.
+- **Commit:** Pending.
+- **Deployment:** Not verified.
+- **Open issues / follow-up:** Run a real registration on the deployed page from iPhone Safari and confirm the existing Online Solutions endpoint stores the webinar title/ID. Confirm the live Render deployment after GitHub push.
