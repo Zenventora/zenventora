@@ -138,3 +138,19 @@ The complete historical chat transcript has not yet been supplied in this worksp
 - **Commit:** `3d1d70256ab8b5a75b7814d0c4bf669ad04155ea` (message formatting follow-up).
 - **Deployment:** Not verified.
 - **Open issues / follow-up:** Requires Supabase access and an agreed seat capacity per Sunday to implement authoritative availability and prevent overbooking. QR dispatch/payment confirmation automation also requires backend workflow integration.
+
+
+### 2026-12-09 — Correct webinar card and FAQ section alignment
+
+- **Reason / request:** User screenshots showed the single webinar card sitting at the far left of a three-column grid with excessive empty space, and the FAQ list centred independently of its left-aligned section heading.
+- **Files and pages affected:** Updated `webinars/webinars.css` only.
+- **Before → after:** Webinar cards now use responsive auto-fit columns with a capped card width and centred row alignment, so one card is centred and multiple cards form balanced centred rows. FAQ list now starts on the same content alignment line as its heading while retaining a readable maximum width.
+- **Design / brand impact:** Kept existing typography, colours, card visuals, spacing language and components. Scoped all overrides to `.webinars-page`; no global styles or other page layouts changed.
+- **User journey impact:** Card action and FAQ interactions unchanged; only section alignment corrected.
+- **SEO checks:** No content, URL, metadata, canonical, sitemap or structured-data changes.
+- **AEO checks:** No content or schema changes.
+- **Technical checks:** Responsive CSS includes a single-column mobile fallback and preserves auto-fit behavior as more webinar cards are added.
+- **Verification performed and result:** Reviewed both supplied 2048px screenshots and the existing webinar CSS. Source-level CSS change committed; browser rendering at the screenshot viewport sizes has not been run in this session.
+- **Commit:** `486658683a75e745e2ec81170da83ebe29679c80`.
+- **Deployment:** Not verified.
+- **Open issues / follow-up:** Verify the live desktop and mobile render after deployment.
