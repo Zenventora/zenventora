@@ -184,3 +184,19 @@ The complete historical chat transcript has not yet been supplied in this worksp
 - **Commit:** `4600f6ee0e9e44cd1eedfe49017eae5469073784` (page cache-bust update; footer CSS committed in the same change sequence).
 - **Deployment:** Not verified.
 - **Open issues / follow-up:** Confirm rendered icon row at desktop, tablet and mobile widths after deployment.
+
+
+### 2026-12-09 — Match webinar FAQ and session directory alignment to established site pattern
+
+- **Reason / request:** User asked for the Webinar FAQ accordion to follow the same visual pattern as the other ZenVentora pages and requested the upcoming-session/card section to look more balanced and intentional.
+- **Files and pages affected:** Updated `webinars/webinars.css` only; all selectors are scoped to `.webinars-page`.
+- **Before → after:** FAQ rows previously appeared as plain divider-only lines with a narrower, independently positioned list. They now use the established Online Solutions FAQ treatment: centered section heading, full-width (max 1076px) white accordion cards, subtle border/shadow, rounded corners, teal plus/minus indicator, consistent spacing and mobile padding. The upcoming webinar section heading and supporting text now form a centered stack above a centered responsive card grid; the card width is capped for a balanced single-card state and future multi-card rows.
+- **Design / brand impact:** Reuses existing ZenVentora ink/teal/muted palette, typography, radius and shadow language from the existing FAQ design. No global CSS or unrelated pages changed.
+- **User journey impact:** FAQ open/close behavior, webinar card actions, direct modal links and registration flow are unchanged.
+- **SEO checks:** No page copy, URL, metadata, canonical, sitemap, OG or structured-data changes.
+- **AEO checks:** No FAQ content or schema claims changed.
+- **Technical checks:** Scoped responsive CSS only; no JavaScript or form behavior changed.
+- **Verification performed and result:** Compared the existing Online Solutions FAQ CSS with the Webinar FAQ markup and reviewed the supplied 2048×975 screenshot. Source-level styling updated; live browser visual regression testing remains pending.
+- **Commit:** `3443ec2b486c20b200f22235def2ad8f3327306e`.
+- **Deployment:** Not verified.
+- **Open issues / follow-up:** Verify deployed desktop/mobile rendering after the site rebuild.
