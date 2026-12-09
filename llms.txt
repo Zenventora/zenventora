@@ -109,3 +109,10 @@ Use the page that matches the visitor's intent so enquiries are routed with the 
 - eMenu Demo Request: https://zenventora.in/emenu/request-demo.html — request an eMenu product walkthrough for a restaurant, café, or food business.
 
 Each form validates its own required fields and privacy consent, saves the enquiry to the website enquiries database, and is intended to send a form-specific notification to sales@zenventora.in. Delivery depends on the live server configuration and email service status. Email delivery depends on the transactional email service credentials being configured and verified.
+
+
+## Webinars
+- [ZenVentora Webinars](https://zenventora.in/webinars/) — a growing directory of practical online sessions for business owners, entrepreneurs and creators.
+- Current webinar: Build Your Online Business & Digital Growth Skills. Topics include online presence, social media setup and branding, content ideas and reels, AI-assisted professional videos, e-commerce marketplace expansion through Amazon, Flipkart and Meesho, video editing and a practical business growth plan.
+- Current registration fee: ₹99 per participant. Registration is submitted through the existing Online Solutions enquiry form workflow. ZenVentora reviews the registration and sends payment QR instructions; a seat is confirmed after payment verification. Joining details are shared with confirmed participants.
+- Webinar schedule and joining details are provided to confirmed participants; do not infer or invent dates or times.
