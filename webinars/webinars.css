@@ -10,3 +10,65 @@
 @media(max-width:760px){.webinars-page .nav.container{width:calc(100% - 36px);min-height:74px;padding-block:12px;gap:12px}.webinars-page .brand-logo{width:min(148px,39vw);max-width:min(148px,39vw)}.webinar-hero{padding:50px 0 42px}.webinar-hero-grid{grid-template-columns:1fr}.webinar-hero-art{max-width:620px;margin:0 auto}.webinar-hero h1{font-size:2.55rem}.webinar-intro{padding-top:44px}.webinar-section-heading{display:block}.webinar-section-heading>p{margin-top:8px}.webinar-cards{grid-template-columns:1fr}.webinar-card-body>p{min-height:0}.webinar-steps{grid-template-columns:1fr 1fr}.webinar-bottom-cta .container{display:block}.webinar-bottom-cta .btn{margin-top:22px}.webinar-modal{padding:10px}.webinar-modal-panel{max-height:96vh;border-radius:16px}.webinar-modal-details,.webinar-modal-form-wrap{padding:28px 20px}.webinar-modal-details h2{font-size:1.65rem}.webinar-registration-form{grid-template-columns:1fr}.webinar-registration-form .webform-field--full{grid-column:1}.webinars-page .footer-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:420px){.webinar-steps{grid-template-columns:1fr}.webinar-card-bottom{align-items:flex-start;flex-direction:column}.webinar-card-bottom .btn{width:100%;justify-content:center}.webinar-hero h1{font-size:2.2rem}}
 @media(prefers-reduced-motion:reduce){.webinar-card{transition:none}.webinar-card:hover{transform:none}}
+
+
+/* Mobile-first registration form hardening: prevent narrow consent text columns. */
+.webinars-page .webinar-modal-open { overflow: hidden; }
+.webinars-page .webinar-modal-content { min-width: 0; }
+.webinars-page .webinar-modal-details,
+.webinars-page .webinar-modal-form-wrap,
+.webinars-page .webinar-registration-form,
+.webinars-page .webinar-registration-form .webform-field { min-width: 0; }
+.webinars-page .webinar-registration-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) !important;
+  width: 100%;
+  min-width: 0;
+}
+.webinars-page .webinar-registration-form .webform-field--full { grid-column: 1 / -1; }
+.webinars-page .webinar-registration-form .webform-consent {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: flex-start !important;
+  justify-content: flex-start !important;
+  gap: 12px !important;
+  width: 100% !important;
+  max-width: 100%;
+  min-width: 0;
+  white-space: normal !important;
+}
+.webinars-page .webinar-registration-form .webform-consent input[type="checkbox"] {
+  display: block;
+  flex: 0 0 20px !important;
+  width: 20px !important;
+  min-width: 20px !important;
+  height: 20px !important;
+  min-height: 20px !important;
+  margin: 3px 0 0 !important;
+}
+.webinars-page .webinar-registration-form .webform-consent span {
+  display: block !important;
+  flex: 1 1 auto !important;
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: 100%;
+  white-space: normal !important;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+.webinars-page .webinar-registration-form .webform-field--full,
+.webinars-page .webinar-registration-form .webform-status,
+.webinars-page .webinar-registration-form .webform-submit,
+.webinars-page .webinar-registration-form .webinar-secure-note { width: 100%; min-width: 0; }
+.webinars-page .webinar-registration-form .webform-phone { grid-template-columns: minmax(104px, .42fr) minmax(0, 1fr); }
+.webinars-page .webinar-modal-panel { width: min(900px, 100%); }
+@media (max-width: 900px) {
+  .webinars-page .webinar-modal-content { grid-template-columns: minmax(0, 1fr); }
+  .webinars-page .webinar-modal-details { padding: 30px 24px; }
+  .webinars-page .webinar-modal-form-wrap { padding: 30px 24px; }
+}
+@media (max-width: 420px) {
+  .webinars-page .webinar-registration-form .webform-consent { gap: 10px !important; }
+  .webinars-page .webinar-modal-details,
+  .webinars-page .webinar-modal-form-wrap { padding-inline: 18px; }
+}
