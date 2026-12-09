@@ -124,7 +124,7 @@
         const selectedSunday = data.webinar_date;
         delete data.webinar_date;
         const slotDetails = "Webinar preferred slot: " + selectedSunday + " (Sunday, 4:00 PM–5:00 PM IST). Availability must be checked by ZenVentora before payment QR is sent.";
-        data.message = [slotDetails, data.message].filter(Boolean).join("\\n\\n");
+        data.message = [slotDetails, data.message].filter(Boolean).join("\n\n");
       }
       data.form_type = form.dataset.formType;
       data.privacy_consent = form.querySelector('[name="privacy_consent"]')?.checked === true;
