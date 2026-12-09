@@ -135,6 +135,6 @@ The complete historical chat transcript has not yet been supplied in this worksp
 - **AEO checks:** FAQ and registration copy now state the recurring Sunday 4:00–5:00 PM IST schedule. No specific dates or availability claims are fabricated.
 - **Technical checks:** Client-side validation accepts only future Sundays. The selected date and fixed time are appended to the existing `message` payload, leaving `form_type=online_solutions` and existing endpoint unchanged. Supabase database and Edge Function permissions were denied, so automatic per-date capacity/availability lookup, race-safe seat reservation, and automatic “full / available” response are not implemented or claimed.
 - **Verification performed and result:** Static source checks only; live iPhone date-picker behavior and backend persistence were not tested.
-- **Commit:** Pending.
+- **Commit:** `3d1d70256ab8b5a75b7814d0c4bf669ad04155ea` (message formatting follow-up).
 - **Deployment:** Not verified.
 - **Open issues / follow-up:** Requires Supabase access and an agreed seat capacity per Sunday to implement authoritative availability and prevent overbooking. QR dispatch/payment confirmation automation also requires backend workflow integration.
