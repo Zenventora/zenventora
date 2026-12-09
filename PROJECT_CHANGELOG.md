@@ -87,7 +87,7 @@ The complete historical chat transcript has not yet been supplied in this worksp
 - **AEO checks:** No content or entity claims changed.
 - **Technical checks:** Source-level audit confirmed the other dedicated forms already load `webform.css` (`online-solutions/enquiry.html`, `website/enquiry.html`, `contact.html`, `partner-with-us.html`, and `emenu/request-demo.html`). Shared checkbox/text flex sizing is hardened across those forms. Supabase Edge Function permissions prevented inspection of the live endpoint schema, so backend acceptance of additional webinar context fields is not independently verified.
 - **Verification performed and result:** Verified the missing shared stylesheet reference and CSS cascade at source level; checked that all five existing enquiry/demo pages reference the shared form stylesheet. No live iPhone Safari or real submission test was available in this session.
-- **Commit:** Pending.
+- **Commit:** `d579b4286e2c227ab5a99e60c4aac324b6f4ca02`.
 - **Deployment:** Not verified.
 - **Open issues / follow-up:** Run a real registration on the deployed page from iPhone Safari and confirm the existing Online Solutions endpoint stores the webinar title/ID. Confirm the live Render deployment after GitHub push.
 
@@ -106,3 +106,19 @@ The complete historical chat transcript has not yet been supplied in this worksp
 - **Commit:** `622874e19b7bfcbdb85c67e8eda2b67cf1235c14`.
 - **Deployment:** Not verified.
 - **Open issues / follow-up:** Test the Website Enquiry form on the deployed site and confirm the backend accepts the current `website` form type.
+
+
+### 2026-12-09 — Keep webinar registration payload within the existing Online Solutions form schema
+
+- **Reason / request:** The user specifically requested the existing Online Solutions form and submission flow, with a webinar-specific subject to distinguish the enquiry.
+- **Files and pages affected:** Updated `webinars/index.html`.
+- **Before → after:** Removed additional webinar-specific hidden payload fields whose backend column support could not be verified. The webinar identity is now carried through the existing `solution_type` field, which is part of the Online Solutions form, while `form_type=online_solutions` remains unchanged.
+- **Design / brand impact:** No visual changes.
+- **User journey impact:** The existing form fields, validation and endpoint remain the same; the selected enquiry subject clearly identifies this specific webinar.
+- **SEO checks:** Replaced incomplete Event structured data (no published session date/time exists yet) with CollectionPage + ItemList + CreativeWork markup. No invented schedule data is present.
+- **AEO checks:** Structured data continues to describe the webinar directory and current session without claiming an unannounced event date.
+- **Technical checks:** No backend or database schema change. Supabase connector permission denied access to inspect the deployed Edge Function, so server-side acceptance still requires a live test.
+- **Verification performed and result:** Static source review confirms only existing Online Solutions field names are sent by the form; the unique webinar subject is included in the existing `solution_type` field.
+- **Commit:** Pending.
+- **Deployment:** Not verified.
+- **Open issues / follow-up:** Submit a live test registration and verify the record appears correctly in the existing enquiry system.
