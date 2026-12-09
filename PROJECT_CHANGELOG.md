@@ -200,3 +200,19 @@ The complete historical chat transcript has not yet been supplied in this worksp
 - **Commit:** `3443ec2b486c20b200f22235def2ad8f3327306e`.
 - **Deployment:** Not verified.
 - **Open issues / follow-up:** Verify deployed desktop/mobile rendering after the site rebuild.
+
+
+### 2026-12-09 — Keep webinar required markers inline with field labels
+
+- **Reason / request:** User screenshots showed the required red asterisk wrapping onto a separate line below labels (for example, “Full name”), unlike the unified form-label treatment on other ZenVentora pages.
+- **Files and pages affected:** Updated `webinars/webinars.css` only; scoped to the Webinar registration form.
+- **Before → after:** Required markers now remain inline beside their label text on the same baseline, while longer label text can still wrap naturally within the available field width.
+- **Design / brand impact:** Matches the shared webform label typography, spacing and red required-marker treatment; no shared form stylesheet or other page was changed.
+- **User journey impact:** No field names, validation, form submission, or registration behavior changed.
+- **SEO checks:** No content, metadata, URL, sitemap or structured-data changes.
+- **AEO checks:** No content or FAQ changes.
+- **Technical checks:** CSS-only, page-scoped change.
+- **Verification performed and result:** Compared both supplied screenshots and inspected the shared `webform.css` label/required-marker rules plus the Webinar form markup. Source-level correction committed; live browser rendering still needs deployment verification.
+- **Commit:** `b888f56e7120ea7ef6fe60224546e1b33fc11172`.
+- **Deployment:** Not verified.
+- **Open issues / follow-up:** Confirm the label/asterisk alignment on the deployed Webinar modal at desktop and narrow mobile widths.
