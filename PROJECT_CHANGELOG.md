@@ -58,3 +58,19 @@ For every future change, append an entry with:
 ## Full audit status
 
 The complete historical chat transcript has not yet been supplied in this workspace. This baseline is intentionally limited to recovered project notes, the currently inspected repository inventory, and the available sitemap note. It is not a claim that every historical decision or every live page has already been audited. Update this section after a complete source-by-source website audit and after the old chat export is reviewed.
+
+
+### 2026-12-09 — Add scalable Webinars section and registration experience
+
+- **Reason / request:** Add a dedicated multi-webinar directory with shared ZenVentora header/footer navigation, a detail-and-registration modal, deep links that open the selected webinar modal, and a ₹99 registration journey.
+- **Files and pages affected:** Added `webinars/index.html`, `webinars/webinars.css`, `webinars/webinars.js`, and `assets/webinars/webinar-growth-visual.svg`; updated `zenventora.js`, `sitemap.xml`, and `llms.txt`.
+- **Before → after:** No dedicated webinar destination; now `/webinars/` contains a webinar directory with a latest session card and a reusable ID-based modal pattern. Direct URL `/webinars/?webinar=online-business-growth` opens the matching details and registration panel.
+- **Design / brand impact:** Reuses the existing Inter typography, ZenVentora logo, shared header/footer visual system, global navigation script and base stylesheet. Added page-scoped CSS only; no global stylesheet or existing page layout was redesigned.
+- **User journey impact:** Added Webinars to the shared navigation and footer through the existing shared account/site script. Registration reuses the existing Online Solutions form markup, validation and Supabase submission endpoint with `form_type=online_solutions`, plus webinar ID/title context. The registration page explains that QR details are sent after review and confirmation follows payment verification.
+- **SEO checks:** Added title, description, keywords, canonical, hreflang, OG/Twitter metadata, crawlable page content and CollectionPage/ItemList/Event JSON-LD. Added the directory URL to sitemap.
+- **AEO checks:** Added concise session summary, clear topic list, registration steps, FAQ answers and a dedicated llms.txt section. No unprovided date/time or joining link was invented.
+- **Technical checks:** Added keyboard-dismissable modal, Escape handling, focus return/trap, browser history support, query-string deep linking, reduced-motion styling and responsive layouts. Existing webform backend only accepts the established Online Solutions workflow; automatic QR dispatch and payment verification remain manual/operational and are not claimed as automated.
+- **Verification performed and result:** Source structure and existing form handler were inspected before implementation. Static source checks only; live browser/mobile submission, backend persistence, email delivery, QR dispatch and deployment are not verified in this commit.
+- **Commit:** Pending.
+- **Deployment:** Not verified.
+- **Open issues / follow-up:** Add future sessions as additional card/modal data entries with unique IDs; configure automated QR dispatch/payment status only after the operational process and backend fields are agreed.
