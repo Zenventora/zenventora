@@ -2,6 +2,20 @@
   const modal = document.getElementById("webinar-modal");
   if (!modal) return;
   const openers = document.querySelectorAll("[data-open-webinar]");
+  const dateInput = document.getElementById("webinar_date");
+  if (dateInput) {
+    const today = new Date();
+    const daysUntilSunday = (7 - today.getDay()) % 7 || 7;
+    const nextSunday = new Date(today.getFullYear(), today.getMonth(), today.getDate() + daysUntilSunday);
+    const localDate = [nextSunday.getFullYear(), String(nextSunday.getMonth() + 1).padStart(2, "0"), String(nextSunday.getDate()).padStart(2, "0")].join("-");
+    dateInput.min = localDate;
+    dateInput.addEventListener("change", () => {
+      const chosen = dateInput.value ? new Date(dateInput.value + "T00:00:00") : null;
+      if (chosen && chosen.getDay() !== 0) {
+        dateInput.setCustomValidity("Please choose a Sunday. All sessions run from 4:00 PM to 5:00 PM IST.");
+      } else dateInput.setCustomValidity("");
+    });
+  }
   const closers = modal.querySelectorAll("[data-close-webinar]");
   let lastFocus = null;
   const openModal = (id, updateUrl = true) => {
