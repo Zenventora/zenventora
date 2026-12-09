@@ -169,3 +169,18 @@ The complete historical chat transcript has not yet been supplied in this worksp
 - **Commit:** `eb5476345db2a5259008face003634f9fc9628b3`.
 - **Deployment:** Not verified.
 - **Open issues / follow-up:** Verify after deployment on desktop and mobile; confirm all six icon links render in one consistent flex row/wrap pattern.
+
+
+### 2026-12-09 — Fix Webinar footer social icon wrapping and refresh cached shared styles
+
+- **Reason / request:** User screenshot showed social names (Instagram, Facebook, YouTube, LinkedIn) wrapping into narrow vertical text inside the footer's circular buttons rather than matching the SVG icon row on other pages.
+- **Files and pages affected:** Updated `webinars/webinars.css` and `webinars/index.html`; styles are strictly scoped to the Webinar footer.
+- **Before → after:** Footer social links had the correct SVG markup in the repository, but their rendered anchor sizing/wrapping could still collapse at the narrow footer grid width or while cached CSS was served. Added explicit flex-basis, fixed width/height, non-wrapping icon-only anchor sizing, and explicit SVG display/dimensions. Updated stylesheet query versions to force browsers to fetch the latest shared and webinar CSS.
+- **Design / brand impact:** Retains the same circular SVG social icon appearance, sizing and colors used across ZenVentora pages. No global footer styles or other pages changed.
+- **User journey impact:** All six social destinations remain accessible and clickable; accessible aria-label/title attributes remain in the HTML.
+- **SEO/AEO checks:** No page content, metadata, canonical, structured data, sitemap or llms.txt changes.
+- **Technical checks:** CSS scoped under `.webinars-page .site-footer`; icons remain inline SVGs, links retain accessible names. No text labels are rendered inside the icon circles.
+- **Verification performed and result:** Source markup and CSS cascade inspected. Live browser rendering after deployment remains unverified.
+- **Commit:** `4600f6ee0e9e44cd1eedfe49017eae5469073784` (page cache-bust update; footer CSS committed in the same change sequence).
+- **Deployment:** Not verified.
+- **Open issues / follow-up:** Confirm rendered icon row at desktop, tablet and mobile widths after deployment.
