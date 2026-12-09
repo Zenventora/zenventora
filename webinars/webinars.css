@@ -186,3 +186,103 @@
     min-height: 36px !important;
   }
 }
+
+
+/* Match the established Online Solutions FAQ accordion and heading treatment. */
+.webinars-page .webinar-faq .webinar-section-heading {
+  display: block;
+  max-width: 900px;
+  margin: 0 auto 34px;
+  text-align: center;
+}
+.webinars-page .webinar-faq-list {
+  width: 100%;
+  max-width: 1076px;
+  margin: 0 auto;
+}
+.webinars-page .webinar-faq-list details {
+  width: 100%;
+  margin: 0 auto 14px;
+  padding: 24px 28px;
+  border: 1px solid var(--webinar-line, #dfe8ef);
+  border-radius: 21px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(15, 59, 104, .045);
+}
+.webinars-page .webinar-faq-list details[open] {
+  border-color: #b7d9e8;
+}
+.webinars-page .webinar-faq-list summary {
+  position: relative;
+  display: block;
+  padding-right: 32px;
+  color: var(--webinar-ink, #102943);
+  font-weight: 750;
+  line-height: 1.5;
+  list-style: none;
+}
+.webinars-page .webinar-faq-list summary::-webkit-details-marker {
+  display: none;
+}
+.webinars-page .webinar-faq-list summary::after {
+  content: "+";
+  position: absolute;
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+  color: #078b69;
+  font-size: 1.4rem;
+  font-weight: 800;
+  line-height: 1;
+}
+.webinars-page .webinar-faq-list details[open] > summary::after {
+  content: "−";
+}
+.webinars-page .webinar-faq-list details > p {
+  margin: 12px 0 0;
+  color: var(--webinar-muted, #61738d);
+  line-height: 1.7;
+}
+.webinars-page .webinar-list .webinar-section-heading {
+  display: block;
+  max-width: 900px;
+  margin: 0 auto 34px;
+  text-align: center;
+}
+.webinars-page .webinar-list .webinar-section-heading > p {
+  max-width: 560px;
+  margin: 12px auto 0;
+}
+.webinars-page .webinar-list .webinar-cards {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 420px));
+  justify-content: center;
+  align-items: stretch;
+  gap: 24px;
+}
+.webinars-page .webinar-list .webinar-card {
+  width: 100%;
+  max-width: 420px;
+  justify-self: center;
+}
+.webinars-page .webinar-list .webinar-add-note {
+  max-width: 720px;
+  margin: 26px auto 0;
+  line-height: 1.65;
+}
+@media (max-width: 620px) {
+  .webinars-page .webinar-faq .webinar-section-heading,
+  .webinars-page .webinar-list .webinar-section-heading {
+    margin-bottom: 24px;
+    text-align: left;
+  }
+  .webinars-page .webinar-faq-list details {
+    padding: 16px;
+    border-radius: 14px;
+  }
+  .webinars-page .webinar-list .webinar-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .webinars-page .webinar-list .webinar-card {
+    max-width: 100%;
+  }
+}
