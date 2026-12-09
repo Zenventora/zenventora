@@ -286,3 +286,23 @@
     max-width: 100%;
   }
 }
+
+
+/* Keep required markers inline with their field labels, matching shared forms. */
+.webinars-page .webinar-registration-form .webform-field > label:not(.webform-consent) {
+  display: flex;
+  flex-direction: row;
+  align-items: baseline;
+  flex-wrap: nowrap;
+  gap: 4px;
+  width: 100%;
+  margin: 0;
+  line-height: 1.45;
+}
+.webinars-page .webinar-registration-form .webform-field > label:not(.webform-consent) .webform-required {
+  display: inline !important;
+  flex: 0 0 auto;
+  white-space: nowrap;
+  margin: 0;
+  line-height: inherit;
+}
