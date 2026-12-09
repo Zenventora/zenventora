@@ -154,3 +154,18 @@ The complete historical chat transcript has not yet been supplied in this worksp
 - **Commit:** `486658683a75e745e2ec81170da83ebe29679c80`.
 - **Deployment:** Not verified.
 - **Open issues / follow-up:** Verify the live desktop and mobile render after deployment.
+
+
+### 2026-12-09 — Match Webinar footer social icons to the global site footer
+
+- **Reason / request:** The Webinar page footer showed social network names as text inside fixed circular icon buttons. Long names wrapped and overflowed, unlike the SVG icon buttons used on the homepage and other ZenVentora pages.
+- **Files and pages affected:** Updated `webinars/index.html` only; change is scoped to the Webinar page footer's social-links markup.
+- **Before → after:** Replaced text-only Instagram, Facebook, X, YouTube and LinkedIn anchors with the same SVG icon markup and accessible labels/titles used in the existing Online Solutions footer. Added the same Reddit icon/link so the social set matches the main site footer.
+- **Design / brand impact:** Reuses the existing global `.footer-social` and `.footer-social-link` styles and exact site-wide icon treatment; no new styling system or page-wide layout changes.
+- **User journey impact:** Social links remain external links with the same destinations, open-in-new-tab behavior and accessible names.
+- **SEO/AEO checks:** No page metadata, content, canonical, structured data, sitemap or llms.txt changes.
+- **Technical checks:** Static source comparison confirms the Webinar footer now uses the same SVG-based social icon markup as the Online Solutions footer, including Reddit.
+- **Verification performed and result:** Source-level markup comparison only. Live desktop/mobile visual rendering not available in this session.
+- **Commit:** `eb5476345db2a5259008face003634f9fc9628b3`.
+- **Deployment:** Not verified.
+- **Open issues / follow-up:** Verify after deployment on desktop and mobile; confirm all six icon links render in one consistent flex row/wrap pattern.
