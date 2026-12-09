@@ -72,3 +72,34 @@
   .webinars-page .webinar-modal-details,
   .webinars-page .webinar-modal-form-wrap { padding-inline: 18px; }
 }
+
+
+/* Weekly Sunday webinar booking field */
+.webinars-page .webinar-date-field input[type="date"] {
+  display:block;
+  width:100%;
+  min-height:50px;
+  padding:12px 14px;
+  border:1px solid #dce4ec;
+  border-radius:10px;
+  background:#fff;
+  color:#14263d;
+  font:inherit;
+  color-scheme:light;
+}
+.webinars-page .webinar-date-hint {
+  margin:8px 0 0;
+  color:#078b69;
+  font-size:.84rem;
+  font-weight:700;
+}
+.webinars-page .webinar-slot-note {
+  margin-top:10px;
+  padding:12px 14px;
+  border:1px solid #d8eee5;
+  border-radius:10px;
+  background:#f3fbf7;
+  color:#476174;
+  font-size:.82rem;
+  line-height:1.55;
+}
