@@ -216,3 +216,20 @@ The complete historical chat transcript has not yet been supplied in this worksp
 - **Commit:** `b888f56e7120ea7ef6fe60224546e1b33fc11172`.
 - **Deployment:** Not verified.
 - **Open issues / follow-up:** Confirm the label/asterisk alignment on the deployed Webinar modal at desktop and narrow mobile widths.
+
+
+### 2026-12-10 — Complete Webinar SEO, AEO, structured data, sitemap and offer-flow alignment
+
+- **Reason / request:** User requested a full checklist of anything missing, including schema, SEO/AEO, sitemap, offers and all relevant discovery surfaces.
+- **Files and pages affected:** Updated `webinars/index.html`, `sitemap.xml`, and `llms.txt`.
+- **Before → after:** Webinar metadata and page copy did not consistently surface the weekly Sunday 4:00–5:00 PM IST schedule. How-it-works steps did not clearly separate availability review, QR payment and final confirmation. Structured data described a generic collection and single creative work but omitted the recurring weekly event schedule, ₹99 Offer, and FAQ structured data. Sitemap lastmod was 2026-12-09 and did not include the webinar illustration. llms.txt stated that webinar timing should not be inferred and omitted the now-confirmed weekly schedule.
+- **Content / offer changes:** Clarified the current webinar offer as ₹99 per participant, every Sunday 4:00–5:00 PM IST. Explicitly separated it from the unrelated ₹1,999 website-development starting offer. Explained that the selected date is subject to availability review, QR is sent only if a seat is available, no payment is collected in the form, and final confirmation follows payment verification. Added a full-slot alternative-Sunday FAQ.
+- **SEO checks:** Updated OG and Twitter descriptions with the weekly schedule and ₹99 fee; canonical URL remains `https://zenventora.in/webinars/`. Updated sitemap lastmod to 2026-12-10 and added the webinar illustration as an image entry. Kept the direct popup URL out of the canonical sitemap as it is a query-parameter variant of the main page.
+- **AEO checks:** Added clear answer-first information about price, recurring schedule, date selection, availability, payment timing, confirmation and full-session handling to the visible page and llms.txt.
+- **Schema checks:** Replaced the single CollectionPage JSON-LD with a graph containing CollectionPage, EventSeries, weekly Schedule (Sunday 16:00–17:00, Asia/Kolkata), OnlineEventAttendanceMode, VirtualLocation, Organization, ₹99 INR Offer, and FAQPage entries matching visible FAQ content. No specific calendar date, seat count, guaranteed availability or payment automation is fabricated.
+- **Internal linking:** Existing shared navigation/footer injection in `zenventora.js` already inserts the Webinar link across site pages; Webinar page also links to Online Solutions, contact/enquiry, privacy and terms. No unrelated page markup changed.
+- **Technical / schema limitations:** Automatic slot-capacity lookup, race-safe reservation, QR dispatch and payment confirmation remain manual because Supabase Edge Function/database access is unavailable. Schema represents the recurring advertised schedule, not live seat inventory.
+- **Verification performed and result:** Source-level inspection of current page, sitemap, robots.txt, llms.txt and shared navigation script. Verified existing `robots.txt` points to the canonical sitemap and the Webinar page has index/follow metadata and canonical. Live structured-data validator, Search Console, deployed page, image crawler fetch and registration backend were not accessible/verified.
+- **Commit:** `e3138bdeb1bf3cded0d1b50cb73e32602120c15b` (webinar page/schema), `77efa0e4cbaafc5baeae8e8591b17943e680e9e8` (sitemap), `2e6cea600e65239d338357402951707e3f839b97` (llms.txt).
+- **Deployment:** Not verified.
+- **Open issues / follow-up:** Validate JSON-LD on deployed URL; test direct query-parameter popup; confirm sitemap is fetched by search engines; test a real registration and manual availability/payment process. Consider a dedicated 1200×630 webinar social preview image (current OG image remains the site's existing brand image).
