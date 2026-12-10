@@ -233,3 +233,13 @@ The complete historical chat transcript has not yet been supplied in this worksp
 - **Commit:** `e3138bdeb1bf3cded0d1b50cb73e32602120c15b` (webinar page/schema), `77efa0e4cbaafc5baeae8e8591b17943e680e9e8` (sitemap), `2e6cea600e65239d338357402951707e3f839b97` (llms.txt).
 - **Deployment:** Not verified.
 - **Open issues / follow-up:** Validate JSON-LD on deployed URL; test direct query-parameter popup; confirm sitemap is fetched by search engines; test a real registration and manual availability/payment process. Consider a dedicated 1200×630 webinar social preview image (current OG image remains the site's existing brand image).
+
+
+### 2026-12-10 — Finalize Webinar metadata and FAQ schema parity
+
+- **Reason / request:** Final validation found the visible FAQ included a registration-contact question that was not yet represented in FAQPage JSON-LD. The page description and keyword set also needed the confirmed weekly schedule and ₹99 webinar offer.
+- **Files and pages affected:** Updated `webinars/index.html` only.
+- **Changes:** Refined meta description and keywords for the Sunday 4–5 PM IST session and ₹99 fee. Added the visible registration-contact FAQ to FAQPage JSON-LD so structured data matches all visible FAQ entries.
+- **Verification:** Re-parsed the JSON-LD after the update and checked visible FAQ/schema parity at source level. Live rich-result validation remains pending.
+- **Commit:** `cdf057ad6d8e732e9acbd936f61fbdd27574703a`.
+- **Deployment:** Not verified.
