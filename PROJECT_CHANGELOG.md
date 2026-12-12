@@ -277,3 +277,14 @@ The complete historical chat transcript has not yet been supplied in this worksp
 - This extends the webinar discovery path across the website without merging service-specific enquiry journeys.
 - Verification: checked the 17-page repository HTML inventory and identified the pages with intentionally standalone layouts (signup and redirect-only legacy routes), which were not given the shared navigation.
 - Deployment and live visual verification remain pending.
+
+
+## 2026-12-12 — Website enquiry backend support and source tracking
+
+- Found that the Website Development Enquiry form submitted `form_type=website`, but the active Edge Function did not define a `website` form configuration. This could cause valid website enquiries to be rejected as an unknown form type.
+- Added a dedicated Website Development Enquiry configuration with server-side required-field validation for full name, email, phone, country code, website type, and project requirement.
+- Added server-side capture of website type, budget, target launch timeline, existing website, and requested features into the saved enquiry details and notification content.
+- Deployed `submit-website-enquiry` version 10 to the active `Zenventora's Project` Supabase project.
+- Added the deployed Edge Function source to `supabase/functions/submit-website-enquiry/index.ts` so future changes can be reviewed against repository history.
+- Confirmed the six public form categories now have matching backend configurations: contact, partner, website, online_solutions, webinar_registration, and emenu_demo.
+- Not yet verified: successful live submissions for each form, Resend notification delivery, and browser-level validation/error states. Do not treat this as a completed end-to-end test.
