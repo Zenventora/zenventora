@@ -335,3 +335,12 @@ The complete historical chat transcript has not yet been supplied in this worksp
 - Improved generic date validation to use UTC-safe date parsing and the same minimum date.
 - Submission investigation: the current form script has no explicit timeout and its error handling surfaces raw fetch/network failures. Supabase logs currently show no recent Edge Function invocation records for the reported failure, so the exact historical browser error cannot be proven. The patch adds clearer timeout/network handling and a reference code in the success response.
 - End-to-end test with a real browser submission remains required; do not claim a real customer registration was submitted.
+
+
+## 2026-12-12 — Webinar date persistence and clearer form response
+
+- Added `webinar_date` as a dedicated `date` column in `public.website_enquiries` with an index for webinar registrations; existing rows are preserved.
+- Deployed Edge Function version 11 with server-side IST-aware Sunday cutoff validation and structured selected-date persistence.
+- Improved the shared webform request handling with a 20-second timeout, explicit network/timeout/server error messages, safe response parsing, and display of the saved enquiry reference after successful submission.
+- Verified the Edge Function is ACTIVE at version 11 and the database migration succeeded.
+- No actual customer/test registration was submitted, so final browser-to-database end-to-end confirmation remains pending.

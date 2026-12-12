@@ -143,6 +143,8 @@
       }
       showStatus(status, "Submitting your enquiry securely…", "");
 
+      const controller = new AbortController();
+      const requestTimeout = window.setTimeout(() => controller.abort(), 20000);
       try {
         const response = await fetch(FORM_ENDPOINT, {
           method: "POST",
@@ -150,9 +152,12 @@
             "Content-Type": "application/json",
             "apikey": SUPABASE_PUBLISHABLE_KEY
           },
-          body: JSON.stringify(data)
+          body: JSON.stringify(data),
+          signal: controller.signal
         });
-        const result = await response.json().catch(() => ({}));
+        const responseText = await response.text();
+        let result = {};
+        try { result = responseText ? JSON.parse(responseText) : {}; } catch { result = {}; }
 
         if (!response.ok || !result.success) {
           if (result.field) {
@@ -163,12 +168,15 @@
               field.scrollIntoView({ behavior: "smooth", block: "center" });
             }
           }
-          throw new Error(result.message || "We could not submit your enquiry. Please try again.");
+          throw new Error(result.message || (response.status >= 500
+            ? "The registration service is temporarily unavailable. Please try again shortly."
+            : "We could not submit your enquiry. Please check the details and try again."));
         }
 
-        // Keep the public confirmation short and neutral. Internal email configuration and
-        // reference details belong in server logs/database, not in the customer-facing message.
-        showStatus(status, "Successfully submitted.", "success");
+        const confirmation = result.reference
+          ? "Successfully submitted. Your reference: " + result.reference
+          : "Successfully submitted.";
+        showStatus(status, confirmation, "success");
         form.reset();
         fields.forEach((field) => setError(field, ""));
         if (status) {
@@ -179,8 +187,14 @@
           status.scrollIntoView({ behavior: "smooth", block: "start" });
         }
       } catch (error) {
-        showStatus(status, error instanceof Error ? error.message : "Something went wrong. Please try again.", "error");
+        const message = error && error.name === "AbortError"
+          ? "The request took too long. Please check your connection and try again. If you already submitted, contact ZenVentora before submitting again."
+          : (error instanceof TypeError
+            ? "We could not connect to the registration service. Please check your internet connection and try again."
+            : (error instanceof Error ? error.message : "Something went wrong. Please try again."));
+        showStatus(status, message, "error");
       } finally {
+        window.clearTimeout(requestTimeout);
         form.dataset.submitting = "false";
         if (submit) {
           submit.disabled = false;
