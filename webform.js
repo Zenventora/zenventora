@@ -1,8 +1,8 @@
 (function () {
   "use strict";
 
-  const FORM_ENDPOINT = "https://zhnbwyjuyjonexqbauuz.supabase.co/functions/v1/submit-website-enquiry";
-  const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_s-OqrQBYGxHvbRhgkG3hSw_6wJk9eyO";
+  const FORM_ENDPOINT = "https://zcqncbdfurhlnspzziyd.supabase.co/functions/v1/submit-website-enquiry";
+  const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_ymLV5njVvbll5eL9J_HP8g_7AfElGhz";
 
   const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   const phoneCharacters = /^[0-9()\s+.-]+$/;
@@ -121,10 +121,7 @@
 
       const data = Object.fromEntries(new FormData(form).entries());
       if (form.dataset.webinarRegistration === "true") {
-        const selectedSunday = data.webinar_date;
-        delete data.webinar_date;
-        const slotDetails = "Webinar preferred slot: " + selectedSunday + " (Sunday, 4:00 PM–5:00 PM IST). Availability must be checked by ZenVentora before payment QR is sent.";
-        data.message = [slotDetails, data.message].filter(Boolean).join("\n\n");
+        // Keep the selected date as a separate payload field for server-side validation and review.
       }
       data.form_type = form.dataset.formType;
       data.privacy_consent = form.querySelector('[name="privacy_consent"]')?.checked === true;
