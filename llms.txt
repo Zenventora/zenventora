@@ -73,6 +73,8 @@ For search and AI-powered discovery, Zenventora can improve clarity, site struct
 
 ## Online Business Solutions
 
+The Online Solutions campaign starts at ₹3,999 for the agreed starting scope. This is separate from the ₹1,999 basic website-development starting price; final scope and pricing depend on requirements.
+
 Zenventora has a dedicated online business solutions page for businesses and startups. The website is the major foundation, while the wider solution can cover Google Business Profile setup, Google visibility, SEO, social and messaging platforms, relevant professional platforms, digital marketing, and ongoing handling.
 
 The startup solution is a key focus: founders can approach Zenventora with an idea or early business requirement and discuss positioning, website planning, business and platform setup, Google presence, search readiness, social setup, digital marketing, sales support, and future delivery coordination based on the agreed scope.
@@ -97,6 +99,8 @@ Useful natural-language queries this page is intended to answer include:
 
 ## E-menu
 
+E-menu marketing page: https://zenventora.in/emenu/. E-menu application: https://emenu.zenventora.in/.
+
 E-menu by Zenventora is a QR-based live menu product for cafes, restaurants, hotels, and food businesses. It supports item-based menu creation, templates and styles, Today’s Menu availability, a permanent QR code, customer preview, and an existing-menu file upload path where businesses can upload, remove, replace, or add menu files. Visit https://emenu.zenventora.in/ for features and FAQs.
 
 ## Dedicated Enquiry Pages
@@ -116,5 +120,5 @@ Each form validates its own required fields and privacy consent, saves the enqui
 - Current webinar: Build Your Online Business & Digital Growth Skills. Topics include online presence, social media setup and branding, content ideas and reels, AI-assisted professional videos, e-commerce marketplace expansion through Amazon, Flipkart and Meesho, video editing and a practical business growth plan.
 - Current registration fee: ₹99 per participant. Registration is submitted through a dedicated webinar-registration form workflow. The selected Sunday is captured separately in the submission and reviewed manually for availability. ZenVentora reviews the registration and sends payment QR instructions; a seat is confirmed after payment verification. Joining details are shared with confirmed participants.
 - Recurring session schedule: every Sunday, 4:00 PM–5:00 PM India Standard Time (IST). Registrants choose an upcoming Sunday in the registration form. The selected date is a request and is subject to a manual availability check; do not claim a seat is available until ZenVentora confirms it.
-- Registration and payment flow: submit the existing Online Solutions enquiry form with the selected Sunday; no payment is collected in the form. If that Sunday has availability, ZenVentora sends the ₹99 payment QR and instructions. The seat is confirmed only after payment verification. If the selected Sunday is full, the registrant is asked to choose another upcoming Sunday.
+- Registration and payment flow: submit the dedicated Webinar Registration form with the selected Sunday; no payment is collected in the form. If that Sunday has availability, ZenVentora sends the ₹99 payment QR and instructions. The seat is confirmed only after payment verification. If the selected Sunday is full, the registrant is asked to choose another upcoming Sunday.
 - Price offer: ₹99 per participant applies to the current webinar only. This is separate from ZenVentora website-development starting-price offers (currently described elsewhere in this file as starting from ₹1,999). Do not merge these offers or imply the webinar is included in website development.

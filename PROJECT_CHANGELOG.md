@@ -306,3 +306,13 @@ The complete historical chat transcript has not yet been supplied in this worksp
 - Verified all nine tables now have RLS enabled and zero table grants to `anon`, `authenticated`, or `PUBLIC`. The Supabase advisor no longer reports `rls_disabled_in_public` findings for these tables.
 - Added the equivalent Prisma migration to the eMenu repository at `server/prisma/migrations/20261212090000_secure_public_api_tables/migration.sql`.
 - Remaining advisor items: RLS-enabled private tables without policies (intentionally inaccessible through browser roles) and Supabase Auth leaked-password protection disabled. These require separate review/configuration.
+
+
+## 2026-12-12 — SEO, canonical, sitemap and offer consistency
+
+- Corrected the eMenu marketing page canonical to its own main-site URL `https://zenventora.in/emenu/`; the eMenu application remains separately identified at `https://emenu.zenventora.in/`.
+- Refreshed sitemap `lastmod` values for pages changed during the site-wide navigation and webinar updates.
+- Added `noindex,follow` to the standalone signup utility pages so account-creation screens are not treated as search landing pages.
+- Updated `llms.txt` so the webinar registration flow points to the dedicated Webinar Registration form, not the Online Solutions enquiry form.
+- Clarified the three separate offers: basic website development from ₹1,999, Online Solutions from ₹3,999, and the current webinar at ₹99 per participant. No prices were merged.
+- Verification: checked canonical, robots, structured-data presence, sitemap URLs and offer strings across the current public HTML inventory. Live crawler/index status is not verified from this repository inspection.
