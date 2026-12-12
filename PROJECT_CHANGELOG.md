@@ -1,5 +1,14 @@
 # ZenVentora Website — Project Change Log
 
+
+## 2026-12-12 — Admin notification and customer acknowledgement emails
+
+- Added separate Resend email sends after a website enquiry is saved: an internal notification to `sales@zenventora.in` and an acknowledgement to the submitted customer email address.
+- Both messages use the configured `RESEND_FROM_EMAIL`; customer-provided content is HTML-escaped in the internal notification and acknowledgement.
+- Email outcomes are tracked independently in the function response (`adminEmailSent`, `customerEmailSent`) and summarized in the existing `email_status` field as `sent`, `partial`, or `failed`. The enquiry record is retained even if either email fails.
+- Secrets are managed only in Supabase; no API key or secret value is stored in the repository.
+- Verification required: deploy the updated function, submit one real test enquiry, and inspect the Resend email logs plus the saved enquiry status. Provider acceptance is not the same as inbox delivery.
+
 This file records website changes and the checks required to keep the site consistent. Update it in the same change set whenever website code, content, design, assets, forms, integrations, SEO/AEO, navigation, or deployment configuration changes.
 
 ## Project source of truth
