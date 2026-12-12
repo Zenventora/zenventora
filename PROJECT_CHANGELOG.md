@@ -7,7 +7,9 @@
 - Both messages use the configured `RESEND_FROM_EMAIL`; customer-provided content is HTML-escaped in the internal notification and acknowledgement.
 - Email outcomes are tracked independently in the function response (`adminEmailSent`, `customerEmailSent`) and summarized in the existing `email_status` field as `sent`, `partial`, or `failed`. The enquiry record is retained even if either email fails.
 - Secrets are managed only in Supabase; no API key or secret value is stored in the repository.
-- Verification required: deploy the updated function, submit one real test enquiry, and inspect the Resend email logs plus the saved enquiry status. Provider acceptance is not the same as inbox delivery.
+- Verification required: submit one real test enquiry and inspect the Resend email logs plus the saved enquiry status. Provider acceptance is not the same as inbox delivery.
+- Updated the database check constraints to permit all six form types supported by the active Edge Function and the new `partial` email status. This prevents valid Website/Webinar submissions and one-sided email outcomes from being rejected by legacy constraints.
+- Applied the database migration successfully.
 
 This file records website changes and the checks required to keep the site consistent. Update it in the same change set whenever website code, content, design, assets, forms, integrations, SEO/AEO, navigation, or deployment configuration changes.
 
