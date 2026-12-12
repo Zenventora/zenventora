@@ -232,7 +232,7 @@ Deno.serve(async (req: Request) => {
       .map(([key, value]) => `<tr><th style="text-align:left;padding:10px;border-bottom:1px solid #e5e7eb;background:#f8fafc;vertical-align:top">${escapeHtml(fieldLabels[key] ?? key)}</th><td style="padding:10px;border-bottom:1px solid #e5e7eb;white-space:pre-wrap">${escapeHtml(key === "phone" && fields.country_code ? `${fields.country_code} ${value}` : value)}</td></tr>`)
       .join("");
     const adminHtml = `<div style="font-family:Arial,sans-serif;color:#172033;max-width:720px;margin:auto"><div style="background:#0f3b68;color:#fff;padding:24px;border-radius:12px 12px 0 0"><p style="margin:0 0 8px;color:#bde7ea;font-size:12px;text-transform:uppercase;letter-spacing:1px">ZenVentora website enquiry</p><h1 style="margin:0;font-size:24px">${escapeHtml(config.title)}</h1><p style="margin:10px 0 0">${escapeHtml(config.subject)}</p></div><div style="padding:20px;border:1px solid #e5e7eb;border-top:0;border-radius:0 0 12px 12px"><p>A new enquiry has been saved to the website enquiries database.</p><p><strong>Reference:</strong> ${escapeHtml(saved.id)}<br><strong>Received:</strong> ${escapeHtml(new Date(saved.created_at).toISOString())}<br><strong>Source:</strong> ${escapeHtml(row.source_page)}</p><table style="width:100%;border-collapse:collapse;font-size:14px">${detailRows}</table></div></div>`;
-    const customerHtml = `<div style="font-family:Arial,sans-serif;color:#172033;max-width:640px;margin:auto"><div style="background:#0f3b68;color:#fff;padding:24px;border-radius:12px 12px 0 0"><h1 style="margin:0;font-size:23px">Thank you, ${escapeHtml(fields.full_name)}</h1><p style="margin:10px 0 0">We have received your message.</p></div><div style="padding:24px;border:1px solid #e5e7eb;border-top:0;border-radius:0 0 12px 12px"><p>Thank you for contacting ZenVentora. Your ${escapeHtml(config.title.toLowerCase())} has been received successfully.</p><p>Our team will review your details and get back to you if any further information is required.</p><p><strong>Reference:</strong> ${escapeHtml(saved.id)}</p><p>Regards,<br><strong>ZenVentora Team</strong><br>sales@zenventora.in</p></div></div>`;
+    const customerHtml = `<div style="font-family:Arial,sans-serif;color:#172033;max-width:640px;margin:auto"><div style="background:#0f3b68;color:#fff;padding:24px;border-radius:12px 12px 0 0"><h1 style="margin:0;font-size:23px">Thank you, ${escapeHtml(fields.full_name)}</h1><p style="margin:10px 0 0">We have received your message.</p></div><div style="padding:24px;border:1px solid #e5e7eb;border-top:0;border-radius:0 0 12px 12px"><p>Thank you for contacting ZenVentora. Your ${escapeHtml(config.title.toLowerCase())} has been received successfully.</p><p>Our team will review your details and get back to you if any further information is required.</p><p>Regards,<br><strong>ZenVentora Team</strong><br>sales@zenventora.in</p></div></div>`;
     const sendEmail = async (payload: Record<string, unknown>) => {
       const response = await fetch("https://api.resend.com/emails", {
         method: "POST",
@@ -259,9 +259,9 @@ Deno.serve(async (req: Request) => {
     try {
       await sendEmail({
         from: RESEND_FROM_EMAIL, to: [fields.email.toLowerCase()],
-        subject: `We received your enquiry – ZenVentora (Ref: ${saved.id.slice(0, 8)})`,
+        subject: `We received your enquiry – ZenVentora`,
         html: customerHtml,
-        text: `Hi ${fields.full_name},\n\nThank you for contacting ZenVentora. We have received your ${config.title.toLowerCase()} and our team will review it.\n\nReference: ${saved.id}\n\nRegards,\nZenVentora Team\nsales@zenventora.in`,
+        text: `Hi ${fields.full_name},\n\nThank you for contacting ZenVentora. We have received your ${config.title.toLowerCase()} and our team will review it.\n\nRegards,\nZenVentora Team\nsales@zenventora.in`,
       });
       customerEmailSent = true;
     } catch (error) {
@@ -287,9 +287,8 @@ Deno.serve(async (req: Request) => {
     message: bothEmailsSent
       ? "Thank you. Your enquiry has been received. A confirmation email has been sent, and the team has been notified."
       : (emailConfigured
-        ? "Your enquiry was saved. Email notification may be incomplete; please keep your reference number."
-        : "Your enquiry was saved, but email notifications are not configured yet. Please contact sales@zenventora.in and share the reference below."),
-    reference: saved.id,
+        ? "Your enquiry has been submitted successfully. Thank you."
+        : "Your enquiry has been submitted successfully. Thank you."),
     adminEmailSent,
     customerEmailSent,
     emailStatus: !emailConfigured ? "not_configured" : (bothEmailsSent ? "sent" : (adminEmailSent || customerEmailSent ? "partial" : "failed")),
