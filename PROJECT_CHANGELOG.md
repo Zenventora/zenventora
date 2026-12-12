@@ -296,3 +296,13 @@ The complete historical chat transcript has not yet been supplied in this worksp
 - Kept the single webinar card centered with a controlled maximum width and responsive single-column behavior.
 - Footer icon sizing and grid wrapping remain explicitly constrained to prevent social labels from collapsing into vertical text.
 - Verification: checked the CSS selectors and responsive overrides in the repository source. Live device/browser screenshot verification remains pending.
+
+
+## 2026-12-12 — Shared Supabase eMenu table exposure hardening
+
+- Security advisor review identified nine Prisma-managed eMenu tables in the shared Supabase project with RLS disabled and broad grants to `anon` and `authenticated`: `_prisma_migrations`, `users`, `sessions`, `otps`, `businesses`, `categories`, `menus`, `products`, and `qr_codes`.
+- Inspected the eMenu server architecture: it uses Express + Prisma through the trusted server-side `DATABASE_URL`, documented with the `postgres` database owner; the browser client calls the Express `/api` routes rather than querying these tables directly through Supabase.
+- Enabled RLS and revoked table privileges from `PUBLIC`, `anon`, and `authenticated` on the nine private tables. This closes direct Data API access while retaining the trusted server connection.
+- Verified all nine tables now have RLS enabled and zero table grants to `anon`, `authenticated`, or `PUBLIC`. The Supabase advisor no longer reports `rls_disabled_in_public` findings for these tables.
+- Added the equivalent Prisma migration to the eMenu repository at `server/prisma/migrations/20261212090000_secure_public_api_tables/migration.sql`.
+- Remaining advisor items: RLS-enabled private tables without policies (intentionally inaccessible through browser roles) and Supabase Auth leaked-password protection disabled. These require separate review/configuration.
