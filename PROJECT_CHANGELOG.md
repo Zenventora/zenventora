@@ -323,3 +323,15 @@ The complete historical chat transcript has not yet been supplied in this worksp
 - Corrected the eMenu marketing landing page canonical to `https://zenventora.in/emenu/`, matching its public route in the main-site sitemap.
 - Kept `https://emenu.zenventora.in/` as the separate eMenu application URL in the page's product links and `llms.txt`.
 - Confirmed the eMenu signup utility route is `noindex,follow`.
+
+
+## 2026-12-12 — Webinar date restrictions and submission handling
+
+- Fixed the date picker so past dates are never selectable; only Sundays are valid.
+- The current Sunday is selectable only before 3:00 PM India Standard Time. At or after 3:00 PM IST, the current session closes and the next available Sunday becomes the minimum date.
+- Date availability is calculated in `Asia/Kolkata`, not the visitor device's local timezone, and is recalculated when the date field receives focus and at form submission.
+- Added matching server-side validation so a manually altered request cannot submit a past Sunday or today's session after the 3:00 PM cutoff.
+- Added a dedicated nullable `webinar_date` column to the enquiry record so the selected session date is queryable as structured data, not only embedded in the message.
+- Improved generic date validation to use UTC-safe date parsing and the same minimum date.
+- Submission investigation: the current form script has no explicit timeout and its error handling surfaces raw fetch/network failures. Supabase logs currently show no recent Edge Function invocation records for the reported failure, so the exact historical browser error cannot be proven. The patch adds clearer timeout/network handling and a reference code in the success response.
+- End-to-end test with a real browser submission remains required; do not claim a real customer registration was submitted.

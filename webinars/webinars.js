@@ -3,18 +3,52 @@
   if (!modal) return;
   const openers = document.querySelectorAll("[data-open-webinar]");
   const dateInput = document.getElementById("webinar_date");
+  const getIndiaDateTime = () => {
+    const parts = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Asia/Kolkata", year: "numeric", month: "2-digit", day: "2-digit",
+      hour: "2-digit", minute: "2-digit", hourCycle: "h23"
+    }).formatToParts(new Date());
+    return Object.fromEntries(parts.filter(part => part.type !== "literal").map(part => [part.type, part.value]));
+  };
+  const toIsoDate = (year, month, day) => [year, month, day].join("-");
+  const getNextAvailableSunday = () => {
+    const now = getIndiaDateTime();
+    const todayIso = toIsoDate(now.year, now.month, now.day);
+    const todayUtc = new Date(todayIso + "T00:00:00Z");
+    const isSunday = todayUtc.getUTCDay() === 0;
+    const minutesNow = Number(now.hour) * 60 + Number(now.minute);
+    if (isSunday && minutesNow < 15 * 60) return todayIso;
+    const daysUntilSunday = (7 - todayUtc.getUTCDay()) % 7 || 7;
+    todayUtc.setUTCDate(todayUtc.getUTCDate() + daysUntilSunday);
+    return toIsoDate(String(todayUtc.getUTCFullYear()), String(todayUtc.getUTCMonth() + 1).padStart(2, "0"), String(todayUtc.getUTCDate()).padStart(2, "0"));
+  };
+  const validateWebinarDate = () => {
+    if (!dateInput) return true;
+    const value = dateInput.value;
+    const minDate = getNextAvailableSunday();
+    const selected = value ? new Date(value + "T00:00:00Z") : null;
+    let message = "";
+    if (!value) message = "Please choose your preferred Sunday.";
+    else if (!selected || Number.isNaN(selected.getTime()) || selected.toISOString().slice(0, 10) !== value) message = "Please choose a valid date.";
+    else if (selected.getUTCDay() !== 0) message = "Webinar sessions are available only on Sundays.";
+    else if (value < minDate) message = "Past dates and closed sessions cannot be selected. Please choose an upcoming Sunday.";
+    dateInput.setCustomValidity(message);
+    return !message;
+  };
   if (dateInput) {
-    const today = new Date();
-    const daysUntilSunday = (7 - today.getDay()) % 7 || 7;
-    const nextSunday = new Date(today.getFullYear(), today.getMonth(), today.getDate() + daysUntilSunday);
-    const localDate = [nextSunday.getFullYear(), String(nextSunday.getMonth() + 1).padStart(2, "0"), String(nextSunday.getDate()).padStart(2, "0")].join("-");
-    dateInput.min = localDate;
-    dateInput.addEventListener("change", () => {
-      const chosen = dateInput.value ? new Date(dateInput.value + "T00:00:00") : null;
-      if (chosen && chosen.getDay() !== 0) {
-        dateInput.setCustomValidity("Please choose a Sunday. All sessions run from 4:00 PM to 5:00 PM IST.");
-      } else dateInput.setCustomValidity("");
-    });
+    dateInput.min = getNextAvailableSunday();
+    dateInput.addEventListener("change", validateWebinarDate);
+    dateInput.addEventListener("input", validateWebinarDate);
+    dateInput.addEventListener("focus", () => { dateInput.min = getNextAvailableSunday(); });
+    const webinarForm = dateInput.closest("form");
+    webinarForm?.addEventListener("submit", event => {
+      dateInput.min = getNextAvailableSunday();
+      if (!validateWebinarDate()) {
+        event.preventDefault();
+        dateInput.reportValidity();
+        dateInput.focus();
+      }
+    }, true);
   }
   const closers = modal.querySelectorAll("[data-close-webinar]");
   let lastFocus = null;

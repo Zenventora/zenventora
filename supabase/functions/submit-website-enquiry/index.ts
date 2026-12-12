@@ -123,9 +123,19 @@ Deno.serve(async (req: Request) => {
   if (formType === "webinar_registration") {
     const selected = fields.webinar_date;
     const parsed = /^\d{4}-\d{2}-\d{2}$/.test(selected) ? new Date(selected + "T00:00:00Z") : null;
-    const todayIndia = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
-    if (!parsed || Number.isNaN(parsed.getTime()) || parsed.toISOString().slice(0, 10) !== selected || parsed.getUTCDay() !== 0 || selected <= todayIndia) {
-      return json({ success: false, field: "webinar_date", message: "Please choose a future Sunday session." }, 422, origin);
+    const indiaParts = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Asia/Kolkata", year: "numeric", month: "2-digit", day: "2-digit",
+      hour: "2-digit", minute: "2-digit", hourCycle: "h23"
+    }).formatToParts(new Date());
+    const indiaNow = Object.fromEntries(indiaParts.filter(part => part.type !== "literal").map(part => [part.type, part.value]));
+    const todayIndia = [indiaNow.year, indiaNow.month, indiaNow.day].join("-");
+    const isToday = selected === todayIndia;
+    const minutesNow = Number(indiaNow.hour) * 60 + Number(indiaNow.minute);
+    const todaySlotClosed = isToday && minutesNow >= 15 * 60;
+    if (!parsed || Number.isNaN(parsed.getTime()) || parsed.toISOString().slice(0, 10) !== selected || parsed.getUTCDay() !== 0 || selected < todayIndia || todaySlotClosed) {
+      return json({ success: false, field: "webinar_date", message: isToday && todaySlotClosed
+        ? "Today's webinar registration closes at 3:00 PM IST. Please choose an upcoming Sunday."
+        : "Past dates and unavailable sessions cannot be selected. Please choose an upcoming Sunday." }, 422, origin);
     }
     fields.message = [
       "Webinar: Build Your Online Business & Digital Growth Skills",
@@ -201,6 +211,7 @@ Deno.serve(async (req: Request) => {
     current_menu_method: fields.current_menu_method || null,
     preferred_demo_time: fields.preferred_demo_time || null,
     message: fields.message || null,
+    webinar_date: formType === "webinar_registration" ? fields.webinar_date : null,
     privacy_consent: true,
     source_page: clean(incoming.source_page, 500) || `https://zenventora.in/${formType}`,
     email_status: RESEND_API_KEY && RESEND_FROM_EMAIL ? "pending" : "not_configured",

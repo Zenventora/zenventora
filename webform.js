@@ -31,10 +31,11 @@
     let message = "";
 
     if (field.name === "webinar_date") {
-      const date = value ? new Date(value + "T00:00:00") : null;
+      const date = value ? new Date(value + "T00:00:00Z") : null;
       if (!value) message = "Please choose your preferred Sunday.";
-      else if (!date || Number.isNaN(date.getTime()) || date.getDay() !== 0) message = "Webinar bookings are available only on Sundays.";
-      else if (field.min && value < field.min) message = "Please choose an upcoming Sunday.";
+      else if (!date || Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== value) message = "Please choose a valid date.";
+      else if (date.getUTCDay() !== 0) message = "Webinar bookings are available only on Sundays.";
+      else if (field.min && value < field.min) message = "Past dates and closed sessions are not available. Please choose an upcoming Sunday.";
       setError(field, message);
       return !message;
     }
