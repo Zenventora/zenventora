@@ -256,3 +256,15 @@ The complete historical chat transcript has not yet been supplied in this worksp
 - **Verification:** Source-level check confirms the visible selector and its required-field error are removed from the webinar form, while the hidden `solution_type` input remains. Live submission/backend receipt not independently tested.
 - **Page commit:** `3a49112a60006cabd03ad530024f0d99b9706477`.
 - **Deployment:** GitHub commit completed; live deployment not yet verified.
+
+
+## 2026-12-12 — Webinar registration routing, form endpoint, and layout hardening
+
+- Corrected the public website form endpoint and publishable key to the connected, active Supabase project `zcqncbdfurhlnspzziyd` (`Zenventora's Project`); the previous endpoint referenced a project unavailable to the connected account.
+- Added a dedicated `webinar_registration` form type to the existing `submit-website-enquiry` Edge Function. It has its own subject and required-field validation rather than being classified as a generic Online Solutions enquiry.
+- Added server-side validation for the preferred session date: ISO date format, a future date, and Sunday-only selection in the Asia/Kolkata timezone. The selected date is retained in the enquiry record's message and included in the notification details.
+- Updated the webinar form to submit its selected date as a separate payload field and use the dedicated form type.
+- Hardened the webinar footer grid and social icon row against narrow-column text wrapping; refined webinar card section alignment and refreshed CSS/JS cache versions.
+- Updated `llms.txt` to describe the dedicated webinar registration route and updated the webinar sitemap last-modified date.
+- Verification performed: inspected the active Supabase project, confirmed the Edge Function is active, checked the `website_enquiries` schema and aggregate submission counts, and reviewed the existing RLS/security advisor findings.
+- Not yet verified: live browser submission, Resend delivery, payment QR/manual availability workflow, and production deployment. The current booking process remains a manual availability review; no seat capacity was invented.
