@@ -173,9 +173,7 @@
             : "We could not submit your enquiry. Please check the details and try again."));
         }
 
-        const confirmation = result.reference
-          ? "Successfully submitted. Your reference: " + result.reference
-          : "Successfully submitted.";
+        const confirmation = "Form submitted successfully. Thank you!";
         showStatus(status, confirmation, "success");
         form.reset();
         fields.forEach((field) => setError(field, ""));
