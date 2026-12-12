@@ -1,6 +1,17 @@
 # ZenVentora Website — Project Change Log
 
 
+## 2026-12-12 — Keep enquiry reference IDs internal only
+
+- **Reason / request:** Customers should see only a simple successful-submission confirmation. Enquiry reference IDs must remain internal and appear only in the admin notification email/database.
+- **Files and pages affected:** Updated shared `webform.js` and `supabase/functions/submit-website-enquiry/index.ts`; applies to all six enquiry form types.
+- **Before → after:** Removed the reference ID from the browser success message and API response; removed it from the customer acknowledgement email subject/body. Kept the reference ID in the internal admin email and database record for staff tracking.
+- **User journey impact:** Browser confirmation now reads “Form submitted successfully. Thank you!” Customer acknowledgement remains a simple receipt confirmation without a reference ID.
+- **Verification performed and result:** Source-level checks confirm the customer email and browser confirmation no longer include the reference ID. Live test submission and inbox delivery still need verification after deployment.
+- **Commit:** Recorded in the commits for the two updated files.
+- **Deployment:** Edge Function redeployed; website frontend deployment must complete before the live browser message changes.
+
+
 ## 2026-12-12 — Admin notification and customer acknowledgement emails
 
 - Added separate Resend email sends after a website enquiry is saved: an internal notification to `sales@zenventora.in` and an acknowledgement to the submitted customer email address.
