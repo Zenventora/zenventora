@@ -360,3 +360,11 @@ The complete historical chat transcript has not yet been supplied in this worksp
 - Confirmed all primary indexable landing pages checked have canonical URLs and a single H1; image elements checked include alt attributes. Signup utilities are marked `noindex,follow` and are intentionally excluded from the sitemap. Legacy `/website-solutions/` paths are redirect-only and the canonical `/website/` routes are the sitemap targets.
 - Sitemap inventory reviewed against the repository route tree: homepage, contact, legal pages, online-solutions, website, eMenu, webinars, and their public enquiry/demo routes are represented. No additional canonical public landing page was identified as missing from the current sitemap.
 - Limitations: repository-level validation does not prove Google Search Console indexing, rich-result eligibility, external crawler access, live deployment, backlink authority, or actual ranking/AI citation outcomes. Those require live crawl and platform data.
+
+## 2026-12-12 — Search snippet and social metadata alignment
+
+- Tightened homepage, Website, Online Solutions and eMenu meta descriptions to concise, page-specific summaries while preserving visible service and pricing claims.
+- Aligned the Website and Online Solutions Open Graph and Twitter descriptions with their page-level search descriptions so shared previews no longer use inconsistent summaries.
+- Shortened the eMenu page title to a focused QR-menu phrase and aligned its social preview title and descriptions with the canonical marketing page.
+- Added the missing Twitter card title and description to the Website Development Enquiry page.
+- Kept visible page content, pricing distinctions, canonical URLs, sitemap routes and navigation unchanged; no keyword stuffing or unsupported ranking guarantees were added.
