@@ -316,3 +316,10 @@ The complete historical chat transcript has not yet been supplied in this worksp
 - Updated `llms.txt` so the webinar registration flow points to the dedicated Webinar Registration form, not the Online Solutions enquiry form.
 - Clarified the three separate offers: basic website development from ₹1,999, Online Solutions from ₹3,999, and the current webinar at ₹99 per participant. No prices were merged.
 - Verification: checked canonical, robots, structured-data presence, sitemap URLs and offer strings across the current public HTML inventory. Live crawler/index status is not verified from this repository inspection.
+
+
+## 2026-12-12 — eMenu marketing canonical verification
+
+- Corrected the eMenu marketing landing page canonical to `https://zenventora.in/emenu/`, matching its public route in the main-site sitemap.
+- Kept `https://emenu.zenventora.in/` as the separate eMenu application URL in the page's product links and `llms.txt`.
+- Confirmed the eMenu signup utility route is `noindex,follow`.
