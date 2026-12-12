@@ -288,3 +288,11 @@ The complete historical chat transcript has not yet been supplied in this worksp
 - Added the deployed Edge Function source to `supabase/functions/submit-website-enquiry/index.ts` so future changes can be reviewed against repository history.
 - Confirmed the six public form categories now have matching backend configurations: contact, partner, website, online_solutions, webinar_registration, and emenu_demo.
 - Not yet verified: successful live submissions for each form, Resend notification delivery, and browser-level validation/error states. Do not treat this as a completed end-to-end test.
+
+
+## 2026-12-12 — Final webinar directory heading alignment
+
+- Matched the webinar directory heading and supporting description to the centered section-heading treatment used by the webinar FAQ.
+- Kept the single webinar card centered with a controlled maximum width and responsive single-column behavior.
+- Footer icon sizing and grid wrapping remain explicitly constrained to prevent social labels from collapsing into vertical text.
+- Verification: checked the CSS selectors and responsive overrides in the repository source. Live device/browser screenshot verification remains pending.
