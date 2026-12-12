@@ -350,3 +350,13 @@ The complete historical chat transcript has not yet been supplied in this worksp
 
 - Updated the registration date hint and FAQ/schema copy to explain the 3:00 PM IST same-day registration cutoff.
 - Clarified that past dates and closed sessions cannot be selected and that all Sunday bookings remain subject to availability confirmation.
+
+## 2026-12-12 — Site-wide SEO, AEO and LLM audit
+
+- Audited the complete public HTML route inventory against canonical URLs, robots directives, sitemap entries, page titles/descriptions, Open Graph/Twitter metadata, H1 presence, image alt text and JSON-LD syntax.
+- Found and repaired malformed JSON-LD on `/website/`: the FAQPage graph was missing its final closing delimiters, so the structured data could not be parsed as valid JSON. Validated the repaired JSON-LD with a strict JSON parser.
+- Aligned homepage Open Graph and Twitter titles/descriptions with the actual homepage title and service positioning; removed outdated social-preview copy that described a narrower retail-only service scope than the current homepage introduction.
+- Confirmed the repository contains `robots.txt` with a sitemap reference, `sitemap.xml`, and a substantial `llms.txt` covering the business, core pages, service categories, product links, enquiry routing, pricing distinctions, and webinar registration flow.
+- Confirmed all primary indexable landing pages checked have canonical URLs and a single H1; image elements checked include alt attributes. Signup utilities are marked `noindex,follow` and are intentionally excluded from the sitemap. Legacy `/website-solutions/` paths are redirect-only and the canonical `/website/` routes are the sitemap targets.
+- Sitemap inventory reviewed against the repository route tree: homepage, contact, legal pages, online-solutions, website, eMenu, webinars, and their public enquiry/demo routes are represented. No additional canonical public landing page was identified as missing from the current sitemap.
+- Limitations: repository-level validation does not prove Google Search Console indexing, rich-result eligibility, external crawler access, live deployment, backlink authority, or actual ranking/AI citation outcomes. Those require live crawl and platform data.
