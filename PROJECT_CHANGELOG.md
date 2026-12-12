@@ -344,3 +344,9 @@ The complete historical chat transcript has not yet been supplied in this worksp
 - Improved the shared webform request handling with a 20-second timeout, explicit network/timeout/server error messages, safe response parsing, and display of the saved enquiry reference after successful submission.
 - Verified the Edge Function is ACTIVE at version 11 and the database migration succeeded.
 - No actual customer/test registration was submitted, so final browser-to-database end-to-end confirmation remains pending.
+
+
+## 2026-12-12 — Webinar date-picker guidance
+
+- Updated the registration date hint and FAQ/schema copy to explain the 3:00 PM IST same-day registration cutoff.
+- Clarified that past dates and closed sessions cannot be selected and that all Sunday bookings remain subject to availability confirmation.
