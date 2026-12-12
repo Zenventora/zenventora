@@ -243,3 +243,16 @@ The complete historical chat transcript has not yet been supplied in this worksp
 - **Verification:** Re-parsed the JSON-LD after the update and checked visible FAQ/schema parity at source level. Live rich-result validation remains pending.
 - **Commit:** `cdf057ad6d8e732e9acbd936f61fbdd27574703a`.
 - **Deployment:** Not verified.
+
+
+### 2026-12-12 — Hide fixed Online Solution field on webinar registration
+
+- **Request:** The webinar registration form should not ask visitors to select an Online Solution. Keep the existing webinar-specific value and send it invisibly with the submission.
+- **File changed:** `webinars/index.html`.
+- **Before:** A visible required dropdown exposed unrelated Online Solution choices on the webinar form.
+- **After:** Replaced only that webinar-specific dropdown block with a hidden `solution_type` input carrying the fixed value `Webinar registration: Build Your Online Business & Digital Growth Skills`.
+- **Data compatibility:** Kept the existing field name and value semantics, `form_type=online_solutions`, existing shared form validation, and existing submission handler. The hidden value is excluded from user-facing validation and remains included in `FormData` submission.
+- **Scope control:** No shared Online Solutions form, other page, header, footer, styling, schedule, price, or registration flow changed.
+- **Verification:** Source-level check confirms the visible selector and its required-field error are removed from the webinar form, while the hidden `solution_type` input remains. Live submission/backend receipt not independently tested.
+- **Page commit:** `3a49112a60006cabd03ad530024f0d99b9706477`.
+- **Deployment:** GitHub commit completed; live deployment not yet verified.
