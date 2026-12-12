@@ -268,3 +268,12 @@ The complete historical chat transcript has not yet been supplied in this worksp
 - Updated `llms.txt` to describe the dedicated webinar registration route and updated the webinar sitemap last-modified date.
 - Verification performed: inspected the active Supabase project, confirmed the Edge Function is active, checked the `website_enquiries` schema and aggregate submission counts, and reviewed the existing RLS/security advisor findings.
 - Not yet verified: live browser submission, Resend delivery, payment QR/manual availability workflow, and production deployment. The current booking process remains a manual availability review; no seat capacity was invented.
+
+
+## 2026-12-12 — Site-wide webinar cross-linking
+
+- Added a direct Webinars link to the main navigation and footer across the homepage, contact, partner, legal, website, online-solutions, eMenu and eMenu demo pages.
+- Kept each link relative to its page directory so nested pages resolve to `/webinars/` correctly.
+- This extends the webinar discovery path across the website without merging service-specific enquiry journeys.
+- Verification: checked the 17-page repository HTML inventory and identified the pages with intentionally standalone layouts (signup and redirect-only legacy routes), which were not given the shared navigation.
+- Deployment and live visual verification remain pending.
