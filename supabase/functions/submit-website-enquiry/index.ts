@@ -222,7 +222,8 @@ Deno.serve(async (req: Request) => {
     return json({ success: false, message: "We could not save your enquiry. Please try again." }, 500, origin);
   }
 
-  let emailSent = false;
+  let adminEmailSent = false;
+  let customerEmailSent = false;
   let emailError = "";
   let resendEmailId: string | null = null;
   if (RESEND_API_KEY && RESEND_FROM_EMAIL) {
@@ -230,41 +231,67 @@ Deno.serve(async (req: Request) => {
       .filter(([key, value]) => value && key !== "country_code")
       .map(([key, value]) => `<tr><th style="text-align:left;padding:10px;border-bottom:1px solid #e5e7eb;background:#f8fafc;vertical-align:top">${escapeHtml(fieldLabels[key] ?? key)}</th><td style="padding:10px;border-bottom:1px solid #e5e7eb;white-space:pre-wrap">${escapeHtml(key === "phone" && fields.country_code ? `${fields.country_code} ${value}` : value)}</td></tr>`)
       .join("");
-    const html = `<div style="font-family:Arial,sans-serif;color:#172033;max-width:720px;margin:auto"><div style="background:#0f3b68;color:#fff;padding:24px;border-radius:12px 12px 0 0"><p style="margin:0 0 8px;color:#bde7ea;font-size:12px;text-transform:uppercase;letter-spacing:1px">ZenVentora website enquiry</p><h1 style="margin:0;font-size:24px">${escapeHtml(config.title)}</h1><p style="margin:10px 0 0">${escapeHtml(config.subject)}</p></div><div style="padding:20px;border:1px solid #e5e7eb;border-top:0;border-radius:0 0 12px 12px"><p>A new enquiry has been saved to the website enquiries database.</p><p><strong>Reference:</strong> ${escapeHtml(saved.id)}<br><strong>Received:</strong> ${escapeHtml(new Date(saved.created_at).toISOString())}<br><strong>Source:</strong> ${escapeHtml(row.source_page)}</p><table style="width:100%;border-collapse:collapse;font-size:14px">${detailRows}</table></div></div>`;
-    try {
+    const adminHtml = `<div style="font-family:Arial,sans-serif;color:#172033;max-width:720px;margin:auto"><div style="background:#0f3b68;color:#fff;padding:24px;border-radius:12px 12px 0 0"><p style="margin:0 0 8px;color:#bde7ea;font-size:12px;text-transform:uppercase;letter-spacing:1px">ZenVentora website enquiry</p><h1 style="margin:0;font-size:24px">${escapeHtml(config.title)}</h1><p style="margin:10px 0 0">${escapeHtml(config.subject)}</p></div><div style="padding:20px;border:1px solid #e5e7eb;border-top:0;border-radius:0 0 12px 12px"><p>A new enquiry has been saved to the website enquiries database.</p><p><strong>Reference:</strong> ${escapeHtml(saved.id)}<br><strong>Received:</strong> ${escapeHtml(new Date(saved.created_at).toISOString())}<br><strong>Source:</strong> ${escapeHtml(row.source_page)}</p><table style="width:100%;border-collapse:collapse;font-size:14px">${detailRows}</table></div></div>`;
+    const customerHtml = `<div style="font-family:Arial,sans-serif;color:#172033;max-width:640px;margin:auto"><div style="background:#0f3b68;color:#fff;padding:24px;border-radius:12px 12px 0 0"><h1 style="margin:0;font-size:23px">Thank you, ${escapeHtml(fields.full_name)}</h1><p style="margin:10px 0 0">We have received your message.</p></div><div style="padding:24px;border:1px solid #e5e7eb;border-top:0;border-radius:0 0 12px 12px"><p>Thank you for contacting ZenVentora. Your ${escapeHtml(config.title.toLowerCase())} has been received successfully.</p><p>Our team will review your details and get back to you if any further information is required.</p><p><strong>Reference:</strong> ${escapeHtml(saved.id)}</p><p>Regards,<br><strong>ZenVentora Team</strong><br>sales@zenventora.in</p></div></div>`;
+    const sendEmail = async (payload: Record<string, unknown>) => {
       const response = await fetch("https://api.resend.com/emails", {
         method: "POST",
         headers: { "Authorization": `Bearer ${RESEND_API_KEY}`, "Content-Type": "application/json" },
-        body: JSON.stringify({
-          from: RESEND_FROM_EMAIL,
-          to: [RECIPIENT],
-          reply_to: fields.email,
-          subject: config.subject,
-          html,
-          text: `${config.title}\n${config.subject}\nReference: ${saved.id}\n\n${Object.entries(fields).filter(([, value]) => value).map(([key, value]) => `${fieldLabels[key] ?? key}: ${key === "phone" && fields.country_code ? `${fields.country_code} ${value}` : value}`).join("\n")}`,
-        }),
+        body: JSON.stringify(payload),
       });
       const result = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(typeof result.message === "string" ? result.message : `Resend returned ${response.status}`);
-      emailSent = true;
-      resendEmailId = typeof result.id === "string" ? result.id : null;
-      await supabase.from("website_enquiries").update({ email_status: "sent", resend_email_id: resendEmailId, emailed_at: new Date().toISOString(), email_error: null }).eq("id", saved.id);
+      return typeof result.id === "string" ? result.id : null;
+    };
+
+    try {
+      resendEmailId = await sendEmail({
+        from: RESEND_FROM_EMAIL, to: [RECIPIENT], reply_to: fields.email,
+        subject: config.subject, html: adminHtml,
+        text: `${config.title}\n${config.subject}\nReference: ${saved.id}\n\n${Object.entries(fields).filter(([, value]) => value).map(([key, value]) => `${fieldLabels[key] ?? key}: ${key === "phone" && fields.country_code ? `${fields.country_code} ${value}` : value}`).join("\n")}`,
+      });
+      adminEmailSent = true;
     } catch (error) {
-      emailError = error instanceof Error ? error.message.slice(0, 1000) : "Email sending failed.";
-      console.error("Enquiry email failed", emailError);
-      await supabase.from("website_enquiries").update({ email_status: "failed", email_error: emailError }).eq("id", saved.id);
+      emailError = `Admin notification: ${error instanceof Error ? error.message.slice(0, 450) : "Email sending failed."}`;
+      console.error("Admin enquiry email failed", emailError);
     }
+
+    try {
+      await sendEmail({
+        from: RESEND_FROM_EMAIL, to: [fields.email.toLowerCase()],
+        subject: `We received your enquiry – ZenVentora (Ref: ${saved.id.slice(0, 8)})`,
+        html: customerHtml,
+        text: `Hi ${fields.full_name},\n\nThank you for contacting ZenVentora. We have received your ${config.title.toLowerCase()} and our team will review it.\n\nReference: ${saved.id}\n\nRegards,\nZenVentora Team\nsales@zenventora.in`,
+      });
+      customerEmailSent = true;
+    } catch (error) {
+      const customerError = `Customer acknowledgement: ${error instanceof Error ? error.message.slice(0, 450) : "Email sending failed."}`;
+      emailError = [emailError, customerError].filter(Boolean).join(" | ").slice(0, 1000);
+      console.error("Customer acknowledgement email failed", customerError);
+    }
+
+    const bothSent = adminEmailSent && customerEmailSent;
+    const anySent = adminEmailSent || customerEmailSent;
+    await supabase.from("website_enquiries").update({
+      email_status: bothSent ? "sent" : (anySent ? "partial" : "failed"),
+      resend_email_id: resendEmailId,
+      emailed_at: anySent ? new Date().toISOString() : null,
+      email_error: emailError || null,
+    }).eq("id", saved.id);
   }
 
+  const emailConfigured = Boolean(RESEND_API_KEY && RESEND_FROM_EMAIL);
+  const bothEmailsSent = adminEmailSent && customerEmailSent;
   return json({
     success: true,
-    message: emailSent
-      ? "Thank you. Your enquiry has been saved and the team notification email was accepted by the email provider."
-      : (RESEND_API_KEY && RESEND_FROM_EMAIL
-        ? "Your enquiry was saved, but the automatic notification email could not be sent. Please contact sales@zenventora.in and share the reference below."
+    message: bothEmailsSent
+      ? "Thank you. Your enquiry has been received. A confirmation email has been sent, and the team has been notified."
+      : (emailConfigured
+        ? "Your enquiry was saved. Email notification may be incomplete; please keep your reference number."
         : "Your enquiry was saved, but email notifications are not configured yet. Please contact sales@zenventora.in and share the reference below."),
     reference: saved.id,
-    emailSent,
-    emailStatus: emailSent ? "sent" : (RESEND_API_KEY && RESEND_FROM_EMAIL ? "failed" : "not_configured"),
+    adminEmailSent,
+    customerEmailSent,
+    emailStatus: !emailConfigured ? "not_configured" : (bothEmailsSent ? "sent" : (adminEmailSent || customerEmailSent ? "partial" : "failed")),
   }, 200, origin);
 });
