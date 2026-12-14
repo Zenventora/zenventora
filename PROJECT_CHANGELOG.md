@@ -1,5 +1,15 @@
 # ZenVentora Website — Project Change Log
 
+## 2026-12-14 — Add Fancy Corner Online to client project showcases
+
+- **Request:** Add Fancy Corner Online as a client project in the homepage, Online Solutions page, and Website page, matching the existing customer showcase cards without changing other page content or design.
+- **Files and pages affected:** Updated `index.html`, `online-solutions/index.html`, and `website/index.html`.
+- **Changes:** Added the supplied Fancy Corner Online logo URL (`https://fancycorner.in/images/logo.jpeg`), descriptive alt text, an existing-style text fallback if the image fails, and a concise online-shopping project description. Categorized the homepage and Online Solutions cards as **Online Solutions** and the Website page card as **Website**.
+- **Scope control:** No existing customer cards, page sections, layout styles, navigation, forms, SEO metadata, or other content were changed.
+- **Verification:** Confirmed the new card is inserted into each existing client-project carousel and each page retains its original carousel controls. Live image loading, deployed rendering, and carousel interaction still require browser verification.
+- **Commits:** `f124d6ade48f23dce08cee4fdc1b50f21fb01b34` (homepage), `2cea10412e7c5a3d1fc987ead3714cbfd60fa8cd` (Online Solutions), `7fa7ccde415d5e15b67222200b6fe2bdf901a29d` (Website).
+- **Deployment:** GitHub commits completed; production deployment not yet verified.
+
 
 ## 2026-12-12 — Keep enquiry reference IDs internal only
 
