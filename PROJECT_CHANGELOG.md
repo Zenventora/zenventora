@@ -1,5 +1,13 @@
 # ZenVentora Website — Project Change Log
 
+## 2026-12-14 — Remove unconfirmed client showcase entries
+
+- **Request:** Remove the Wisdom Coding card from the Website page and the Askelan Communications card from the Online Solutions page; make no other changes.
+- **Files and pages affected:** `website/index.html` and `online-solutions/index.html`.
+- **Changes:** Removed only the two specified client carousel articles. Existing confirmed client cards, including Fancy Corner Online, and all carousel controls, styles, page sections, navigation, forms, and metadata were left unchanged.
+- **Verification:** Source checks confirm the specified card blocks were removed. Production deployment and live carousel rendering remain to be verified.
+- **Commits:** `8d2d873cc631d06e0fc8ad5afa7f02841a02cab4` (Website page), `9d8e25c94543d64466f3394a78db1f88ea1a3c5b` (Online Solutions page).
+
 ## 2026-12-14 — Add Fancy Corner Online to client project showcases
 
 - **Request:** Add Fancy Corner Online as a client project in the homepage, Online Solutions page, and Website page, matching the existing customer showcase cards without changing other page content or design.
