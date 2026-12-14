@@ -1,3 +1,13 @@
+## 2026-12-14 — Add Gulab Hospitality property websites to client showcases
+
+- **Request:** Add Cloudskape Resort, Serenity Suites, and De Santhosh Residency alongside the existing Gulab Hospitality showcase, using the supplied profile images and property URLs as references. Keep the existing page design and unrelated content unchanged.
+- **Files and pages affected:** `index.html`, `website/index.html`, and `online-solutions/index.html`.
+- **Changes:** Added one existing-style client carousel card for each of the three property brands on all three requested pages. Used the supplied Instagram profile-image URLs, descriptive alt text, and text fallbacks. Homepage and Online Solutions cards are categorized as Online Solutions; Website page cards are categorized as Website.
+- **Content scope:** Descriptions are short and limited to the supplied property positioning: nature retreat, business/leisure hotel, and city-centre accommodation. No additional services, ratings, amenities, or claims were introduced.
+- **Layout / behavior:** Reused the existing carousel card markup; no CSS, JavaScript, navigation, pricing, or other page sections changed.
+- **Verification:** Source-level check confirms three property cards were added after the parent Gulab Hospitality card in each of the three requested carousels. Instagram-hosted image availability and live browser rendering depend on the external image URLs and deployment.
+- **Deployment:** GitHub source update pending.
+
 # ZenVentora Website — Project Change Log
 
 ## 2026-12-14 — Add Gulab Hospitality to client project showcases
