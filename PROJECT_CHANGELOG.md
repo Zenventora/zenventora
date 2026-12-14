@@ -1,5 +1,13 @@
 # ZenVentora Website — Project Change Log
 
+## 2026-12-14 — Add Gulab Hospitality to client project showcases
+
+- **Request:** Add Gulab Hospitality to the homepage, Website page, and Online Solutions page using the supplied logo and the existing Fancy Corner-style client card, without unrelated changes.
+- **Files and pages affected:** `index.html`, `website/index.html`, and `online-solutions/index.html`.
+- **Changes:** Added one Gulab Hospitality card to each existing client carousel, using the supplied logo URL, descriptive alt text, the existing image-failure fallback, and a concise hospitality website description. The homepage and Online Solutions cards are categorized as **Online Solutions**; the Website page card is categorized as **Website**. No other page sections or styles were changed.
+- **Verification:** Source updates committed to `main`; deployment and live rendering still need verification.
+- **Commits:** `744aa9e7187ac6b95842e9468ac54866a24f323d`, `f2901f63c3d2a6333a2017d93989596d6c42cc12`, `ac21556c91b0144549495e49d568340928dec744`.
+
 ## 2026-12-14 — Remove unconfirmed client showcase entries
 
 - **Request:** Remove the Wisdom Coding card from the Website page and the Askelan Communications card from the Online Solutions page; make no other changes.
