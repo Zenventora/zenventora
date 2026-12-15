@@ -461,3 +461,9 @@ The complete historical chat transcript has not yet been supplied in this worksp
 - Changed the shared mobile navigation to use delegated click handling, so dynamically injected navigation links close the mobile menu after selection.
 - Preserved the existing website, online-solutions, eMenu, contact, partner, webinar, enquiry, demo, signup, and authentication flows and their existing form endpoints.
 - QA completed at source level: route inventory, canonical page titles/descriptions, form presence, shared navigation injection, sitemap entries, and source diffs reviewed. Live browser/device rendering, live form submissions, external asset availability, and production deployment remain to be verified separately.
+
+
+## 2026-12-15 — AEO product entity clarification
+- Added a dedicated Zoho POS Consulting section to llms.txt.
+- Documented the separate official Zoho POS for Retail and Zoho POS for Restaurants destinations and their distinct workflow focus.
+- Clarified the difference between Zoho POS for Restaurants, ZenVentora eMenu, and the planned ZenVentora Restaurant Management solution.
