@@ -103,6 +103,15 @@ button,input,select,textarea {
     color: var(--teal);
 }
 
+/* Keep the current page link visually consistent with the hover state. */
+html body header.site-header .nav-menu > a[aria-current="page"],
+html body header.site-header .nav-menu > a.active {
+    color: var(--teal) !important;
+    background: transparent !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+}
+
 .nav-toggle {
     display: none;
     border: 1px solid var(--line);
