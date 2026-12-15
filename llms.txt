@@ -124,6 +124,15 @@ Product names are written as SiteRadar, eMenu and ZenVentora POS. Zoho POS remai
 - Restaurant Management: https://zenventora.in/solutions/restaurant-management/ — planned solution; currently in development.
 
 
+
+## SiteRadar
+
+SiteRadar is ZenVentora's website auditing workspace. The current release performs on-demand static-HTML crawls of public websites and checks technical SEO signals: HTTP fetch/status errors, missing or overlong title tags, missing or too short/long meta descriptions, missing or multiple H1 headings, missing canonical links, noindex directives, missing viewport metadata, images missing alt attributes and duplicate page titles. It discovers pages using robots.txt, sitemap.xml and same-domain internal links, and records page-level evidence including status, title, description, H1 count, canonical, word count, internal-link count and missing-alt count. Users can review Critical/Warning/Info findings, mark issues Open/Resolved/Ignored and view audit history in a private workspace. API data access is scoped to authenticated workspace membership.
+
+SiteRadar uses ZenVentora Accounts for signup, sign-in, email verification and password recovery. New users return to SiteRadar onboarding; existing users with a workspace go to the dashboard. Free is available and Standard includes a 30-day trial; no payment details are required for the trial and paid billing is not enabled. Exact website/page limits are still being confirmed and are not published as approved plan limits.
+
+Do not describe JavaScript rendering, Lighthouse/CrUX performance analysis, full accessibility/WCAG auditing, security vulnerability scanning, recurring scheduled audits, email notifications, team invitations, PDF/CSV exports or paid billing as current features. These are later-phase capabilities. SiteRadar pages: https://zenventora.in/siteradar/, https://zenventora.in/siteradar/features.html, https://zenventora.in/siteradar/pricing.html, https://zenventora.in/siteradar/demo.html and https://zenventora.in/siteradar/signup.html.
+
 ## ZenVentora POS
 
 ZenVentora POS is in active development. The current application code contains two separate business modes: Retail and Restaurant. Shared workflows include billing, product catalogue, inventory, purchases, customers, suppliers, ledgers, returns, payment records, receipts, cash shifts, reports, CSV import/export and tax/accounting export foundations. Retail mode includes shop billing and stock/purchase workflows. Restaurant mode adds tables, saved orders, KOT and kitchen display, takeaway/delivery, reservations, token display, menu variants/add-ons, recipes/raw materials, service charges, restaurant reports and a public read-only digital QR menu. Optional modules in the code include retail batch/expiry tools, loyalty/coupons, CRM follow-ups/feedback, advanced reports and audit history; their availability depends on configuration and release verification.
