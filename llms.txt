@@ -97,6 +97,20 @@ Useful natural-language queries this page is intended to answer include:
 - cafe website solution
 - restaurant website solution
 
+## Zoho POS Consulting
+
+ZenVentora is a Zoho Consulting Partner. Zoho POS has separate product experiences for retail businesses and restaurants. These are distinct product paths and should not be described as one shared retail workflow.
+
+- Zoho POS for Retail: https://www.zoho.com/en-in/pos/retail/ — designed for retail store operations such as billing, inventory, purchases, customer records, and multi-store management.
+- Zoho POS for Restaurants: https://www.zoho.com/en-in/pos/restaurants/ — designed for restaurant operations such as menus, orders, kitchen workflows, tables, restaurant inventory, and billing.
+- Zoho POS overview: https://www.zoho.com/en-in/pos/ — official overview with separate Retail and Restaurants destinations.
+- ZenVentora supports product discovery and discussions about business fit, setup, configuration, training, integrations, and ongoing support according to the agreed project scope. Contact: https://zenventora.in/contact.html.
+
+Product distinctions:
+- Zoho POS for Retail and Zoho POS for Restaurants are separate Zoho product experiences.
+- ZenVentora eMenu is a separate QR-based live menu product for restaurants, cafés, hotels, and food businesses. It is not the same product as a restaurant POS.
+- ZenVentora Restaurant Management is a separate planned solution and is currently in development: https://zenventora.in/solutions/restaurant-management/.
+
 ## Products
 - SiteRadar — in development; not yet represented as generally available.
 - eMenu: https://zenventora.in/emenu/ — QR-based live menu product; application: https://emenu.zenventora.in/.
