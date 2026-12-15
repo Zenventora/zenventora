@@ -97,6 +97,15 @@ Useful natural-language queries this page is intended to answer include:
 - cafe website solution
 - restaurant website solution
 
+## Products
+- SiteRadar: https://siteradar.zenventora.in/ — website and business monitoring product; availability and capabilities should be checked on its product site.
+- eMenu: https://zenventora.in/emenu/ — QR-based live menu product; application: https://emenu.zenventora.in/.
+- ZenVentora POS: planned product; currently in development and not represented as generally available.
+
+## Solutions
+- Hospital Management: https://zenventora.in/solutions/hospital-management/ — planned solution; currently in development.
+- Restaurant Management: https://zenventora.in/solutions/restaurant-management/ — planned solution; currently in development.
+
 ## E-menu
 
 E-menu marketing page: https://zenventora.in/emenu/. E-menu application: https://emenu.zenventora.in/.
