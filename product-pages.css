@@ -1,0 +1,73 @@
+:root{--product-ink:#11263f;--product-muted:#60748a;--product-line:#dce7ef;--product-soft:#f3f8fb;--product-teal:#0d9488;--product-blue:#0a3d91}
+.product-shell{color:var(--product-ink);font-family:Inter,system-ui,sans-serif}
+.product-wrap{width:min(1160px,calc(100% - 40px));margin-inline:auto}
+.product-subnav{background:#fff;border-bottom:1px solid var(--product-line);position:relative;z-index:20}
+.product-subnav .product-wrap{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:54px}
+.product-subnav strong{font-size:13px;color:var(--product-blue);letter-spacing:.02em}
+.product-subnav nav{display:flex;gap:8px;flex-wrap:wrap}
+.product-subnav a,.product-footer a{color:#52677d;text-decoration:none;font-size:13px;font-weight:650;padding:8px 10px;border-radius:8px}
+.product-subnav a:hover,.product-subnav a[aria-current=page]{background:#edf8f7;color:#087f7b}
+.product-hero{padding:76px 0 66px;background:radial-gradient(circle at 84% 15%,rgba(13,148,136,.14),transparent 28%),linear-gradient(135deg,#f5f9fc,#edf7f7)}
+.product-hero-grid{display:grid;grid-template-columns:1.12fr .88fr;align-items:center;gap:52px}
+.product-kicker{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#0b8882;margin:0 0 16px}
+.product-hero h1{font-size:clamp(2.35rem,5vw,4.35rem);line-height:1.04;letter-spacing:-.055em;max-width:760px;margin:0;color:#102e4d}
+.product-lead{font-size:18px;line-height:1.75;color:#52677d;max-width:680px;margin:22px 0 0}
+.product-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.product-button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border-radius:11px;text-decoration:none;font-weight:800;font-size:14px;background:#0d9488;color:#fff;border:1px solid #0d9488;box-shadow:0 10px 24px rgba(13,148,136,.16)}
+.product-button:hover{background:#087c78;color:#fff}
+.product-button.secondary{background:#fff;color:#123e65;border-color:#cad9e5;box-shadow:none}
+.product-trust{display:flex;gap:16px;flex-wrap:wrap;margin-top:22px;color:#61758a;font-size:13px}
+.product-trust span:before{content:"✓";color:#0d9488;font-weight:900;margin-right:7px}
+.product-preview{background:#fff;border:1px solid #dce8ef;border-radius:22px;padding:26px;box-shadow:0 24px 60px rgba(16,48,75,.09)}
+.product-preview .preview-top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #edf1f5;padding-bottom:16px;margin-bottom:16px}
+.product-preview .preview-top strong{font-size:14px}.product-preview .preview-top span{font-size:11px;color:#0b8882;font-weight:800;background:#e9f8f6;padding:7px 10px;border-radius:30px}
+.preview-stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.preview-stat{background:#f5f8fb;border:1px solid #e8eef3;border-radius:13px;padding:15px}
+.preview-stat b{display:block;font-size:22px;color:#123e65}.preview-stat small{color:#6b7f92;font-size:11px}
+.preview-lines{display:grid;gap:9px;margin-top:14px}.preview-line{height:10px;border-radius:10px;background:#e9f0f5}.preview-line:nth-child(2){width:84%}.preview-line:nth-child(3){width:68%}
+.product-section{padding:70px 0}
+.product-section.soft{background:#f5f9fb}
+.product-heading{max-width:760px;margin:0 auto 34px;text-align:center}
+.product-heading .product-kicker{margin-bottom:12px}
+.product-heading h2{font-size:clamp(1.8rem,3.2vw,2.7rem);letter-spacing:-.04em;line-height:1.12;margin:0;color:#102e4d}
+.product-heading p{color:#61758a;line-height:1.75;font-size:15px;margin:14px 0 0}
+.product-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.product-card{background:#fff;border:1px solid var(--product-line);border-radius:17px;padding:23px;box-shadow:0 8px 24px rgba(15,59,104,.035)}
+.product-card .card-icon{width:38px;height:38px;border-radius:12px;background:#eaf7f6;color:#087f7b;display:grid;place-items:center;font-weight:900;margin-bottom:15px}
+.product-card h3{font-size:17px;margin:0 0 9px;color:#173b5c}.product-card p{font-size:14px;line-height:1.7;color:#62768b;margin:0}
+.product-card ul,.product-list{padding-left:19px;margin:13px 0 0;color:#566c81;font-size:13px;line-height:1.8}
+.product-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:step}
+.product-step{background:#fff;border:1px solid var(--product-line);border-radius:16px;padding:22px}
+.product-step:before{counter-increment:step;content:"0" counter(step);display:block;font-size:12px;font-weight:900;letter-spacing:.12em;color:#0d9488;margin-bottom:12px}
+.product-step h3{margin:0 0 8px;font-size:16px}.product-step p{margin:0;color:#62768b;font-size:14px;line-height:1.7}
+.product-pricing-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;max-width:900px;margin:auto}
+.product-plan{background:#fff;border:1px solid var(--product-line);border-radius:20px;padding:28px;position:relative}
+.product-plan.featured{border:2px solid #0d9488;box-shadow:0 18px 42px rgba(13,148,136,.1)}
+.product-plan h3{font-size:20px;margin:0 0 8px}.product-plan .plan-price{font-size:30px;font-weight:900;letter-spacing:-.04em;color:#123e65;margin:12px 0 4px}.product-plan .plan-note{font-size:13px;color:#718397;line-height:1.6}
+.product-plan ul{padding-left:19px;color:#5d7185;font-size:14px;line-height:1.9;margin:18px 0 24px}
+.product-plan .product-button{width:100%;box-sizing:border-box}
+.product-note{max-width:880px;margin:22px auto 0;padding:15px 18px;border:1px solid #dce8ef;border-radius:12px;background:#f7fafc;color:#60748a;font-size:13px;line-height:1.7}
+.product-faq{max-width:880px;margin:0 auto;display:grid;gap:10px}
+.product-faq details{border:1px solid var(--product-line);border-radius:13px;background:#fff;padding:17px 19px}
+.product-faq summary{font-weight:800;color:#193b5a;cursor:pointer}
+.product-faq p{font-size:14px;line-height:1.7;color:#61758a;margin:12px 0 0}
+.product-cta-band{padding:46px 0;background:linear-gradient(120deg,#0b3158,#0d7778);color:#fff}
+.product-cta-band .product-wrap{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.product-cta-band h2{font-size:clamp(1.55rem,3vw,2.25rem);margin:0;letter-spacing:-.035em}
+.product-cta-band p{color:#d1e7ea;margin:9px 0 0;line-height:1.65}
+.product-cta-band .product-button{background:#fff;color:#0b4964;border-color:#fff;box-shadow:none;white-space:nowrap}
+.product-footer{background:#07192e;color:#d7e3ec;padding:34px 0 26px}
+.product-footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px}
+.product-footer strong{color:#fff}.product-footer p{font-size:13px;line-height:1.7;color:#aebdca;max-width:400px}
+.product-footer nav{display:grid;gap:4px;align-content:start}.product-footer nav a{color:#c4d2dd;padding:5px 0}.product-footer nav a:hover{color:#fff}
+.product-footer-bottom{border-top:1px solid #20364c;margin-top:22px;padding-top:17px;font-size:12px;color:#9fb0c0}
+.product-breadcrumb{font-size:12px;color:#718397;margin-bottom:18px}.product-breadcrumb a{color:#0b8882;text-decoration:none}
+.product-demo-card{max-width:760px;margin:auto;background:#fff;border:1px solid var(--product-line);border-radius:20px;padding:30px;box-shadow:0 14px 40px rgba(15,59,104,.06)}
+.product-demo-card p{color:#61758a;line-height:1.7}
+@media(max-width:900px){.product-hero-grid{grid-template-columns:1fr;gap:32px}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.product-steps{grid-template-columns:1fr}.product-footer-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.product-wrap{width:min(100% - 28px,1160px)}.product-hero{padding:52px 0 46px}.product-lead{font-size:16px}.product-section{padding:50px 0}.product-grid,.product-pricing-grid,.product-footer-grid{grid-template-columns:1fr}.product-subnav .product-wrap{align-items:flex-start;flex-direction:column;padding:12px 0}.product-subnav nav{gap:2px}.product-subnav a{padding:7px 8px;font-size:12px}.product-cta-band .product-wrap{align-items:flex-start;flex-direction:column}.product-preview{padding:18px}.product-demo-card{padding:22px}}
+
+/* The standalone eMenu signup layout keeps its centered form below the shared site navigation. */
+body.emenu-signup-page{display:block;padding:0;min-height:100vh}
+body.emenu-signup-page .layout{margin:34px auto 48px}
+body.emenu-signup-page .site-header{width:100%}
