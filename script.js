@@ -16,10 +16,10 @@
   setMenu(false);
   navToggle.addEventListener('click', () => setMenu(!navMenu.classList.contains('open')));
 
-  navMenu.querySelectorAll('a').forEach((link) => {
-    link.addEventListener('click', () => {
-      if (mobileNav.matches) setMenu(false);
-    });
+  // Delegate to the menu so links injected later by the shared navigation script also close it.
+  navMenu.addEventListener('click', (event) => {
+    const link = event.target.closest('a');
+    if (link && mobileNav.matches) setMenu(false);
   });
 
   document.addEventListener('click', (event) => {
