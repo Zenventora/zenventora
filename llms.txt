@@ -112,9 +112,12 @@ Product distinctions:
 - ZenVentora Restaurant Management is a separate planned solution and is currently in development: https://zenventora.in/solutions/restaurant-management/.
 
 ## Products
-- SiteRadar — in development; not yet represented as generally available.
-- eMenu: https://zenventora.in/emenu/ — QR-based live menu product; application: https://emenu.zenventora.in/.
-- ZenVentora POS: planned product; currently in development and not represented as generally available.
+ZenVentora's public product set consists of exactly three products:
+- SiteRadar: https://zenventora.in/siteradar/overview.html — website auditing for SEO, performance and accessibility, with page-level findings, audit history, comparisons, exports and recurring audit controls. The current application entry is https://zenventora.in/siteradar/.
+- eMenu: https://zenventora.in/emenu/ — a QR-based digital menu for restaurants, cafés, hotels and food businesses. Features, pricing, demo and signup: https://zenventora.in/emenu/features.html, https://zenventora.in/emenu/pricing.html, https://zenventora.in/emenu/request-demo.html and https://zenventora.in/emenu/signup.html.
+- ZenVentora POS: https://zenventora.in/pos/ — a mobile-first POS product with retail and restaurant business workflows. Features, pricing, demo and signup: https://zenventora.in/pos/features.html, https://zenventora.in/pos/pricing.html, https://zenventora.in/pos/demo.html and https://zenventora.in/pos/signup.html.
+
+Product names are written as SiteRadar, eMenu and ZenVentora POS. Zoho POS remains a separate partner product and is not one of ZenVentora's three owned products.
 
 ## Solutions
 - Hospital Management: https://zenventora.in/solutions/hospital-management/ — planned solution; currently in development.
@@ -122,7 +125,7 @@ Product distinctions:
 
 ## E-menu
 
-E-menu marketing page: https://zenventora.in/emenu/. E-menu application: https://emenu.zenventora.in/.
+eMenu marketing page: https://zenventora.in/emenu/. Features: https://zenventora.in/emenu/features.html. Pricing: https://zenventora.in/emenu/pricing.html. Demo: https://zenventora.in/emenu/request-demo.html. Signup: https://zenventora.in/emenu/signup.html. Application: https://emenu.zenventora.in/.
 
 E-menu by Zenventora is a QR-based live menu product for cafes, restaurants, hotels, and food businesses. It supports item-based menu creation, templates and styles, Today’s Menu availability, a permanent QR code, customer preview, and an existing-menu file upload path where businesses can upload, remove, replace, or add menu files. Visit https://emenu.zenventora.in/ for features and FAQs.
 

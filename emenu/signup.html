@@ -29,8 +29,10 @@ button.primary{width:100%;height:49px;border:0;border-radius:10px;background:#0e
 @media(max-width:760px){body{padding:14px}.layout{grid-template-columns:1fr;min-height:0}.intro{padding:30px 26px}.eyebrow{margin-top:28px}.intro h1{font-size:30px}.points{display:none}.formside{padding:34px 25px 38px}}
 </style>
   <link rel="stylesheet" href="../zenventora.css?v=1">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../product-pages.css">
 </head>
-<body><div class="account-nav-actions" data-account-actions data-account-product="emenu" style="position:fixed;top:18px;right:22px;z-index:20"></div>
+<body><header class="site-header" data-header><nav class="nav container" aria-label="Primary navigation"><a class="brand" href="../" aria-label="ZenVentora home"><img class="brand-logo" src="../assets/zenventora-logo.svg" alt="ZenVentora logo"></a><button class="nav-toggle" type="button" aria-controls="nav-menu" aria-expanded="false" data-nav-toggle>Menu</button><div id="nav-menu" class="nav-menu" data-nav-menu><details class="nav-dropdown"><summary>Products</summary><div class="nav-dropdown-menu"><a href="../siteradar/overview.html">SiteRadar</a><a href="../emenu/">eMenu</a><a href="../pos/">ZenVentora POS</a></div></details><details class="nav-dropdown"><summary>Services</summary><div class="nav-dropdown-menu"><a href="../website/">Website Development</a><a href="../online-solutions/">Online Solutions</a></div></details><details class="nav-dropdown"><summary>Solutions</summary><div class="nav-dropdown-menu"><a href="../solutions/hospital-management/">Hospital Management</a><a href="../solutions/restaurant-management/">Restaurant Management</a></div></details><a href="../webinars/">Webinars</a><a href="../partner-with-us.html">Partner With Us</a><a href="../contact.html">Contact</a><div class="account-nav-actions" data-account-actions data-account-product="emenu"><a class="account-nav-link" href="https://accounts.zenventora.in/login?view=signin&amp;product=emenu">Sign in</a><a class="btn btn-primary btn-small account-get-started account-cta" data-account-cta="signup" data-account-product="emenu" href="https://accounts.zenventora.in/signup?view=signup&amp;product=emenu">Get Started</a></div></div></nav></header><div class="product-subnav"><div class="product-wrap"><strong>eMenu</strong><nav aria-label="eMenu pages"><a href="./">Overview</a><a href="features.html">Features</a><a href="pricing.html">Pricing</a><a href="request-demo.html">Demo</a><a href="signup.html">Sign up</a></nav></div></div><div class="account-nav-actions" data-account-actions data-account-product="emenu" style="position:fixed;top:18px;right:22px;z-index:20"></div>
 <main class="layout">
 <section class="intro">
 <div class="brand"><img src="https://zenventora.in/assets/zenventora-logo.svg" alt="ZenVentora"><span>ZENVENTORA <span class="product">eMenu</span></span></div>
@@ -89,7 +91,7 @@ button.primary{width:100%;height:49px;border:0;border-radius:10px;background:#0e
     const name=document.getElementById('name').value.trim(),phone=document.getElementById('phone').value.trim(),email=document.getElementById('email').value.trim().toLowerCase(),password=document.getElementById('password').value;
     pendingEmail=email;submit.disabled=true;submit.textContent='Creating account…';msg.className='message';
     try{
-      const {data,error}=await supabase.auth.signUp({email,password,options:{data:{full_name:name,phone_number:phone,product:'emenu'},emailRedirectTo:location.origin+location.pathname+'?verified=1'}});
+      const {data,error}=await supabase.auth.signUp({email,password,options:{data:{full_name:name,phone_number:phone,product:'emenu',plan:(new URLSearchParams(location.search).get('plan')==='standard'?'standard':'free')},emailRedirectTo:location.origin+location.pathname+'?verified=1'}});
       if(error)throw error;
       if(data.user&&Array.isArray(data.user.identities)&&data.user.identities.length===0)throw new Error('An account with this email already exists. Please use Sign in.');
       if(data.session){await finish(data.session);return;}
@@ -109,5 +111,7 @@ button.primary{width:100%;height:49px;border:0;border-radius:10px;background:#0e
 })();
 </script>
   <script type="module" src="../zenventora.js?v=master-20261111"></script>
+  <script src="../script.js" defer></script>
+  <footer class="product-footer"><div class="product-wrap"><div class="product-footer-grid"><div><strong>ZenVentora · eMenu</strong><p>Build, publish and update a live digital menu with a permanent QR code.</p></div><nav><a href="./">Overview</a><a href="features.html">Features</a><a href="pricing.html">Pricing</a><a href="request-demo.html">Demo</a></nav><nav><a href="../">Main website</a><a href="../contact.html">Contact</a><a href="https://wa.me/919360782707">WhatsApp: +91 93607 82707</a></nav></div><div class="product-footer-bottom">© 2026 ZenVentora. All rights reserved.</div></div></footer>
 </body>
 </html>
