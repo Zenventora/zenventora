@@ -123,11 +123,13 @@ Product names are written as SiteRadar, eMenu and ZenVentora POS. Zoho POS remai
 - Hospital Management: https://zenventora.in/solutions/hospital-management/ — planned solution; currently in development.
 - Restaurant Management: https://zenventora.in/solutions/restaurant-management/ — planned solution; currently in development.
 
-## E-menu
+## eMenu
 
 eMenu marketing page: https://zenventora.in/emenu/. Features: https://zenventora.in/emenu/features.html. Pricing: https://zenventora.in/emenu/pricing.html. Demo: https://zenventora.in/emenu/request-demo.html. Signup: https://zenventora.in/emenu/signup.html. Application: https://emenu.zenventora.in/.
 
-E-menu by Zenventora is a QR-based live menu product for cafes, restaurants, hotels, and food businesses. It supports item-based menu creation, templates and styles, Today’s Menu availability, a permanent QR code, customer preview, and an existing-menu file upload path where businesses can upload, remove, replace, or add menu files. Visit https://emenu.zenventora.in/ for features and FAQs.
+ZenVentora eMenu is a QR-based digital menu product for restaurants, cafés, hotels and food businesses. The production application supports business profile details; menu categories and item management; item names, descriptions, prices, images and dietary or highlight labels; voice-assisted item entry in supported browsers; day-based item availability and a Today’s Menu toggle that resets for the next local day; a configurable Today’s Special section; available menu templates and customer preview; and two separate menu-maintenance modes (structured item editor or existing-menu image upload). Upload mode accepts PNG, JPG and WebP images, up to 20 images per menu and 15MB per image. Generating the QR code also publishes the menu; customers open the public menu in a mobile browser and the same QR entry point remains usable when menu content is updated.
+
+The currently published eMenu plan is Free at ₹0. A Standard plan is available for discussion through the demo/enquiry flow, but its price and entitlements are not published as confirmed values. eMenu is a digital-menu publishing product; do not describe online ordering, payment collection, POS billing or inventory management as current eMenu capabilities. Visit https://emenu.zenventora.in/ for the application.
 
 ## Dedicated Enquiry Pages
 
