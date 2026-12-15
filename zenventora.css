@@ -33,3 +33,5 @@
 .nav-item-status{display:block;font-size:10px;line-height:1.2;color:var(--muted,#64748b);font-weight:600}
 @media(max-width:680px){.zv-brand-marquee{padding:30px 0 36px}.zv-brand-marquee-heading{padding:0 18px}.zv-brand-marquee-group{gap:34px;padding-inline:20px}.zv-brand-logo{width:112px;height:58px}.zv-brand-logo img{max-height:42px}}
 @media(prefers-reduced-motion:reduce){.zv-brand-marquee-track{animation:none;transform:none}.zv-brand-marquee-viewport{overflow-x:auto;mask-image:none;-webkit-mask-image:none}.zv-brand-marquee-group[aria-hidden="true"]{display:none}}
+
+.nav-dropdown-coming-soon{display:block;padding:10px 14px;color:var(--muted,#64748b);font-size:14px;line-height:1.35;cursor:default}.nav-dropdown-coming-soon small{display:block;margin-top:2px;font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
