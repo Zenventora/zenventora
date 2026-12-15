@@ -37,7 +37,7 @@
 
 /* Services opens only on tap/click on touch/mobile; desktop supports hover and keyboard. */
 (() => {
-  const desktopHover = window.matchMedia('(hover: hover) and (min-width: 961px)');
+  const desktopHover = window.matchMedia('(hover: hover) and (min-width: 1121px)');
   document.querySelectorAll('.nav-dropdown').forEach((dropdown) => {
     const summary = dropdown.querySelector(':scope > summary');
     if (!summary) return;
