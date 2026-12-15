@@ -348,7 +348,7 @@ function installGlobalNavigation() {
     menu.querySelectorAll(":scope > a, :scope > details").forEach(node => node.remove());
     const groups = [
       { title: "Products", links: [
-        ["SiteRadar", "https://siteradar.zenventora.in/"],
+        ["SiteRadar — In development", null],
         ["eMenu", "/emenu/"],
         ["ZenVentora POS — Coming soon", null]
       ]},
@@ -407,7 +407,7 @@ function installGlobalNavigation() {
     nav.dataset.globalFooterNav = "true";
     nav.className = "footer-navigation-groups";
     const columns = [
-      ["Products", [["SiteRadar","https://siteradar.zenventora.in/"],["eMenu","/emenu/"],["ZenVentora POS — Coming soon",null]]],
+      ["Products", [["SiteRadar — In development",null],["eMenu","/emenu/"],["ZenVentora POS — Coming soon",null]]],
       ["Services", [["Website Development","/website/"],["Online Solutions","/online-solutions/"]]],
       ["Solutions", [["Hospital Management","/solutions/hospital-management/"],["Restaurant Management","/solutions/restaurant-management/"]]],
       ["Webinars", [["Upcoming & Current Webinars","/webinars/"]]]
