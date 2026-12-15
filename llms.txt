@@ -115,13 +115,20 @@ Product distinctions:
 ZenVentora's public product set consists of exactly three products:
 - SiteRadar: https://zenventora.in/siteradar/overview.html — website auditing for SEO, performance and accessibility, with page-level findings, audit history, comparisons, exports and recurring audit controls. The current application entry is https://zenventora.in/siteradar/.
 - eMenu: https://zenventora.in/emenu/ — a QR-based digital menu for restaurants, cafés, hotels and food businesses. Features, pricing, demo and signup: https://zenventora.in/emenu/features.html, https://zenventora.in/emenu/pricing.html, https://zenventora.in/emenu/request-demo.html and https://zenventora.in/emenu/signup.html.
-- ZenVentora POS: https://zenventora.in/pos/ — a mobile-first POS product with retail and restaurant business workflows. Features, pricing, demo and signup: https://zenventora.in/pos/features.html, https://zenventora.in/pos/pricing.html, https://zenventora.in/pos/demo.html and https://zenventora.in/pos/signup.html.
+- ZenVentora POS: https://zenventora.in/pos/ — a point-of-sale product in active development with separate Retail and Restaurant business modes. Features: https://zenventora.in/pos/features.html. Pricing status: https://zenventora.in/pos/pricing.html. Demo availability and signup status pages are not open for bookings or new accounts yet: https://zenventora.in/pos/demo.html and https://zenventora.in/pos/signup.html. No POS-specific public prices, plan limits, trial duration or live paid subscription activation have been approved.
 
 Product names are written as SiteRadar, eMenu and ZenVentora POS. Zoho POS remains a separate partner product and is not one of ZenVentora's three owned products.
 
 ## Solutions
 - Hospital Management: https://zenventora.in/solutions/hospital-management/ — planned solution; currently in development.
 - Restaurant Management: https://zenventora.in/solutions/restaurant-management/ — planned solution; currently in development.
+
+
+## ZenVentora POS
+
+ZenVentora POS is in active development. The current application code contains two separate business modes: Retail and Restaurant. Shared workflows include billing, product catalogue, inventory, purchases, customers, suppliers, ledgers, returns, payment records, receipts, cash shifts, reports, CSV import/export and tax/accounting export foundations. Retail mode includes shop billing and stock/purchase workflows. Restaurant mode adds tables, saved orders, KOT and kitchen display, takeaway/delivery, reservations, token display, menu variants/add-ons, recipes/raw materials, service charges, restaurant reports and a public read-only digital QR menu. Optional modules in the code include retail batch/expiry tools, loyalty/coupons, CRM follow-ups/feedback, advanced reports and audit history; their availability depends on configuration and release verification.
+
+Do not describe multi-outlet management, offline billing/reconciliation, customer QR table ordering, full tax-provider/e-invoicing integration or live paid subscriptions as released capabilities. The product's public signup and live demo booking are not open. Free and Standard are proposed plan labels only; POS-specific prices, limits, trial duration and entitlements have not been approved. The existing application hostname and Puravigal Accounts integration remain unchanged pending a coordinated domain/SSO migration.
 
 ## eMenu
 
