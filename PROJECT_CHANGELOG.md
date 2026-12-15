@@ -439,3 +439,5 @@ The complete historical chat transcript has not yet been supplied in this worksp
 - Preserved the current Zoho Consulting Partner hero positioning.
 - CTA rule: signup page action is “Sign up”; Free-plan CTA may say “Get Started Free”; paid-plan CTA may use “Get Started” / “Getting Started” as appropriate.
 - Pending QA: verify external logo availability and desktop/tablet/mobile rendering; audit footer, inner-page navigation, account flows, webinar registration, enquiry forms, sitemap and SEO before release.
+
+- Updated both common and eMenu signup form submit-button labels to the requested exact wording, “Sign up”; this does not change authentication logic or account provisioning.
