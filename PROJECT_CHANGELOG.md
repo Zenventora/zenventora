@@ -426,3 +426,29 @@ The complete historical chat transcript has not yet been supplied in this worksp
 - Shortened the eMenu page title to a focused QR-menu phrase and aligned its social preview title and descriptions with the canonical marketing page.
 - Added the missing Twitter card title and description to the Website Development Enquiry page.
 - Kept visible page content, pricing distinctions, canonical URLs, sitemap routes and navigation unchanged; no keyword stuffing or unsupported ranking guarantees were added.
+
+# Project Changelog
+
+## 2026-12-15 — Main website architecture redesign (Phase 1)
+- Created isolated development branch: `feat/main-website-architecture-redesign`.
+- Updated the main website navigation to the approved Products, Services, Solutions, and Webinars structure.
+- Added the three approved product entries: SiteRadar, eMenu, and ZenVentora POS (marked Coming soon where a public destination is not yet available).
+- Added Hospital Management and Restaurant Management as planned solution destinations; landing pages remain part of the next implementation phase.
+- Added a continuous trusted-brand logo marquee immediately below the homepage hero, using existing client brand assets already present in the client-project showcase.
+- Left the existing client-project showcase content and slider untouched.
+- Preserved the current Zoho Consulting Partner hero positioning.
+- CTA rule: signup page action is “Sign up”; Free-plan CTA may say “Get Started Free”; paid-plan CTA may use “Get Started” / “Getting Started” as appropriate.
+- Pending QA: verify external logo availability and desktop/tablet/mobile rendering; audit footer, inner-page navigation, account flows, webinar registration, enquiry forms, sitemap and SEO before release.
+
+- Updated both common and eMenu signup form submit-button labels to the requested exact wording, “Sign up”; this does not change authentication logic or account provisioning.
+
+
+## 2026-12-15 — Main-site navigation and solution destinations (same-day completion pass)
+- Standardized the main ZenVentora website navigation across pages to Products, Services, Solutions, and Webinars, retaining Partner With Us and Contact as direct links.
+- Added footer navigation groups for Products, Services, Solutions, and Webinars while retaining the existing contact, social, legal and brand footer content.
+- Added public Hospital Management and Restaurant Management information pages. Both are explicitly marked in development; no unverified capabilities, integrations, release dates or pricing are claimed.
+- Added both public solution pages to the root sitemap and described the approved product/solution destinations in llms.txt.
+- Corrected the eMenu signup form's back-to-form state so its submit button continues to read “Sign up”.
+- Product navigation is limited to SiteRadar, eMenu and ZenVentora POS. POS is marked coming soon. SiteRadar is linked to its product domain; eMenu retains its existing marketing and application routes.
+- Preserved the existing enquiry forms, webinar registration markup and signup/authentication logic; no backend credentials or form endpoints were changed.
+- QA status: source-level checks only. Browser/device rendering, external logo availability, live form submissions, authentication journeys and production deployment require separate verification.
