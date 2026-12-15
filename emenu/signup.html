@@ -95,7 +95,7 @@ button.primary{width:100%;height:49px;border:0;border-radius:10px;background:#0e
       if(data.session){await finish(data.session);return;}
       document.getElementById('otpEmail').textContent=email;form.style.display='none';otp.classList.add('active');
       message('Verification code sent. Check your inbox and spam folder.','success');
-    }catch(err){message(err.message||'Could not create your eMenu account.','error');submit.disabled=false;submit.textContent='Create eMenu account';}
+    }catch(err){message(err.message||'Could not create your eMenu account.','error');submit.disabled=false;submit.textContent='Sign up';}
   });
   document.getElementById('verify').addEventListener('click',async function(){
     const token=document.getElementById('code').value.replace(/\D/g,'').slice(0,8);if(token.length<6)return message('Enter the verification code.','error');
