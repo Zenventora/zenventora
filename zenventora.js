@@ -369,17 +369,26 @@ function installGlobalNavigation() {
       details.appendChild(summary);
       const panel = document.createElement("div");
       panel.className = "nav-dropdown-menu";
+      let groupIsActive = false;
       group.links.forEach(([label, href]) => {
         const item = href ? document.createElement("a") : document.createElement("span");
         item.textContent = label;
         if (href) {
           item.href = href;
-          if (active(href)) { item.classList.add("active"); item.setAttribute("aria-current", "page"); }
+          if (active(href)) {
+            item.classList.add("active");
+            item.setAttribute("aria-current", "page");
+            groupIsActive = true;
+          }
         } else {
           item.className = "nav-dropdown-coming-soon";
         }
         panel.appendChild(item);
       });
+      if (groupIsActive) {
+        summary.classList.add("active");
+        summary.setAttribute("aria-current", "page");
+      }
       details.appendChild(panel);
       if (account) menu.insertBefore(details, account); else menu.appendChild(details);
     });
@@ -392,12 +401,12 @@ function installGlobalNavigation() {
     const partner = document.createElement("a");
     partner.href = "/partner-with-us.html";
     partner.textContent = "Partner With Us";
-    if (active("/partner-with-us.html")) partner.setAttribute("aria-current", "page");
+    if (active("/partner-with-us.html")) { partner.classList.add("active"); partner.setAttribute("aria-current", "page"); }
     if (account) menu.insertBefore(partner, account); else menu.appendChild(partner);
     const contact = document.createElement("a");
     contact.href = "/contact.html";
     contact.textContent = "Contact";
-    if (active("/contact.html")) contact.setAttribute("aria-current", "page");
+    if (active("/contact.html")) { contact.classList.add("active"); contact.setAttribute("aria-current", "page"); }
     if (account) menu.insertBefore(contact, account); else menu.appendChild(contact);
   }
 
