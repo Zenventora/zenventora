@@ -452,3 +452,12 @@ The complete historical chat transcript has not yet been supplied in this worksp
 - Product navigation is limited to SiteRadar, eMenu and ZenVentora POS. POS is marked coming soon. SiteRadar is linked to its product domain; eMenu retains its existing marketing and application routes.
 - Preserved the existing enquiry forms, webinar registration markup and signup/authentication logic; no backend credentials or form endpoints were changed.
 - QA status: source-level checks only. Browser/device rendering, external logo availability, live form submissions, authentication journeys and production deployment require separate verification.
+
+
+## 2026-12-15 — Main-site QA and messaging refinement
+- Clarified the homepage messaging so Zoho POS retail and restaurant offerings are presented as separate product paths, with retail workflows kept distinct from restaurant workflows.
+- Updated the homepage hero, introduction, Zoho Consulting Partner copy, POS section, solution cards, partner network and FAQ wording to reflect the separate product paths without removing either official Zoho POS destination.
+- Updated the homepage sitemap last-modified date to 2026-12-15.
+- Changed the shared mobile navigation to use delegated click handling, so dynamically injected navigation links close the mobile menu after selection.
+- Preserved the existing website, online-solutions, eMenu, contact, partner, webinar, enquiry, demo, signup, and authentication flows and their existing form endpoints.
+- QA completed at source level: route inventory, canonical page titles/descriptions, form presence, shared navigation injection, sitemap entries, and source diffs reviewed. Live browser/device rendering, live form submissions, external asset availability, and production deployment remain to be verified separately.
