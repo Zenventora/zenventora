@@ -67,4 +67,16 @@
       <image:loc>https://zenventora.in/assets/webinars/webinar-growth-visual.svg</image:loc>
       <image:title>Build Your Online Business and Digital Growth Skills webinar</image:title>
     </image:image></url>
+  <url>
+    <loc>https://zenventora.in/solutions/hospital-management/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://zenventora.in/solutions/restaurant-management/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
 </urlset>
