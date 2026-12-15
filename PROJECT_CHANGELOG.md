@@ -426,3 +426,16 @@ The complete historical chat transcript has not yet been supplied in this worksp
 - Shortened the eMenu page title to a focused QR-menu phrase and aligned its social preview title and descriptions with the canonical marketing page.
 - Added the missing Twitter card title and description to the Website Development Enquiry page.
 - Kept visible page content, pricing distinctions, canonical URLs, sitemap routes and navigation unchanged; no keyword stuffing or unsupported ranking guarantees were added.
+
+# Project Changelog
+
+## 2026-12-15 — Main website architecture redesign (Phase 1)
+- Created isolated development branch: `feat/main-website-architecture-redesign`.
+- Updated the main website navigation to the approved Products, Services, Solutions, and Webinars structure.
+- Added the three approved product entries: SiteRadar, eMenu, and ZenVentora POS (marked Coming soon where a public destination is not yet available).
+- Added Hospital Management and Restaurant Management as planned solution destinations; landing pages remain part of the next implementation phase.
+- Added a continuous trusted-brand logo marquee immediately below the homepage hero, using existing client brand assets already present in the client-project showcase.
+- Left the existing client-project showcase content and slider untouched.
+- Preserved the current Zoho Consulting Partner hero positioning.
+- CTA rule: signup page action is “Sign up”; Free-plan CTA may say “Get Started Free”; paid-plan CTA may use “Get Started” / “Getting Started” as appropriate.
+- Pending QA: verify external logo availability and desktop/tablet/mobile rendering; audit footer, inner-page navigation, account flows, webinar registration, enquiry forms, sitemap and SEO before release.
