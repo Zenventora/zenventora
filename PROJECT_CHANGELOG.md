@@ -441,3 +441,14 @@ The complete historical chat transcript has not yet been supplied in this worksp
 - Pending QA: verify external logo availability and desktop/tablet/mobile rendering; audit footer, inner-page navigation, account flows, webinar registration, enquiry forms, sitemap and SEO before release.
 
 - Updated both common and eMenu signup form submit-button labels to the requested exact wording, “Sign up”; this does not change authentication logic or account provisioning.
+
+
+## 2026-12-15 — Main-site navigation and solution destinations (same-day completion pass)
+- Standardized the main ZenVentora website navigation across pages to Products, Services, Solutions, and Webinars, retaining Partner With Us and Contact as direct links.
+- Added footer navigation groups for Products, Services, Solutions, and Webinars while retaining the existing contact, social, legal and brand footer content.
+- Added public Hospital Management and Restaurant Management information pages. Both are explicitly marked in development; no unverified capabilities, integrations, release dates or pricing are claimed.
+- Added both public solution pages to the root sitemap and described the approved product/solution destinations in llms.txt.
+- Corrected the eMenu signup form's back-to-form state so its submit button continues to read “Sign up”.
+- Product navigation is limited to SiteRadar, eMenu and ZenVentora POS. POS is marked coming soon. SiteRadar is linked to its product domain; eMenu retains its existing marketing and application routes.
+- Preserved the existing enquiry forms, webinar registration markup and signup/authentication logic; no backend credentials or form endpoints were changed.
+- QA status: source-level checks only. Browser/device rendering, external logo availability, live form submissions, authentication journeys and production deployment require separate verification.
