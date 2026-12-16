@@ -55,7 +55,7 @@ Open `http://localhost:4173` in a browser.
 
 ## 2026-12-16 — eMenu product website completion (in progress)
 
-- Added the eMenu product feature and pricing pages to complete the five-page product structure: Overview, Features, Pricing, Demo, and Signup.
+- Audited and completed the existing eMenu five-page product structure: Overview, Features, Pricing, Demo, and Signup; refined the Free/Standard pricing presentation without inventing unapproved Standard terms.
 - Preserved the existing eMenu application and demo-request flows; the signup page hands the verified Common Accounts session to the EMenu service through its existing one-time session endpoint.
 - Audited marketing claims against the active EMenu production implementation in `Zenventora/emenu`; the active Render deployment serves `app.html`. The separate React `client/` directory is a prototype and is not the deployed dashboard.
 - Documented the verified item editor, category and product management, voice input (browser-dependent), 15 templates, Today’s Menu availability, Today’s Special, permanent QR publishing, and existing-menu image upload (PNG/JPG/WebP, up to 20 images, 15MB each).
