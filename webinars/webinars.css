@@ -364,3 +364,24 @@
 .webinars-page .webform-phone{display:flex;align-items:stretch;gap:0}
 .webinars-page .webinar-phone-prefix{display:flex;align-items:center;justify-content:center;flex:0 0 82px;padding:0 12px;border:1px solid #dce4ec;border-right:0;border-radius:10px 0 0 10px;background:#f7f9fb;color:#24384d;font-weight:600;white-space:nowrap}
 .webinars-page .webform-phone input[type=tel]{min-width:0;border-radius:0 10px 10px 0}
+
+
+/* Calendar-style Sunday picker */
+.webinars-page .webinar-date-picker{position:relative;width:100%;min-width:0}
+.webinars-page .webinar-calendar{position:absolute;z-index:40;top:calc(100% + 8px);left:0;width:min(100%,370px);padding:16px;border:1px solid #e0e8ef;border-radius:16px;background:#fff;box-shadow:0 18px 48px rgba(16,35,63,.16)}
+.webinars-page .webinar-calendar[hidden]{display:none}
+.webinars-page .webinar-calendar-head{display:grid;grid-template-columns:38px 1fr 38px;align-items:center;gap:8px;margin-bottom:14px}
+.webinars-page .webinar-calendar-month{text-align:center;color:#14263d;font-size:1rem;font-weight:750}
+.webinars-page .webinar-calendar-nav{width:36px;height:36px;border:1px solid #e2e9ef;border-radius:10px;background:#fff;color:#1b3650;font-size:1.5rem;line-height:1;cursor:pointer}
+.webinars-page .webinar-calendar-nav:disabled{opacity:.3;cursor:not-allowed}
+.webinars-page .webinar-calendar-weekdays,.webinars-page .webinar-calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.webinars-page .webinar-calendar-weekdays{margin-bottom:7px}
+.webinars-page .webinar-calendar-weekdays span{text-align:center;color:#7a8999;font-size:.72rem;font-weight:750;padding:5px 0}
+.webinars-page .webinar-calendar-day,.webinars-page .webinar-calendar-empty{width:100%;aspect-ratio:1;min-width:0}
+.webinars-page .webinar-calendar-day{border:1px solid transparent;border-radius:10px;background:#f6f8fa;color:#9aa5b1;font:inherit;font-size:.86rem;cursor:not-allowed}
+.webinars-page .webinar-calendar-day.is-available{border-color:#c8e9dc;background:#effaf5;color:#087e60;font-weight:750;cursor:pointer}
+.webinars-page .webinar-calendar-day.is-available:hover,.webinars-page .webinar-calendar-day.is-selected{border-color:#078b69;background:#078b69;color:#fff}
+.webinars-page .webinar-calendar-day.is-full{background:#f3f4f6;color:#b2bac3;text-decoration:line-through}
+.webinars-page .webinar-calendar-legend{margin:12px 0 0;color:#758397;font-size:.72rem;line-height:1.5}
+.webinars-page .webinar-date-field select.webinar-native-select{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important;opacity:0!important;pointer-events:none!important}
+@media(max-width:480px){.webinars-page .webinar-calendar{width:100%;padding:12px}.webinars-page .webinar-calendar-weekdays,.webinars-page .webinar-calendar-grid{gap:3px}}
