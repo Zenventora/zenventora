@@ -389,3 +389,27 @@
 /* Calendar availability count */
 .webinars-page .webinar-calendar-day.is-available{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1.05}
 .webinars-page .webinar-calendar-seats{display:block;font-size:.58rem;font-weight:650;line-height:1;color:currentColor;opacity:.82}
+
+/* Animated webinar registration success screen */
+.webinar-success-open{overflow:hidden}
+.webinar-success-overlay{position:fixed;inset:0;z-index:1200;display:grid;place-items:center;padding:20px;background:rgba(8,24,43,.76);backdrop-filter:blur(7px);animation:successFadeIn .28s ease both}
+.webinar-success-card{width:min(480px,100%);padding:34px 28px 30px;border-radius:24px;background:#fff;text-align:center;box-shadow:0 24px 80px rgba(0,0,0,.24);animation:successCardIn .45s cubic-bezier(.2,.8,.2,1) both}
+.webinar-success-art{position:relative;width:132px;height:132px;margin:0 auto 18px}
+.webinar-success-art svg{width:100%;height:100%;overflow:visible}
+.webinar-success-art .success-circle{fill:#eaf8f1;stroke:#07966c;stroke-width:4;stroke-dasharray:302;stroke-dashoffset:302;animation:successDraw .8s .12s ease forwards}
+.webinar-success-art .success-check{fill:none;stroke:#07966c;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:80;stroke-dashoffset:80;animation:successDraw .45s .82s ease forwards}
+.webinar-success-spark{position:absolute;width:9px;height:9px;border-radius:3px;background:#e9b949;opacity:0;animation:successSpark .8s .65s ease-out forwards}
+.webinar-success-spark.spark-one{top:18px;left:8px;transform:rotate(25deg)}
+.webinar-success-spark.spark-two{top:12px;right:8px;background:#26a77c;transform:rotate(45deg)}
+.webinar-success-spark.spark-three{bottom:20px;right:2px;background:#7ca8e8;transform:rotate(15deg)}
+.webinar-success-card .section-kicker{color:#078b69;font-weight:750;letter-spacing:.12em;font-size:.72rem}
+.webinar-success-card h2{margin:10px 0 12px;color:#14263d;font-size:1.7rem;line-height:1.2}
+.webinar-success-card p{color:#43536a;line-height:1.6;margin:8px 0}
+.webinar-success-card .webinar-success-sub{font-size:.9rem;color:#718096;margin:12px 0 22px}
+.webinar-success-done{min-width:150px;justify-content:center}
+@keyframes successFadeIn{from{opacity:0}to{opacity:1}}
+@keyframes successCardIn{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes successDraw{to{stroke-dashoffset:0}}
+@keyframes successSpark{0%{opacity:0;transform:scale(.2) rotate(0)}45%{opacity:1}100%{opacity:0;transform:translateY(-20px) scale(1.15) rotate(80deg)}}
+@media(prefers-reduced-motion:reduce){.webinar-success-overlay,.webinar-success-card,.webinar-success-art .success-circle,.webinar-success-art .success-check,.webinar-success-spark{animation:none}.webinar-success-art .success-circle,.webinar-success-art .success-check{stroke-dashoffset:0}}
+@media(max-width:480px){.webinar-success-card{padding:28px 20px 24px}.webinar-success-card h2{font-size:1.45rem}}
