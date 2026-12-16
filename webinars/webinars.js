@@ -25,7 +25,8 @@ function buildDatePicker(){
  const close=()=>{panel.hidden=true;trigger.setAttribute("aria-expanded","false");};
  const open=()=>{if(trigger.disabled||confirmed)return;const chosen=dateSelect.value&&sessions.find(s=>s.session_date===dateSelect.value);const base=chosen?parseDate(chosen.session_date):(sessions.length?parseDate(sessions[0].session_date):parseDate(today()));shownMonth=new Date(base.getFullYear(),base.getMonth(),1);render();panel.hidden=false;trigger.setAttribute("aria-expanded","true");};
  trigger.addEventListener("click",()=>panel.hidden?open():close());
- document.addEventListener("click",e=>{if(!wrap.contains(e.target))close();});
+ document.addEventListener("click",e=>{if(!e.target.closest(".webinar-date-picker"))close();});
+ panel.addEventListener("click",e=>e.stopPropagation());
  trigger.addEventListener("keydown",e=>{if(e.key==="ArrowDown"||e.key==="Enter"||e.key===" "){e.preventDefault();open();}});
  panel.addEventListener("keydown",e=>{if(e.key==="Escape"){close();trigger.focus();}});
  function render(){
@@ -37,8 +38,8 @@ function buildDatePicker(){
   const prev=document.createElement("button");prev.type="button";prev.className="webinar-calendar-nav";prev.textContent="‹";prev.setAttribute("aria-label","Previous month");prev.disabled=monthStart<=new Date(first.getFullYear(),first.getMonth(),1);
   const heading=document.createElement("strong");heading.className="webinar-calendar-month";heading.textContent=monthLabel(shownMonth);
   const next=document.createElement("button");next.type="button";next.className="webinar-calendar-nav";next.textContent="›";next.setAttribute("aria-label","Next month");next.disabled=monthStart>=new Date(last.getFullYear(),last.getMonth(),1);
-  prev.addEventListener("click",()=>{shownMonth=new Date(shownMonth.getFullYear(),shownMonth.getMonth()-1,1);render();});
-  next.addEventListener("click",()=>{shownMonth=new Date(shownMonth.getFullYear(),shownMonth.getMonth()+1,1);render();});
+  prev.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();shownMonth=new Date(shownMonth.getFullYear(),shownMonth.getMonth()-1,1);render();});
+  next.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();shownMonth=new Date(shownMonth.getFullYear(),shownMonth.getMonth()+1,1);render();});
   const head=document.createElement("div");head.className="webinar-calendar-head";head.append(prev,heading,next);panel.append(head);
   const weekdays=document.createElement("div");weekdays.className="webinar-calendar-weekdays";
   ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].forEach(day=>{const el=document.createElement("span");el.textContent=day;weekdays.append(el);});panel.append(weekdays);
@@ -50,10 +51,10 @@ function buildDatePicker(){
    const btn=document.createElement("button");btn.type="button";btn.className="webinar-calendar-day";btn.textContent=String(day);
    const past=key<today(),full=!!session&&(session.is_full||session.seats_remaining<=0),enabled=!!session&&!past&&!full;
    btn.disabled=!enabled;btn.setAttribute("aria-label",label(key)+(session?(full?", fully booked":", "+session.seats_remaining+" seats available"):", no session"));
-   if(session&&!full&&!past)btn.classList.add("is-available");
+   if(session&&!full&&!past){btn.classList.add("is-available");const seats=document.createElement("small");seats.className="webinar-calendar-seats";seats.textContent=String(session.seats_remaining);seats.setAttribute("aria-hidden","true");btn.append(seats);}
    if(full)btn.classList.add("is-full");
    if(key===dateSelect.value)btn.classList.add("is-selected");
-   if(enabled)btn.addEventListener("click",()=>{dateSelect.value=key;value.textContent=label(key);dateSelect.dispatchEvent(new Event("change",{bubbles:true}));close();trigger.focus();render();});
+   if(enabled)btn.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();dateSelect.value=key;value.textContent=label(key);dateSelect.dispatchEvent(new Event("change",{bubbles:true}));close();trigger.focus();render();});
    grid.append(btn);
   }
   panel.append(grid);
