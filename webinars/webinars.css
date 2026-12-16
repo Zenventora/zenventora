@@ -320,3 +320,11 @@
 .webinars-page .webinar-list .webinar-card{max-width:420px;justify-self:center}
 @media(max-width:900px){.webinars-page .site-footer .footer-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media(max-width:620px){.webinars-page .site-footer .footer-grid{grid-template-columns:minmax(0,1fr)!important}.webinars-page .webinar-list .webinar-section-heading{display:block;text-align:center}.webinars-page .webinar-list .webinar-section-heading>p{margin:10px auto 0;text-align:center}}
+
+/* Live availability and payment UI */
+.webinars-page .webinar-date-field select{display:block;width:100%;min-height:50px;padding:12px 14px;border:1px solid #dce4ec;border-radius:10px;background:#fff;color:#14263d;font:inherit}
+.webinars-page .webinar-date-hint{color:#607086;font-size:.82rem;line-height:1.55;margin:9px 0 0}
+.webinars-page .webinar-slot-note{margin-top:10px;padding:12px 14px;border-radius:12px;background:#edf8f4;color:#36566a;font-size:.84rem;line-height:1.55}
+.webinars-page .webinar-registration-form button[disabled]{opacity:.65;cursor:wait}
+.webinars-page .webinar-status-success{color:#087e60}
+.webinars-page .webinar-status-error{color:#b42318}
