@@ -360,3 +360,7 @@
 .webinars-page .webinar-date-trigger[aria-expanded=true] .webinar-date-chevron{transform:translateY(2px) rotate(225deg)}
 .webinars-page .webinar-date-option{font-size:.9rem}
 @media(max-width:620px){.webinars-page .webinar-date-trigger{min-height:48px}}
+
+.webinars-page .webform-phone{display:flex;align-items:stretch;gap:0}
+.webinars-page .webinar-phone-prefix{display:flex;align-items:center;justify-content:center;flex:0 0 82px;padding:0 12px;border:1px solid #dce4ec;border-right:0;border-radius:10px 0 0 10px;background:#f7f9fb;color:#24384d;font-weight:600;white-space:nowrap}
+.webinars-page .webform-phone input[type=tel]{min-width:0;border-radius:0 10px 10px 0}
