@@ -13,33 +13,57 @@ function buildDatePicker(){
  if(!dateSelect||dateSelect.dataset.customPicker)return;
  dateSelect.dataset.customPicker="true";
  const wrap=document.createElement("div");wrap.className="webinar-date-picker";
- const trigger=document.createElement("button");trigger.type="button";trigger.className="webinar-date-trigger";trigger.setAttribute("aria-haspopup","listbox");trigger.setAttribute("aria-expanded","false");
+ const trigger=document.createElement("button");trigger.type="button";trigger.className="webinar-date-trigger";trigger.setAttribute("aria-haspopup","dialog");trigger.setAttribute("aria-expanded","false");
  const value=document.createElement("span");value.className="webinar-date-value";value.textContent="Choose an available Sunday";
- const icon=document.createElement("span");icon.className="webinar-date-chevron";icon.setAttribute("aria-hidden","true");
- trigger.append(value,icon);
- const menu=document.createElement("div");menu.className="webinar-date-menu";menu.setAttribute("role","listbox");menu.hidden=true;
- wrap.append(trigger,menu);dateSelect.insertAdjacentElement("afterend",wrap);dateSelect.classList.add("webinar-native-select");
- function close(){menu.hidden=true;trigger.setAttribute("aria-expanded","false");}
- function open(){if(trigger.disabled||confirmed)return;menu.hidden=false;trigger.setAttribute("aria-expanded","true");}
- trigger.addEventListener("click",()=>menu.hidden?open():close());
+ const icon=document.createElement("span");icon.className="webinar-date-chevron";icon.setAttribute("aria-hidden","true");trigger.append(value,icon);
+ const panel=document.createElement("div");panel.className="webinar-calendar";panel.setAttribute("role","dialog");panel.setAttribute("aria-label","Choose an available Sunday");panel.hidden=true;
+ wrap.append(trigger,panel);dateSelect.insertAdjacentElement("afterend",wrap);dateSelect.classList.add("webinar-native-select");
+ let shownMonth=null;
+ const parseDate=s=>{const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d);};
+ const keyOf=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+ const monthLabel=d=>new Intl.DateTimeFormat("en-IN",{month:"long",year:"numeric"}).format(d);
+ const close=()=>{panel.hidden=true;trigger.setAttribute("aria-expanded","false");};
+ const open=()=>{if(trigger.disabled||confirmed)return;const chosen=dateSelect.value&&sessions.find(s=>s.session_date===dateSelect.value);const base=chosen?parseDate(chosen.session_date):(sessions.length?parseDate(sessions[0].session_date):parseDate(today()));shownMonth=new Date(base.getFullYear(),base.getMonth(),1);render();panel.hidden=false;trigger.setAttribute("aria-expanded","true");};
+ trigger.addEventListener("click",()=>panel.hidden?open():close());
  document.addEventListener("click",e=>{if(!wrap.contains(e.target))close();});
- trigger.addEventListener("keydown",e=>{if(e.key==="ArrowDown"||e.key==="Enter"||e.key===" "){e.preventDefault();open();menu.querySelector('[role="option"]:not([aria-disabled="true"])')?.focus();}});
- menu.addEventListener("keydown",e=>{const items=[...menu.querySelectorAll('[role="option"]:not([aria-disabled="true"])')],i=items.indexOf(document.activeElement);if(e.key==="Escape"){close();trigger.focus();}else if(e.key==="ArrowDown"){e.preventDefault();items[Math.min(i+1,items.length-1)]?.focus();}else if(e.key==="ArrowUp"){e.preventDefault();items[Math.max(i-1,0)]?.focus();}});
+ trigger.addEventListener("keydown",e=>{if(e.key==="ArrowDown"||e.key==="Enter"||e.key===" "){e.preventDefault();open();}});
+ panel.addEventListener("keydown",e=>{if(e.key==="Escape"){close();trigger.focus();}});
+ function render(){
+  panel.replaceChildren();
+  const available=sessions.filter(s=>s.session_date>=today());
+  const first=available.length?parseDate(available[0].session_date):parseDate(today());
+  const last=available.length?parseDate(available[available.length-1].session_date):first;
+  const monthStart=new Date(shownMonth.getFullYear(),shownMonth.getMonth(),1);
+  const prev=document.createElement("button");prev.type="button";prev.className="webinar-calendar-nav";prev.textContent="‹";prev.setAttribute("aria-label","Previous month");prev.disabled=monthStart<=new Date(first.getFullYear(),first.getMonth(),1);
+  const heading=document.createElement("strong");heading.className="webinar-calendar-month";heading.textContent=monthLabel(shownMonth);
+  const next=document.createElement("button");next.type="button";next.className="webinar-calendar-nav";next.textContent="›";next.setAttribute("aria-label","Next month");next.disabled=monthStart>=new Date(last.getFullYear(),last.getMonth(),1);
+  prev.addEventListener("click",()=>{shownMonth=new Date(shownMonth.getFullYear(),shownMonth.getMonth()-1,1);render();});
+  next.addEventListener("click",()=>{shownMonth=new Date(shownMonth.getFullYear(),shownMonth.getMonth()+1,1);render();});
+  const head=document.createElement("div");head.className="webinar-calendar-head";head.append(prev,heading,next);panel.append(head);
+  const weekdays=document.createElement("div");weekdays.className="webinar-calendar-weekdays";
+  ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].forEach(day=>{const el=document.createElement("span");el.textContent=day;weekdays.append(el);});panel.append(weekdays);
+  const grid=document.createElement("div");grid.className="webinar-calendar-grid";
+  const offset=monthStart.getDay(),days=new Date(shownMonth.getFullYear(),shownMonth.getMonth()+1,0).getDate();
+  for(let i=0;i<offset;i++){const blank=document.createElement("span");blank.className="webinar-calendar-empty";grid.append(blank);}
+  for(let day=1;day<=days;day++){
+   const date=new Date(shownMonth.getFullYear(),shownMonth.getMonth(),day),key=keyOf(date),session=sessions.find(s=>s.session_date===key);
+   const btn=document.createElement("button");btn.type="button";btn.className="webinar-calendar-day";btn.textContent=String(day);
+   const past=key<today(),full=!!session&&(session.is_full||session.seats_remaining<=0),enabled=!!session&&!past&&!full;
+   btn.disabled=!enabled;btn.setAttribute("aria-label",label(key)+(session?(full?", fully booked":", "+session.seats_remaining+" seats available"):", no session"));
+   if(session&&!full&&!past)btn.classList.add("is-available");
+   if(full)btn.classList.add("is-full");
+   if(key===dateSelect.value)btn.classList.add("is-selected");
+   if(enabled)btn.addEventListener("click",()=>{dateSelect.value=key;value.textContent=label(key);dateSelect.dispatchEvent(new Event("change",{bubbles:true}));close();trigger.focus();render();});
+   grid.append(btn);
+  }
+  panel.append(grid);
+  const legend=document.createElement("p");legend.className="webinar-calendar-legend";legend.textContent="Green dates have seats available · Grey dates are unavailable or fully booked.";panel.append(legend);
+  trigger.disabled=!sessions.some(s=>!s.is_full&&s.seats_remaining>0)||confirmed;
+ }
  dateSelect._renderDatePicker=()=>{
-  menu.replaceChildren();
-  const placeholder=document.createElement("div");placeholder.className="webinar-date-menu-label";placeholder.textContent="AVAILABLE SUNDAYS";menu.append(placeholder);
-  sessions.forEach(s=>{
-   const full=s.is_full||s.seats_remaining<=0,btn=document.createElement("button");btn.type="button";btn.className="webinar-date-option"+(full?" is-full":"");btn.setAttribute("role","option");btn.setAttribute("aria-disabled",String(full));btn.disabled=full;
-   const left=document.createElement("span");left.className="webinar-date-option-main";left.textContent=label(s.session_date);
-   const right=document.createElement("span");right.className="webinar-date-option-seats";right.textContent=full?"Fully booked":s.seats_remaining+" seats left";
-   btn.append(left,right);
-   btn.addEventListener("click",()=>{dateSelect.value=s.session_date;value.textContent=label(s.session_date);menu.querySelectorAll('[aria-selected="true"]').forEach(x=>x.setAttribute("aria-selected","false"));btn.setAttribute("aria-selected","true");dateSelect.dispatchEvent(new Event("change",{bubbles:true}));close();trigger.focus();});
-   if(s.session_date===dateSelect.value)btn.setAttribute("aria-selected","true");
-   menu.append(btn);
-  });
   const chosen=sessions.find(s=>s.session_date===dateSelect.value);
   value.textContent=chosen?label(chosen.session_date):(sessions.length?"Choose an available Sunday":"No upcoming Sundays available");
-  trigger.disabled=!sessions.length||confirmed;
+  if(shownMonth)render();else trigger.disabled=!sessions.some(s=>!s.is_full&&s.seats_remaining>0)||confirmed;
  };
 }
 async function loadAvailability(){
