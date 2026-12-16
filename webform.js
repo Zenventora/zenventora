@@ -94,7 +94,8 @@
     status.textContent = message;
   }
 
-  document.querySelectorAll("[data-webform]").forEach((form) => {\n    if (form.dataset.webinarRegistration === "true") return;\n    if (form.dataset.webinarRegistration === "true") return;
+  document.querySelectorAll("[data-webform]").forEach((form) => {
+    if (form.dataset.webinarRegistration === "true") return;
     const status = form.querySelector("[data-form-status]");
     const submit = form.querySelector('[type="submit"]');
     const fields = Array.from(form.querySelectorAll("input, select, textarea"))
