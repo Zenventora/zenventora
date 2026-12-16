@@ -35,37 +35,49 @@
   mobileNav.addEventListener('change', () => setMenu(false));
 })();
 
-/* Services opens only on tap/click on touch/mobile; desktop supports hover and keyboard. */
+/* Preserve the established dropdown interaction:
+   desktop = hover + keyboard; touch/mobile = native click/tap.
+   Use delegation because zenventora.js builds the global nav after this file runs. */
 (() => {
   const desktopHover = window.matchMedia('(hover: hover) and (min-width: 1121px)');
-  document.querySelectorAll('.nav-dropdown').forEach((dropdown) => {
-    const summary = dropdown.querySelector(':scope > summary');
-    if (!summary) return;
-    const preventDesktopToggle = (event) => event.preventDefault();
-    const syncMode = () => {
-      if (desktopHover.matches) {
-        summary.addEventListener('click', preventDesktopToggle);
-        dropdown.removeAttribute('open');
-      } else {
-        summary.removeEventListener('click', preventDesktopToggle);
-        dropdown.removeAttribute('open');
-      }
-    };
-    dropdown.addEventListener('mouseenter', () => {
-      if (desktopHover.matches) dropdown.setAttribute('open', '');
-    });
-    dropdown.addEventListener('mouseleave', () => {
-      if (desktopHover.matches) dropdown.removeAttribute('open');
-    });
-    dropdown.addEventListener('focusin', () => {
-      if (desktopHover.matches) dropdown.setAttribute('open', '');
-    });
-    dropdown.addEventListener('focusout', (event) => {
-      if (desktopHover.matches && !dropdown.contains(event.relatedTarget)) dropdown.removeAttribute('open');
-    });
-    syncMode();
-    desktopHover.addEventListener('change', syncMode);
+  const dropdownFrom = (target) => target instanceof Element ? target.closest('.nav-dropdown') : null;
+
+  document.addEventListener('mouseover', (event) => {
+    if (!desktopHover.matches) return;
+    const dropdown = dropdownFrom(event.target);
+    if (dropdown && !dropdown.contains(event.relatedTarget)) dropdown.setAttribute('open', '');
   });
+
+  document.addEventListener('mouseout', (event) => {
+    if (!desktopHover.matches) return;
+    const dropdown = dropdownFrom(event.target);
+    if (dropdown && !dropdown.contains(event.relatedTarget)) dropdown.removeAttribute('open');
+  });
+
+  document.addEventListener('click', (event) => {
+    if (!desktopHover.matches) return;
+    const summary = event.target instanceof Element ? event.target.closest('.nav-dropdown > summary') : null;
+    if (summary) event.preventDefault();
+  }, true);
+
+  document.addEventListener('focusin', (event) => {
+    if (!desktopHover.matches) return;
+    const dropdown = dropdownFrom(event.target);
+    if (dropdown) dropdown.setAttribute('open', '');
+  });
+
+  document.addEventListener('focusout', (event) => {
+    if (!desktopHover.matches) return;
+    const dropdown = dropdownFrom(event.target);
+    if (dropdown && !dropdown.contains(event.relatedTarget)) dropdown.removeAttribute('open');
+  });
+
+  const closeDesktopDropdowns = () => {
+    if (!desktopHover.matches) {
+      document.querySelectorAll('.nav-dropdown[open]').forEach(item => item.removeAttribute('open'));
+    }
+  };
+  desktopHover.addEventListener('change', closeDesktopDropdowns);
 })();
 /* Shared currency handling for all public pricing pages.
    India visitors see INR; visitors outside India see USD on every page. */
