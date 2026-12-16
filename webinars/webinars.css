@@ -385,3 +385,7 @@
 .webinars-page .webinar-calendar-legend{margin:12px 0 0;color:#758397;font-size:.72rem;line-height:1.5}
 .webinars-page .webinar-date-field select.webinar-native-select{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important;opacity:0!important;pointer-events:none!important}
 @media(max-width:480px){.webinars-page .webinar-calendar{width:100%;padding:12px}.webinars-page .webinar-calendar-weekdays,.webinars-page .webinar-calendar-grid{gap:3px}}
+
+/* Calendar availability count */
+.webinars-page .webinar-calendar-day.is-available{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1.05}
+.webinars-page .webinar-calendar-seats{display:block;font-size:.58rem;font-weight:650;line-height:1;color:currentColor;opacity:.82}
