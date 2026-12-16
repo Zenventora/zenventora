@@ -13,7 +13,7 @@ function buildDatePicker(){
  if(!dateSelect||dateSelect.dataset.customPicker)return;
  dateSelect.dataset.customPicker="true";
  const wrap=document.createElement("div");wrap.className="webinar-date-picker";
- const trigger=document.createElement("button");trigger.type="button";trigger.className="webinar-date-trigger";trigger.setAttribute("aria-haspopup","dialog");trigger.setAttribute("aria-expanded","false");
+ const trigger=document.createElement("button");trigger.type="button";trigger.className="webinar-date-trigger";trigger.setAttribute("aria-haspopup","dialog");trigger.setAttribute("aria-expanded","false");trigger.setAttribute("aria-labelledby","webinar_date_label");
  const value=document.createElement("span");value.className="webinar-date-value";value.textContent="Choose an available Sunday";
  const icon=document.createElement("span");icon.className="webinar-date-chevron";icon.setAttribute("aria-hidden","true");trigger.append(value,icon);
  const panel=document.createElement("div");panel.className="webinar-calendar";panel.setAttribute("role","dialog");panel.setAttribute("aria-label","Choose an available Sunday");panel.hidden=true;
