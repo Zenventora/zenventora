@@ -351,3 +351,12 @@
 .webinars-page .webinar-registration-form.is-confirmed .webform-status{padding:14px 16px;border:1px solid #b9e5d2;border-radius:12px;background:#effaf4;color:#126b4e;font-weight:600;line-height:1.6}
 .webinars-page .webinar-registration-form .webform-submit:disabled{opacity:1;background:#dcefe7;color:#176b52;cursor:default}
 @media(max-width:620px){.webinars-page .webinar-date-menu{max-height:250px}.webinars-page .webinar-date-option{align-items:flex-start;flex-direction:column;gap:3px}.webinars-page .webinar-date-trigger{min-height:54px}}
+
+
+/* Final compact date field: visually consistent with the other registration inputs. */
+.webinars-page .webinar-date-trigger{min-height:50px;padding:11px 14px;border:1px solid #dce4ec;border-radius:10px;background:#fff;font-size:1rem;font-weight:400;box-shadow:none!important}
+.webinars-page .webinar-date-trigger:hover,.webinars-page .webinar-date-trigger[aria-expanded=true]{border-color:#178d78;box-shadow:0 0 0 3px rgba(16,148,117,.08)!important}
+.webinars-page .webinar-date-chevron{flex-basis:9px;width:9px;height:9px;border-width:0 1.8px 1.8px 0;margin-right:2px;transform:translateY(-2px) rotate(45deg)}
+.webinars-page .webinar-date-trigger[aria-expanded=true] .webinar-date-chevron{transform:translateY(2px) rotate(225deg)}
+.webinars-page .webinar-date-option{font-size:.9rem}
+@media(max-width:620px){.webinars-page .webinar-date-trigger{min-height:48px}}
