@@ -14,7 +14,7 @@ function buildDatePicker(){
  dateSelect.dataset.customPicker="true";
  const wrap=document.createElement("div");wrap.className="webinar-date-picker";
  const trigger=document.createElement("button");trigger.type="button";trigger.className="webinar-date-trigger";trigger.setAttribute("aria-haspopup","listbox");trigger.setAttribute("aria-expanded","false");
- const value=document.createElement("span");value.className="webinar-date-value";value.textContent="Loading available Sundays…";
+ const value=document.createElement("span");value.className="webinar-date-value";value.textContent="Choose an available Sunday";
  const icon=document.createElement("span");icon.className="webinar-date-chevron";icon.setAttribute("aria-hidden","true");
  trigger.append(value,icon);
  const menu=document.createElement("div");menu.className="webinar-date-menu";menu.setAttribute("role","listbox");menu.hidden=true;
