@@ -4280,3 +4280,33 @@ body:not(.website-page):not(.online-solutions-page):not(.emenu-page) .zv-client-
 .nav-dropdown-coming-soon{display:block;padding:10px 14px;color:var(--muted,#64748b);font-size:13px;line-height:1.4;cursor:default}
 @media(max-width:900px){.footer-navigation-groups{grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.footer-navigation-groups{gap:18px 14px}.footer-navigation-groups a,.footer-navigation-groups span{font-size:12px}}
+
+
+/* ZenVentora approved dark global footer — shared across every public page */
+.zv-global-footer{position:relative;isolation:isolate;overflow:hidden;background:#031a2d;color:#f4f8fc;padding:54px 0 22px}
+.zv-global-footer:before{content:"";position:absolute;z-index:-1;inset:auto -5% -145px -5%;height:220px;background:radial-gradient(90% 100% at 18% 0%,rgba(0,190,184,.42),transparent 68%),radial-gradient(80% 100% at 100% 0%,rgba(255,112,0,.42),transparent 62%);border-radius:50% 50% 0 0}
+.zv-footer-main{display:grid;grid-template-columns:minmax(250px,1.35fr) repeat(4,minmax(130px,1fr));gap:30px;position:relative;z-index:1}
+.zv-footer-brand{padding-right:24px;border-right:1px solid rgba(177,211,226,.35)}
+.zv-footer-brand .brand-logo{width:220px;max-width:100%;height:auto;display:block;margin:0 0 20px}
+.zv-footer-intro{max-width:360px;color:#d4e2ed;font-size:15px;line-height:1.75;margin:0 0 24px}
+.zv-footer-updates{display:flex;align-items:flex-start;gap:12px;margin:0 0 16px}
+.zv-footer-mail-icon{width:46px;height:46px;flex:0 0 46px;border-radius:13px;display:grid;place-items:center;background:rgba(0,190,184,.2);color:#25d4ce;font-size:22px}
+.zv-footer-updates strong{display:block;color:#fff;font-size:16px;margin:0 0 3px}
+.zv-footer-updates p{margin:0;color:#c8d7e3;font-size:13px;line-height:1.5}
+.zv-footer-update-link{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 17px;border-radius:10px;background:#ff7900;color:#fff!important;font-weight:800;text-decoration:none;transition:transform .2s,background .2s}
+.zv-footer-update-link:hover{background:#f06d00;transform:translateY(-2px)}
+.zv-footer-col h3{font-size:17px;line-height:1.3;color:#fff;margin:0 0 24px;font-weight:800}
+.zv-footer-col h3:after{content:"";display:block;width:48px;height:4px;border-radius:4px;background:#09c4bd;margin-top:12px}
+.zv-footer-col a{display:flex;align-items:flex-start;gap:10px;color:#dce7f0;text-decoration:none;font-size:14px;line-height:1.45;margin:0 0 15px;transition:color .2s}
+.zv-footer-col a:before{content:"›";color:#13c9c2;font-size:22px;line-height:16px;font-weight:800}
+.zv-footer-col a:hover{color:#28d6d0}
+.zv-footer-bottom{position:relative;z-index:1;border-top:1px solid rgba(190,215,228,.35);margin-top:34px;padding-top:20px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.zv-footer-social,.zv-footer-contact,.zv-footer-legal{display:flex;align-items:center;gap:13px;flex-wrap:wrap}
+.zv-footer-social a{width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.08);display:grid;place-items:center;color:#fff;font-size:14px;font-weight:800;text-decoration:none}
+.zv-footer-social a:hover{background:rgba(0,190,184,.22);color:#35e0d9}
+.zv-footer-contact a,.zv-footer-legal a,.zv-footer-legal span{color:#e0eaf2;text-decoration:none;font-size:13px}
+.zv-footer-contact a:hover,.zv-footer-legal a:hover{color:#27d3cd}
+.zv-footer-separator{width:1px;height:24px;background:#0bc7c0;display:inline-block;margin:0 5px}
+@media(max-width:1100px){.zv-footer-main{grid-template-columns:repeat(4,minmax(0,1fr));gap:26px}.zv-footer-brand{grid-column:1/-1;border-right:0;border-bottom:1px solid rgba(177,211,226,.3);padding:0 0 24px}.zv-footer-intro{max-width:620px}}
+@media(max-width:680px){.zv-global-footer{padding:42px 0 20px}.zv-footer-main{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 18px}.zv-footer-brand{grid-column:1/-1}.zv-footer-col h3{font-size:15px;margin-bottom:17px}.zv-footer-col a{font-size:13px;margin-bottom:12px}.zv-footer-bottom{align-items:flex-start;flex-direction:column;margin-top:26px}.zv-footer-contact{gap:9px}.zv-footer-separator{display:none}.zv-footer-legal{gap:10px}}
+@media(max-width:390px){.zv-footer-main{grid-template-columns:1fr}.zv-footer-brand{grid-column:auto}}
