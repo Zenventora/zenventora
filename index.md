@@ -57,22 +57,3 @@
 
 ## Change history
 - 2026-12-17: Updated client marquee logo colour/spacing and three-column homepage product layout. CSS change on `homepage/client-logo-colour-and-product-grid`; browser/live QA pending.
-
-
-## Header and footer refinements (2026-12-17)
-
-### Header dropdown
-- Desktop dropdowns open on hover and keyboard focus without requiring a click.
-- Pointer can move from the trigger into the dropdown without it closing.
-- Click/tap remains available on touch and compact/mobile layouts.
-- Preserve existing navigation labels, destinations and details-based markup.
-- Keep Escape dismissal and mobile menu behaviour.
-
-### Homepage footer
-- Reorganize into four clear columns: brand/social, Explore, Our Products, and Contact.
-- Include current product and solution destinations without changing their URLs.
-- Keep phone, support/sales email, WhatsApp and social profile links.
-- Responsive layout: four columns on wide desktop, two on tablet, one on mobile.
-- Preserve legal links and copyright row.
-- Scope the footer redesign to the homepage footer markup; shared footer styles remain class-scoped.
-- Browser and live QA required after merge.
