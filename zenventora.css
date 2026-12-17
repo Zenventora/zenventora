@@ -18,20 +18,39 @@
 @media(max-width:640px){.account-profile-name{display:none}.account-profile-card{right:-8px;min-width:230px}.account-nav-actions{gap:8px}}
 
 /* Homepage trusted-brand marquee — aligned to existing ZenVentora tokens. */
-.zv-brand-marquee{padding:38px 0 46px;background:linear-gradient(180deg,#fff 0%,#f7fbfd 100%);overflow:hidden}
+.zv-brand-marquee{padding:30px 0 36px;background:linear-gradient(180deg,#fff 0%,#f7fbfd 100%);overflow:hidden}
 .zv-brand-marquee-heading{text-align:center;max-width:720px;margin:0 auto 22px}
 .zv-brand-marquee-heading .eyebrow{margin:0 0 9px}
 .zv-brand-marquee-heading h2{margin:0;color:var(--ink,#0b2440);font-size:clamp(20px,2.2vw,28px);line-height:1.25;font-weight:750;letter-spacing:-.035em}
 .zv-brand-marquee-viewport{width:100%;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
 .zv-brand-marquee-track{display:flex;width:max-content;animation:zv-brand-marquee-scroll 38s linear infinite;will-change:transform}
-.zv-brand-marquee-group{display:flex;align-items:center;justify-content:space-around;gap:clamp(42px,6vw,92px);padding:8px clamp(24px,4vw,64px);flex:0 0 auto}
+.zv-brand-marquee-group{display:flex;align-items:center;justify-content:space-around;gap:clamp(26px,3.8vw,54px);padding:8px clamp(20px,3vw,44px);flex:0 0 auto}
 .zv-brand-logo{width:clamp(116px,13vw,176px);height:72px;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
-.zv-brand-logo img{display:block;max-width:100%;max-height:52px;width:auto;height:auto;object-fit:contain;filter:grayscale(1);opacity:.72;transition:filter .25s ease,opacity .25s ease}
-.zv-brand-logo:hover img{filter:grayscale(0);opacity:1}
+.zv-brand-logo img{display:block;max-width:100%;max-height:52px;width:auto;height:auto;object-fit:contain;filter:none;opacity:1;transition:transform .25s ease}
+.zv-brand-logo:hover img{transform:scale(1.04)}
 .zv-brand-marquee:hover .zv-brand-marquee-track{animation-play-state:paused}
 @keyframes zv-brand-marquee-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .nav-item-status{display:block;font-size:10px;line-height:1.2;color:var(--muted,#64748b);font-weight:600}
-@media(max-width:680px){.zv-brand-marquee{padding:30px 0 36px}.zv-brand-marquee-heading{padding:0 18px}.zv-brand-marquee-group{gap:34px;padding-inline:20px}.zv-brand-logo{width:112px;height:58px}.zv-brand-logo img{max-height:42px}}
+@media(max-width:680px){.zv-brand-marquee{padding:26px 0 30px}.zv-brand-marquee-heading{padding:0 18px}.zv-brand-marquee-group{gap:20px;padding-inline:16px}.zv-brand-logo{width:112px;height:58px}.zv-brand-logo img{max-height:42px}}
 @media(prefers-reduced-motion:reduce){.zv-brand-marquee-track{animation:none;transform:none}.zv-brand-marquee-viewport{overflow-x:auto;mask-image:none;-webkit-mask-image:none}.zv-brand-marquee-group[aria-hidden="true"]{display:none}}
 
 .nav-dropdown-coming-soon{display:block;padding:10px 14px;color:var(--muted,#64748b);font-size:14px;line-height:1.35;cursor:default}.nav-dropdown-coming-soon small{display:block;margin-top:2px;font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+
+
+/* Homepage product cards: three independent product columns on desktop. */
+#products .card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  align-items: stretch;
+}
+#products .card-grid > .card {
+  min-width: 0;
+  height: 100%;
+}
+@media (max-width: 900px) {
+  #products .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 620px) {
+  #products .card-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+}
