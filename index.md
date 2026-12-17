@@ -57,3 +57,15 @@
 
 ## Change history
 - 2026-12-17: Updated client marquee logo colour/spacing and three-column homepage product layout. CSS change on `homepage/client-logo-colour-and-product-grid`; browser/live QA pending.
+
+
+## Global footer refresh (2026-12-17)
+
+- Applied the approved dark-theme footer layout consistently across all 32 HTML pages in the repository.
+- Layout: ZenVentora brand/intro and updates CTA, Company, Products, Services, and Resources navigation columns; lower row for social links, phone, sales email, copyright, Privacy Policy and Terms & Conditions.
+- Visual system: deep navy background, white/light text, teal accents and orange CTA, with responsive grid behaviour for tablet and mobile.
+- Shared CSS lives in `styles.css` under the `.zv-global-footer` and `.zv-footer-*` selectors.
+- Footer links use root-relative paths so they resolve consistently from nested product and solution routes.
+- The updates CTA opens an email to `sales@zenventora.in`; it is not a newsletter database subscription.
+- Existing page-specific content above the footer is preserved.
+- QA: source-level markup and stylesheet checks pending; browser/device and deployed-site verification required before release.
