@@ -35,30 +35,28 @@
   mobileNav.addEventListener('change', () => setMenu(false));
 })();
 
-/* Services opens only on tap/click on touch/mobile; desktop supports hover and keyboard. */
+/* Shared dropdown behavior: desktop hover/focus, mobile native tap; only one dropdown stays open. */
 (() => {
   const desktopHover = window.matchMedia('(hover: hover) and (min-width: 1121px)');
-  document.querySelectorAll('.nav-dropdown').forEach((dropdown) => {
+  const dropdowns = [...document.querySelectorAll('.nav-dropdown')];
+  const closeOthers = (active) => dropdowns.forEach((item) => {
+    if (item !== active) item.removeAttribute('open');
+  });
+  dropdowns.forEach((dropdown) => {
     const summary = dropdown.querySelector(':scope > summary');
     if (!summary) return;
-    const preventDesktopToggle = (event) => event.preventDefault();
     const syncMode = () => {
-      if (desktopHover.matches) {
-        summary.addEventListener('click', preventDesktopToggle);
-        dropdown.removeAttribute('open');
-      } else {
-        summary.removeEventListener('click', preventDesktopToggle);
-        dropdown.removeAttribute('open');
-      }
+      dropdown.removeAttribute('open');
+      summary.onclick = desktopHover.matches ? (event) => event.preventDefault() : null;
     };
     dropdown.addEventListener('mouseenter', () => {
-      if (desktopHover.matches) dropdown.setAttribute('open', '');
+      if (desktopHover.matches) { closeOthers(dropdown); dropdown.setAttribute('open', ''); }
     });
     dropdown.addEventListener('mouseleave', () => {
-      if (desktopHover.matches) dropdown.removeAttribute('open');
+      if (desktopHover.matches && !dropdown.contains(document.activeElement)) dropdown.removeAttribute('open');
     });
     dropdown.addEventListener('focusin', () => {
-      if (desktopHover.matches) dropdown.setAttribute('open', '');
+      if (desktopHover.matches) { closeOthers(dropdown); dropdown.setAttribute('open', ''); }
     });
     dropdown.addEventListener('focusout', (event) => {
       if (desktopHover.matches && !dropdown.contains(event.relatedTarget)) dropdown.removeAttribute('open');
@@ -66,7 +64,11 @@
     syncMode();
     desktopHover.addEventListener('change', syncMode);
   });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') dropdowns.forEach((item) => item.removeAttribute('open'));
+  });
 })();
+
 /* Shared currency handling for all public pricing pages.
    India visitors see INR; visitors outside India see USD on every page. */
 (() => {
