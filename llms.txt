@@ -113,11 +113,11 @@ Product distinctions:
 
 ## Products
 ZenVentora's public product set consists of exactly three products:
-- Site Radar: https://zenventora.in/Site Radar/overview.html — website auditing for SEO, performance and accessibility, with page-level findings, audit history, comparisons, exports and recurring audit controls. The current application entry is https://zenventora.in/Site Radar/.
+- Site Radar: https://zenventora.in/siteradar/overview.html — website auditing for SEO, performance and accessibility, with page-level findings, audit history, comparisons, exports and recurring audit controls. The current application entry is https://zenventora.in/siteradar/.
 - eMenu: https://zenventora.in/emenu/ — a QR-based digital menu for restaurants, cafés, hotels and food businesses. Features, pricing, demo and signup: https://zenventora.in/emenu/features.html, https://zenventora.in/emenu/pricing.html, https://zenventora.in/emenu/request-demo.html and https://zenventora.in/emenu/signup.html.
-- POS: https://zenventora.in/pos/ — a point-of-sale product in active development with separate Retail and Restaurant business modes. Features: https://zenventora.in/pos/features.html. Pricing status: https://zenventora.in/pos/pricing.html. Demo availability and signup status pages are not open for bookings or new accounts yet: https://zenventora.in/pos/demo.html and https://zenventora.in/pos/signup.html. No POS-specific public prices, plan limits, trial duration or live paid subscription activation have been approved.
+- POS: https://zenventora.in/pos/ — a point-of-sale product with separate Retail and Restaurant business modes. Features: https://zenventora.in/pos/features.html. Pricing status: https://zenventora.in/pos/pricing.html. Demo availability and signup status pages are not open for bookings or new accounts yet: https://zenventora.in/pos/demo.html and https://zenventora.in/pos/signup.html. No POS-specific public prices, plan limits, trial duration or live paid subscription activation have been approved.
 
-Product names are written as Site Radar, eMenu and POS. Zoho POS remains a separate partner product. Zoho POS remains a separate partner product and is not one of ZenVentora's three owned products.
+Product names are written as Site Radar, eMenu and POS. Zoho POS remains a separate partner product and is not one of ZenVentora's three owned products.
 
 ## Solutions
 - Hospital Management: https://zenventora.in/solutions/hospital-management/ — planned solution; currently in development.
@@ -131,7 +131,7 @@ Site Radar is ZenVentora's website auditing workspace. The current release perfo
 
 Site Radar uses ZenVentora Accounts for signup, sign-in, email verification and password recovery. New users return to Site Radar onboarding; existing users with a workspace go to the dashboard. Free is available and Standard includes a 30-day trial; no payment details are required for the trial and paid billing is not enabled. Exact website/page limits are still being confirmed and are not published as approved plan limits.
 
-Do not describe JavaScript rendering, Lighthouse/CrUX performance analysis, full accessibility/WCAG auditing, security vulnerability scanning, recurring scheduled audits, email notifications, team invitations, PDF/CSV exports or paid billing as current features. These are later-phase capabilities. Site Radar pages: https://zenventora.in/Site Radar/, https://zenventora.in/Site Radar/features.html, https://zenventora.in/Site Radar/pricing.html, https://zenventora.in/Site Radar/demo.html and https://zenventora.in/Site Radar/signup.html.
+Do not describe JavaScript rendering, Lighthouse/CrUX performance analysis, full accessibility/WCAG auditing, security vulnerability scanning, recurring scheduled audits, email notifications, team invitations, PDF/CSV exports or paid billing as current features. These are later-phase capabilities. Site Radar pages: https://zenventora.in/siteradar/, https://zenventora.in/siteradar/features.html, https://zenventora.in/siteradar/pricing.html, https://zenventora.in/siteradar/demo.html and https://zenventora.in/siteradar/signup.html.
 
 ## POS
 
