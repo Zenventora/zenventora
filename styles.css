@@ -4311,3 +4311,64 @@ body:not(.website-page):not(.online-solutions-page):not(.emenu-page) .zv-client-
   .site-footer .footer-grid h3{margin-bottom:12px}
   .site-footer .footer-bottom{align-items:flex-start;flex-direction:column;gap:12px;margin-top:26px}
 }
+
+
+
+/* Homepage opening sequence: keep the hero top untouched and tighten only the
+   transitions between the intro, trusted-brand strip and Zoho partner spotlight. */
+#home + .intro {
+  padding-top: 92px;
+  padding-bottom: 28px;
+}
+#home ~ .zv-brand-marquee {
+  padding-top: 24px;
+  padding-bottom: 22px;
+}
+#home ~ #zoho-partner.zoho-partner-spotlight {
+  padding-top: 24px;
+  padding-bottom: 48px;
+}
+@media (max-width: 700px) {
+  #home + .intro {
+    padding-top: 48px;
+    padding-bottom: 18px;
+  }
+  #home ~ .zv-brand-marquee {
+    padding-top: 18px;
+    padding-bottom: 16px;
+  }
+  #home ~ #zoho-partner.zoho-partner-spotlight {
+    padding-top: 18px;
+    padding-bottom: 32px;
+  }
+}
+
+/* Reliable desktop dropdown hover: keep the menu visible while the pointer
+   travels from the trigger into the dropdown panel. Touch layouts stay tap-based. */
+@media (hover: hover) and (min-width: 1121px) {
+  .site-header .nav-menu > .nav-dropdown {
+    position: relative;
+    align-self: center;
+  }
+  .site-header .nav-menu > .nav-dropdown:hover > .nav-dropdown-menu,
+  .site-header .nav-menu > .nav-dropdown:focus-within > .nav-dropdown-menu,
+  .site-header .nav-menu > .nav-dropdown[open] > .nav-dropdown-menu {
+    display: grid !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+  }
+  .site-header .nav-menu > .nav-dropdown > .nav-dropdown-menu {
+    top: 100%;
+    margin-top: 0;
+    z-index: 10000;
+  }
+  .site-header .nav-menu > .nav-dropdown > .nav-dropdown-menu::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -12px;
+    height: 12px;
+  }
+}
