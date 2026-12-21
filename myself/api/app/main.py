@@ -46,15 +46,14 @@ async def authenticate_api(request: Request, call_next):
 @app.get("/health")
 def health():
     engine = get_engine()
-    db_ok = False
-    if engine:
-        try:
-            with engine.connect() as conn:
-                conn.execute(text("select 1"))
-            db_ok = True
-        except Exception:
-            db_ok = False
-    return {"status": "ok" if db_ok and settings.api_key else "degraded", "app": "Myself", "database_connected": db_ok, "database_configured": bool(settings.database_url), "api_auth_configured": bool(settings.api_key)}
+    if not engine or not settings.api_key:
+        raise HTTPException(503, "Myself API or database credentials are not configured")
+    try:
+        with engine.connect() as conn:
+            conn.execute(text("select 1"))
+    except Exception as exc:
+        raise HTTPException(503, "Myself database connection failed") from exc
+    return {"status": "ok", "app": "Myself", "database_connected": True, "api_auth_configured": True}
 
 @app.get("/schedules")
 def schedules():
