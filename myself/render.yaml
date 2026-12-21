@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: myself-api
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./myself/Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    autoDeploy: true
