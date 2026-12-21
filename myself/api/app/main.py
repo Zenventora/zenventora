@@ -1,7 +1,11 @@
 from __future__ import annotations
 import csv, io
 from datetime import date, time
-from fastapi import FastAPI, File, HTTPException, UploadFile
+from fastapi import FastAPI, File, HTTPException, UploadFile, Request
+from fastapi.responses import JSONResponse
+import hmac
+from contextlib import asynccontextmanager
+from .mcp_server import mcp
 from sqlalchemy import text
 from .config import settings
 from .database import get_engine
@@ -15,7 +19,29 @@ from .metrics import validate_number, compare_prediction
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
-app = FastAPI(title="Myself", version="0.2.0", description="Private statistical research and validation workspace")
+@asynccontextmanager
+async def lifespan(application: FastAPI):
+    async with mcp.session_manager.run():
+        yield
+
+app = FastAPI(title="Myself", version="0.3.0", description="Private statistical research and validation workspace", lifespan=lifespan)
+app.mount("/mcp", mcp.streamable_http_app())
+
+@app.middleware("http")
+async def authenticate_api(request: Request, call_next):
+    # Public health endpoint exposes status only. Every data/API/MCP route requires a secret.
+    if request.url.path == "/health":
+        return await call_next(request)
+    expected = settings.api_key
+    if not expected:
+        return JSONResponse({"detail": "API authentication is not configured"}, status_code=503)
+    supplied = request.headers.get("x-api-key")
+    authorization = request.headers.get("authorization", "")
+    if authorization.lower().startswith("bearer "):
+        supplied = authorization[7:].strip()
+    if not supplied or not hmac.compare_digest(supplied, expected):
+        return JSONResponse({"detail": "Unauthorized"}, status_code=401)
+    return await call_next(request)
 
 @app.get("/health")
 def health():
@@ -28,7 +54,7 @@ def health():
             db_ok = True
         except Exception:
             db_ok = False
-    return {"status": "ok" if db_ok else "degraded", "app": "Myself", "database_connected": db_ok, "database_configured": bool(settings.database_url)}
+    return {"status": "ok" if db_ok and settings.api_key else "degraded", "app": "Myself", "database_connected": db_ok, "database_configured": bool(settings.database_url), "api_auth_configured": bool(settings.api_key)}
 
 @app.get("/schedules")
 def schedules():
