@@ -133,7 +133,7 @@ def suggest_candidates(draw_key: str, target_draw_date: str, candidate_count: in
     now = datetime.now(TZ)
     if now >= target_time:
         raise ValueError("The scheduled draw time has passed; do not generate a pre-draw candidate retrospectively.")
-    rows = [r for r in _history(draw_key) if r["scheduled_at"] and datetime.fromisoformat(r["scheduled_at"]) < now.isoformat()]
+    rows = [r for r in _history(draw_key) if r["scheduled_at"] and datetime.fromisoformat(r["scheduled_at"]) < now]
     width = spec["number_width"]
     numbers = [r["winning_number"] for r in rows if int(r["number_width"]) == width]
     if len(numbers) < settings.min_train_draws:
