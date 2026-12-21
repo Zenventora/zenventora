@@ -124,16 +124,44 @@ def list_draws(draw_key: str | None = None):
     return {"count":len(rows),"results":[dict(r) for r in rows]}
 
 @app.get("/analysis/{draw_key}")
-def analyze(draw_key: str):
-    rows=_verified_first_prize(draw_key)
-    if not rows: raise HTTPException(404,"No verified first-prize data for this draw schedule")
-    width=SCHEDULES[draw_key]["number_width"]
-    nums=[r["winning_number"] for r in rows]
-    return {"draw_key":draw_key,"verified_first_prize_draws":len(nums),"width":width,
-      "profile":digit_profile(nums,width),"pairs":pair_counts(nums,width),"triples":triple_counts(nums,width),
-      "gaps":gap_summary(nums,width),"uniformity":digit_uniformity_test(nums,width),
-      "position_tests":position_uniformity_tests(nums,width),"serial_dependence":serial_dependence(nums,width),
-      "rolling_profiles":rolling_profiles(nums,width)}
+def analyze(draw_key: str, prize_rank: int = 1):
+    if draw_key not in SCHEDULES: raise HTTPException(404,"Unknown draw schedule")
+    engine=get_engine()
+    if not engine: raise HTTPException(503,"Database is not configured")
+    with engine.connect() as conn:
+        rows=conn.execute(text("""
+            select p.winning_number,p.number_width,p.series,d.draw_date,d.draw_id
+            from public.draw_schedules s join public.draws d on d.schedule_id=s.id
+            join public.prize_results p on p.draw_id=d.id
+            where s.draw_key=:key and p.prize_rank=:rank and p.verification_status='verified'
+            order by d.scheduled_at,d.draw_date,d.draw_id
+        """),{"key":draw_key,"rank":prize_rank}).mappings().all()
+    if not rows: raise HTTPException(404,"No verified data for this prize rank")
+    grouped={}
+    for width in sorted({int(r["number_width"]) for r in rows}):
+        nums=[r["winning_number"] for r in rows if int(r["number_width"])==width]
+        grouped[str(width)]={"sample_size":len(nums),"profile":digit_profile(nums,width),
+          "pairs":pair_counts(nums,width),"triples":triple_counts(nums,width),"gaps":gap_summary(nums,width),
+          "uniformity":digit_uniformity_test(nums,width),"position_tests":position_uniformity_tests(nums,width),
+          "serial_dependence":serial_dependence(nums,width),"rolling_profiles":rolling_profiles(nums,width)}
+    return {"draw_key":draw_key,"prize_rank":prize_rank,"sample_size":len(rows),"by_number_width":grouped}
+
+@app.get("/coverage")
+def coverage():
+    engine=get_engine()
+    if not engine: raise HTTPException(503,"Database is not configured")
+    with engine.connect() as conn:
+        rows=conn.execute(text("""
+          select s.draw_key,count(distinct d.id) as draw_count,
+            min(d.draw_date) as first_date,max(d.draw_date) as last_date,
+            count(p.id) as prize_rows,
+            count(p.id) filter(where p.verification_status='verified') as verified_prize_rows,
+            count(p.id) filter(where p.verification_status='unverified') as unverified_prize_rows
+          from public.draw_schedules s left join public.draws d on d.schedule_id=s.id
+          left join public.prize_results p on p.draw_id=d.id
+          group by s.draw_key order by s.draw_key
+        """)).mappings().all()
+    return {"coverage":[dict(r) for r in rows]}
 
 @app.post("/backtests/{draw_key}")
 def backtest(draw_key: str):
