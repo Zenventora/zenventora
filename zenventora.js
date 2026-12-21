@@ -151,13 +151,9 @@ function renderSignedOut(root) {
     '<a class="btn btn-primary btn-small account-get-started account-cta account-session-cta" data-account-cta="signup" data-account-action="signup" href="' +
       accountUrl("signup", product) + '">Get Started</a>';
 
-  // E-menu no longer owns sign-in UI. Sign-in is handled exclusively by
-  // accounts.zenventora.in; E-menu exposes only its website-owned signup CTA.
-  if (product === "emenu") {
-    root.innerHTML = signupLink;
-    return;
-  }
-
+  // Every product uses the shared ZenVentora Accounts sign-in page.
+  // Keep Sign in visible for signed-out visitors; the session updater hides it
+  // only after a valid shared account session has been detected.
   root.innerHTML =
     '<a class="account-nav-link account-signin-link account-session-signin" data-account-action="signin" href="' +
       accountUrl("signin", product) + '">Sign in</a>' +
