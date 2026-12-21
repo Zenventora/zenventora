@@ -1,0 +1,10 @@
+{
+  "timezone":"Asia/Kolkata",
+  "draws":[
+    {"draw_key":"dear_nagaland_1pm","display_name":"1 PM","operator":"Nagaland State Lotteries","state":"Nagaland","scheduled_time":"13:00","number_width":5,"official_archive":"https://www.nagalandlotteries.com/results.php","official_pdf_pattern":"https://www.nagalandlotteries.com/old_results/MNDDMMYY.PDF","secondary_archive":"https://lottery.sambad.tv/old/","secondary_archive_is_official":false},
+    {"draw_key":"dear_sikkim_6pm","display_name":"6 PM","operator":"Government of Sikkim","state":"Sikkim","scheduled_time":"18:00","number_width":5,"official_archive":"https://ipr.sikkim.gov.in/Home/LotteryResults","secondary_archive":"https://www.sikkimlotteries.com/","secondary_archive_is_official":true},
+    {"draw_key":"dear_nagaland_8pm","display_name":"8 PM","operator":"Nagaland State Lotteries","state":"Nagaland","scheduled_time":"20:00","number_width":5,"official_archive":"https://www.nagalandlotteries.com/results.php","official_pdf_pattern":"https://www.nagalandlotteries.com/old_results/ENDDMMYY.PDF","secondary_archive":"https://lottery.sambad.tv/old/","secondary_archive_is_official":false},
+    {"draw_key":"kerala_3pm","display_name":"3 PM","operator":"Kerala State Lotteries","state":"Kerala","scheduled_time":"15:00","number_width":6,"official_archive":"https://www.statelottery.kerala.gov.in/English/","official_pdf_example":"https://www.statelottery.kerala.gov.in/English/images/pdf/ss-500-result.pdf","secondary_archive":"https://www.keralalottery.info/","secondary_archive_is_official":false}
+  ],
+  "policy":{"official_sources_are_primary":true,"secondary_sources_require_official_cross_check":true,"unverified_data_must_not_enter_confirmatory_backtests":true,"missing_dates_must_remain_missing":true}
+}
