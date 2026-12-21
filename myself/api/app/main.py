@@ -50,8 +50,10 @@ async def import_csv(file: UploadFile = File(...)):
                 if draw_key not in SCHEDULES:
                     raise ValueError(f"Unknown draw_key: {draw_key}")
                 spec = SCHEDULES[draw_key]
-                if any(int(x) != spec["number_width"] for x in group["number_width"]):
-                    raise ValueError(f"Number width does not match schedule {draw_key}")
+                if any(int(row["number_width"]) != spec["number_width"] for row in group.to_dict(orient="records") if int(row["prize_rank"]) == 1):
+                    raise ValueError(f"First-prize number width does not match schedule {draw_key}")
+                if any(int(x) not in (1,2,3,4,5,6) for x in group["number_width"]):
+                    raise ValueError("Prize number widths must be between 1 and 6 digits")
                 schedule_id = conn.execute(text("""
                     insert into public.draw_schedules(draw_key, display_name, number_width, timezone, scheduled_time)
                     values (:draw_key,:display_name,:width,:timezone,:scheduled_time)
@@ -65,7 +67,7 @@ async def import_csv(file: UploadFile = File(...)):
                     draw_time = time.fromisoformat(str(row["draw_time"])[:8])
                     draw_pk = conn.execute(text("""
                         insert into public.draws(schedule_id,draw_date,draw_id,scheduled_at,source_url,source_sha256,source_status)
-                        values (:schedule_id,:draw_date,:draw_id,(:draw_date::timestamp + :draw_time::time) at time zone :timezone,:source_url,:source_sha256,:status)
+                        values (:schedule_id,:draw_date,:draw_id,(cast(:draw_date as timestamp) + cast(:draw_time as time)) at time zone :timezone,:source_url,:source_sha256,:status)
                         on conflict(schedule_id,draw_date,draw_id) do update set
                           source_url=excluded.source_url, source_sha256=excluded.source_sha256,
                           source_status=excluded.source_status
