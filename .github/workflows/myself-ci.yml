@@ -1,0 +1,23 @@
+name: Myself CI
+on:
+  push:
+    branches: [myself-research]
+    paths:
+      - "myself/**"
+  pull_request:
+    branches: [myself-research]
+    paths:
+      - "myself/**"
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: myself
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+      - run: PYTHONPATH=api pytest -q
