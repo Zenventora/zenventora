@@ -36,7 +36,7 @@ pip install -r myself/requirements.txt
 uvicorn app.main:app --app-dir myself/api --reload
 ```
 
-Copy `.env.example` to `.env` and set `DATABASE_URL` to a PostgreSQL connection string. Do not commit secrets.
+Copy `.env.example` to `.env` and set `DATABASE_URL` to a PostgreSQL connection string and `API_KEY` to a long random secret. Protect every endpoint other than `/health` with `Authorization: Bearer $API_KEY`. Do not commit secrets.
 
 ## Data ingestion
 
@@ -58,11 +58,15 @@ No model is allowed to use the target draw, later results, or post-result inform
 
 ## API
 
-- `GET /health`
+- `GET /health` (public status only)
+- `POST /mcp` (authenticated Streamable HTTP MCP endpoint; requires `Authorization: Bearer $API_KEY`)
+- `GET /schedules`, `GET /coverage`, `GET /draws`
+- `GET /analysis/{draw_key}`, `POST /backtests/{draw_key}`
+- `POST /predictions`, `POST /predictions/score`
 - `GET /draws`
 - `POST /imports/csv`
 - `GET /analysis/{draw_key}`
 - `POST /backtests/{draw_key}`
 - `GET /predictions`
 
-The service starts with an empty database. Historical results must be imported from verified sources before any backtest is meaningful.
+The service starts with an empty database. Historical results must be imported from verified sources before any backtest is meaningful. MCP tools include `list_schedules`, `get_coverage`, `get_draw_history`, `analyze_draw`, `suggest_candidates`, `lock_predictions`, `score_predictions`, and `run_walk_forward_backtest`. Candidate suggestions are exploratory and do not increase the odds of a fair independent lottery.
