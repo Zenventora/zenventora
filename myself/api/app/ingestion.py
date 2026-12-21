@@ -23,7 +23,7 @@ def validate_csv_bytes(raw: bytes):
     frame["number_width"] = frame["number_width"].astype(int)
     for row in frame.itertuples(index=False):
         number, width = str(row.winning_number), int(row.number_width)
-        if width not in (5,6) or len(number) != width or not number.isdigit():
+        if width not in (1,2,3,4,5,6) or len(number) != width or not number.isdigit():
             raise ValueError(f"Invalid number {number!r}; expected {width} digits")
         if row.verification_status not in ALLOWED_STATUS:
             raise ValueError(f"Invalid verification status: {row.verification_status}")
