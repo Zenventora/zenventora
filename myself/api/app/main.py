@@ -10,6 +10,10 @@ from .metrics import digit_profile, pair_counts, triple_counts, gap_summary
 from .advanced_metrics import digit_uniformity_test, position_uniformity_tests, serial_dependence, rolling_profiles
 from .backtest import walk_forward
 from .schedule_registry import SCHEDULES
+from .prediction_schemas import PredictionCreate, PredictionScore
+from .metrics import validate_number, compare_prediction
+from datetime import datetime
+from zoneinfo import ZoneInfo
 
 app = FastAPI(title="Myself", version="0.2.0", description="Private statistical research and validation workspace")
 
@@ -138,3 +142,96 @@ def backtest(draw_key: str):
         return walk_forward([r["winning_number"] for r in rows],width,settings.min_train_draws)
     except ValueError as exc:
         raise HTTPException(422,str(exc)) from exc
+
+
+@app.post("/predictions")
+def create_prediction(payload: PredictionCreate):
+    if payload.draw_key not in SCHEDULES:
+        raise HTTPException(404,"Unknown draw schedule")
+    engine=get_engine()
+    if not engine: raise HTTPException(503,"Database is not configured")
+    spec=SCHEDULES[payload.draw_key]
+    try:
+        for candidate in payload.candidates:
+            validate_number(candidate.number,spec["number_width"])
+        target_time=datetime.combine(payload.target_draw_date,time.fromisoformat(spec["scheduled_time"])).replace(tzinfo=ZoneInfo(settings.default_timezone))
+        cutoff=payload.training_cutoff
+        if cutoff.tzinfo is None:
+            raise ValueError("training_cutoff must include a timezone")
+        if cutoff >= target_time:
+            raise ValueError("training_cutoff must be earlier than the target draw")
+        with engine.begin() as conn:
+            schedule_id=conn.execute(text("select id from public.draw_schedules where draw_key=:key"),{"key":payload.draw_key}).scalar_one_or_none()
+            if not schedule_id:
+                raise ValueError("Schedule seed migration has not been applied")
+            existing=conn.execute(text("""
+                select count(*) from public.draws d join public.prize_results p on p.draw_id=d.id
+                where d.schedule_id=:sid and d.draw_date=:target and p.prize_rank=1 and p.verification_status='verified'
+            """),{"sid":schedule_id,"target":payload.target_draw_date}).scalar_one()
+            if existing:
+                raise ValueError("A verified result already exists for this target draw; predictions must be locked before publication")
+            run_id=conn.execute(text("""
+                insert into public.prediction_runs(schedule_id,target_draw_date,model_name,model_version,training_cutoff,dataset_sha256,parameters)
+                values (:sid,:target,:model,:version,:cutoff,:hash,cast(:params as jsonb)) returning id
+            """),{"sid":schedule_id,"target":payload.target_draw_date,"model":payload.model_name,"version":payload.model_version,"cutoff":cutoff,"hash":payload.dataset_sha256,"params":__import__("json").dumps(payload.parameters)}).scalar_one()
+            for candidate in payload.candidates:
+                conn.execute(text("""
+                    insert into public.predictions(prediction_run_id,candidate_rank,predicted_number,predicted_series,number_width,rationale)
+                    values (:run,:rank,:number,:series,:width,cast(:rationale as jsonb))
+                """),{"run":run_id,"rank":candidate.rank,"number":candidate.number,"series":candidate.series,"width":spec["number_width"],"rationale":__import__("json").dumps({"model":payload.model_name,"version":payload.model_version})})
+        return {"prediction_run_id":str(run_id),"locked":True,"candidate_count":len(payload.candidates),"target_draw_date":str(payload.target_draw_date),"draw_key":payload.draw_key}
+    except Exception as exc:
+        raise HTTPException(400,str(exc)) from exc
+
+@app.post("/predictions/score")
+def score_prediction(payload: PredictionScore):
+    engine=get_engine()
+    if not engine: raise HTTPException(503,"Database is not configured")
+    try:
+        with engine.begin() as conn:
+            run=conn.execute(text("""
+                select pr.id,pr.target_draw_date,pr.schedule_id,ds.draw_key,ds.number_width
+                from public.prediction_runs pr join public.draw_schedules ds on ds.id=pr.schedule_id
+                where pr.id=:id
+            """),{"id":payload.prediction_run_id}).mappings().first()
+            if not run: raise ValueError("Prediction run not found")
+            actual=conn.execute(text("""
+                select p.winning_number,p.series from public.draws d
+                join public.prize_results p on p.draw_id=d.id
+                where d.schedule_id=:sid and d.draw_date=:target and p.prize_rank=1 and p.verification_status='verified'
+                order by d.created_at desc limit 1
+            """),{"sid":run["schedule_id"],"target":run["target_draw_date"]}).mappings().first()
+            if not actual: raise ValueError("No verified actual result exists for this target draw")
+            preds=conn.execute(text("select id,predicted_number,predicted_series from public.predictions where prediction_run_id=:id order by candidate_rank"),{"id":payload.prediction_run_id}).mappings().all()
+            scored=[]
+            for pred in preds:
+                metric=compare_prediction(pred["predicted_number"],actual["winning_number"],run["number_width"])
+                series_match=(pred["predicted_series"]==actual["series"]) if pred["predicted_series"] and actual["series"] else None
+                conn.execute(text("""
+                    update public.predictions set exact_match=:exact,matched_positions=:matches,series_match=:series_match,scored_at=now()
+                    where id=:id
+                """),{"exact":metric["exact_match"],"matches":metric["matched_positions"],"series_match":series_match,"id":pred["id"]})
+                scored.append({"predicted_number":pred["predicted_number"],"actual_number":actual["winning_number"],"series_match":series_match,**metric})
+            conn.execute(text("update public.prediction_runs set status='scored' where id=:id"),{"id":payload.prediction_run_id})
+        return {"prediction_run_id":payload.prediction_run_id,"draw_key":run["draw_key"],"target_draw_date":str(run["target_draw_date"]),"results":scored}
+    except Exception as exc:
+        raise HTTPException(400,str(exc)) from exc
+
+@app.get("/predictions")
+def list_predictions(draw_key: str | None = None):
+    engine=get_engine()
+    if not engine: raise HTTPException(503,"Database is not configured")
+    query="""
+      select ds.draw_key,pr.id as prediction_run_id,pr.target_draw_date,pr.model_name,pr.model_version,
+             pr.training_cutoff,pr.dataset_sha256,pr.status,p.candidate_rank,p.predicted_number,
+             p.predicted_series,p.exact_match,p.matched_positions,p.series_match,p.scored_at
+      from public.prediction_runs pr join public.draw_schedules ds on ds.id=pr.schedule_id
+      join public.predictions p on p.prediction_run_id=pr.id
+    """
+    params={}
+    if draw_key:
+        query+=" where ds.draw_key=:key"; params["key"]=draw_key
+    query+=" order by pr.target_draw_date desc,p.candidate_rank"
+    with engine.connect() as conn:
+        rows=conn.execute(text(query),params).mappings().all()
+    return {"count":len(rows),"predictions":[dict(r) for r in rows]}
