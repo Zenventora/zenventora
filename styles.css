@@ -4497,3 +4497,67 @@ html body header.site-header .nav-menu[data-nav-menu] > details.nav-dropdown[ope
 html body header.site-header .nav-menu[data-nav-menu] > details.nav-dropdown[open]:focus-within > summary::after {
   transform: translateY(2px) rotate(225deg) !important;
 }
+
+
+/* FINAL HEADER DROPDOWN RULES — the open attribute is the only visibility state. */
+@media (min-width: 1121px) {
+  html body header.site-header .nav-menu[data-nav-menu] > details.nav-dropdown > .nav-dropdown-menu {
+    display: none !important;
+    position: absolute !important;
+    top: calc(100% + 10px) !important;
+    left: 0 !important;
+    right: auto !important;
+    width: max-content !important;
+    min-width: 230px !important;
+    max-width: min(320px, 80vw) !important;
+    height: auto !important;
+    min-height: 0 !important;
+    box-sizing: border-box !important;
+    padding: 10px !important;
+    margin: 0 !important;
+    gap: 4px !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    background: #fff !important;
+    border: 1px solid #dbe4ee !important;
+    border-radius: 18px !important;
+    box-shadow: 0 14px 36px rgba(20, 40, 65, .14) !important;
+    overflow: visible !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    transform: none !important;
+    z-index: 2147483000 !important;
+  }
+  html body header.site-header .nav-menu[data-nav-menu] > details.nav-dropdown[open] > .nav-dropdown-menu {
+    display: grid !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+  }
+  html body header.site-header .nav-menu[data-nav-menu] > details.nav-dropdown > .nav-dropdown-menu > a {
+    display: flex !important;
+    align-items: center !important;
+    width: 100% !important;
+    min-height: 44px !important;
+    box-sizing: border-box !important;
+    padding: 10px 14px !important;
+    color: #34445a !important;
+    background: transparent !important;
+    font-size: 16px !important;
+    line-height: 1.35 !important;
+    font-weight: 600 !important;
+    text-decoration: none !important;
+    white-space: nowrap !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+  html body header.site-header .nav-menu[data-nav-menu] > details.nav-dropdown > .nav-dropdown-menu > a:hover {
+    background: #f2f6fa !important;
+  }
+  html body header.site-header .nav-menu[data-nav-menu] > details.nav-dropdown:not([open]) > summary::after {
+    transform: translateY(-2px) rotate(45deg) !important;
+  }
+  html body header.site-header .nav-menu[data-nav-menu] > details.nav-dropdown[open] > summary::after {
+    transform: translateY(2px) rotate(225deg) !important;
+  }
+}
