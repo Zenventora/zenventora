@@ -14,12 +14,12 @@
           <div class="zv-footer-block"><h3>Products</h3><a href="/siteradar/">Site Radar</a><a href="/emenu/">eMenu</a><a href="/pos/">POS</a></div>
           <div class="zv-footer-block"><h3>Services</h3><a href="/website/">Website Development</a><a href="/online-solutions/">Online Solutions</a></div>
         </section>
-        <section class="zv-footer-group" aria-label="Solutions and webinars">
+        <section class="zv-footer-group" aria-label="Solutions and quick links">
           <div class="zv-footer-block"><h3>Solutions</h3><a href="/solutions/hospital-management/">Hospital Management</a><a href="/solutions/restaurant-management/">Restaurant Management</a></div>
-          <div class="zv-footer-block"><h3>Webinars</h3><a href="/webinars/">Upcoming &amp; Current Webinars</a></div>
+          <div class="zv-footer-block"><h3>Quick Links</h3><a href="/index.html">Home</a><a href="/index.html#what-we-do">What We Do</a><a href="/index.html#partners">Partners</a><a href="/partner-with-us.html">Partner With Us</a><a href="/contact.html">Contact Us</a></div>
         </section>
-        <section class="zv-footer-right" aria-label="Quick links, contact and social media">
-          <div class="zv-footer-block"><h3>Quick Links</h3><a href="/index.html">Home</a><a href="/index.html#what-we-do">What We Do</a><a href="/index.html#partners">Partners</a><a href="/webinars/">Webinars</a><a href="/partner-with-us.html">Partner With Us</a><a href="/contact.html">Contact Us</a></div>
+        <section class="zv-footer-right" aria-label="Webinars, contact and social media">
+          <div class="zv-footer-block"><h3>Webinars</h3><a href="/webinars/">Upcoming &amp; Current Webinars</a></div>
           <div class="zv-footer-block zv-footer-contact"><h3>Contact</h3><a href="tel:+919360782707"><span class="zv-contact-icon" aria-hidden="true">☎</span>9360782707</a><a href="mailto:support@zenventora.in"><span class="zv-contact-icon" aria-hidden="true">✉</span>support@zenventora.in</a><a href="mailto:sales@zenventora.in"><span class="zv-contact-icon" aria-hidden="true">✉</span>sales@zenventora.in</a><a href="https://wa.me/919360782707" target="_blank" rel="noopener"><span class="zv-contact-icon zv-whatsapp" aria-hidden="true">◉</span>WhatsApp</a></div>
           <div class="zv-footer-block"><h3>Connect With Us</h3><div class="footer-social" aria-label="ZenVentora social media">
             <a class="footer-social-link" href="https://www.instagram.com/zenventora/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1"></circle></svg></a>
