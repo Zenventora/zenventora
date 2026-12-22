@@ -43,13 +43,15 @@
   if (!dropdowns.length) return;
 
   const closeAll = () => dropdowns.forEach((item) => item.removeAttribute('open'));
+  // Clear any stale/native persisted open state so a page never starts with stacked panels.
+  closeAll();
 
   navMenu.addEventListener('click', (event) => {
-    const summary = event.target.closest('details.nav-dropdown > summary');
-    if (!summary || !navMenu.contains(summary)) return;
+    const summary = event.target.closest('summary');
+    const dropdown = summary?.parentElement;
+    if (!dropdown || !dropdowns.includes(dropdown)) return;
     event.preventDefault();
-    event.stopPropagation();
-    const dropdown = summary.parentElement;
+    event.stopImmediatePropagation();
     const shouldOpen = !dropdown.hasAttribute('open');
     closeAll();
     if (shouldOpen) dropdown.setAttribute('open', '');
