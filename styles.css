@@ -4453,3 +4453,35 @@ html body header.site-header .nav-menu[data-nav-menu] .nav-dropdown-menu [class*
 html body header.site-header .nav-menu[data-nav-menu] .nav-dropdown-menu [class*="in-development"] {
   display: none !important;
 }
+
+
+/* Header dropdowns are click-controlled only. Hover never opens or moves arrows. */
+html body header.site-header .nav-menu[data-nav-menu] > details.nav-dropdown:hover > .nav-dropdown-menu,
+html body header.site-header .nav-menu[data-nav-menu] > details.nav-dropdown:focus-within:not([open]) > .nav-dropdown-menu {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+html body header.site-header .nav-menu[data-nav-menu] > details.nav-dropdown[open] > .nav-dropdown-menu {
+  display: grid !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  transform: none !important;
+}
+html body header.site-header .nav-menu[data-nav-menu] > details.nav-dropdown > summary::after {
+  transform: none !important;
+  transition: none !important;
+}
+html body header.site-header .nav-menu[data-nav-menu] > details.nav-dropdown[open] > summary::after {
+  transform: rotate(225deg) !important;
+}
+html body header.site-header .nav-menu[data-nav-menu] > details.nav-dropdown .nav-dropdown-menu a[href*="emenu"] {
+  display: none !important;
+}
+html body header.site-header .nav-menu[data-nav-menu] .nav-dropdown-menu .nav-dropdown-coming-soon,
+html body header.site-header .nav-menu[data-nav-menu] .nav-dropdown-menu [class*="coming-soon"],
+html body header.site-header .nav-menu[data-nav-menu] .nav-dropdown-menu [class*="in-development"] {
+  display: none !important;
+}
