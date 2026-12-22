@@ -33,8 +33,6 @@
       </div>
       <div class="container zv-footer-bottom"><span>© 2026 Zenventora. All Rights Reserved.</span><span><a href="/privacy-policy.html">Privacy Policy</a><span aria-hidden="true"> · </span><a href="/terms-and-conditions.html">Terms &amp; Conditions</a></span></div>`;
     if (existing) existing.replaceWith(footer); else document.body.append(footer);
-    const floatingCta = document.querySelector(".floating-cta");
-    if (floatingCta) floatingCta.remove();
   };
   const loadStyles = () => {
     if (!document.querySelector('link[data-zv-footer-style]')) {
