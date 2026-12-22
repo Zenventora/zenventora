@@ -4343,164 +4343,15 @@ body:not(.website-page):not(.online-solutions-page):not(.emenu-page) .zv-client-
   }
 }
 
-/* Reliable desktop dropdown hover: keep the menu visible while the pointer
-   travels from the trigger into the dropdown panel. Touch layouts stay tap-based. */
-@media (hover: hover) and (min-width: 1121px) {
-  .site-header .nav-menu > .nav-dropdown {
-    position: relative;
-    align-self: center;
+/* Header dropdowns — one click-controlled panel at a time. */
+@media (min-width: 1121px) {
+  html body header.site-header .nav-menu[data-nav-menu] {
+    overflow: visible !important;
   }
-  .site-header .nav-menu > .nav-dropdown:hover > .nav-dropdown-menu,
-  .site-header .nav-menu > .nav-dropdown:focus-within > .nav-dropdown-menu,
-  .site-header .nav-menu > .nav-dropdown[open] > .nav-dropdown-menu {
-    display: grid !important;
-    visibility: visible !important;
-    opacity: 1 !important;
-    pointer-events: auto !important;
-  }
-  .site-header .nav-menu > .nav-dropdown > .nav-dropdown-menu {
-    top: 100%;
-    margin-top: 0;
-    z-index: 10000;
-  }
-  .site-header .nav-menu > .nav-dropdown > .nav-dropdown-menu::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: -12px;
-    height: 12px;
-  }
-}
-
-
-/* 2026 site-wide navigation consistency */
-@media (hover:hover) and (min-width:1121px) {
-  .site-header,.site-header .nav,.site-header .nav-menu { overflow:visible !important; }
-  .site-header .nav-menu { gap:clamp(10px,1.15vw,18px); }
-  .site-header .nav-dropdown { position:relative; align-self:center; }
-  .site-header .nav-dropdown > summary { cursor:pointer; }
-  .site-header .nav-dropdown > .nav-dropdown-menu {
-    display:none; position:absolute; top:100%; left:0; margin-top:8px;
-    min-width:220px; z-index:10000; transform:none;
-  }
-  .site-header .nav-dropdown:hover > .nav-dropdown-menu,
-  .site-header .nav-dropdown:focus-within > .nav-dropdown-menu,
-  .site-header .nav-dropdown[open] > .nav-dropdown-menu { display:grid !important; }
-  .site-header .nav-dropdown > .nav-dropdown-menu::before {
-    content:""; position:absolute; left:0; right:0; top:-10px; height:10px;
-  }
-  .site-header .nav-dropdown:hover > summary::after,
-  .site-header .nav-dropdown:focus-within > summary::after,
-  .site-header .nav-dropdown[open] > summary::after { transform:translateY(2px) rotate(225deg); }
-}
-@media (max-width:1120px) {
-  .site-header .nav-menu .nav-dropdown > .nav-dropdown-menu { position:static !important; transform:none !important; }
-}
-
-
-/* Critical desktop hover dropdown fix: override legacy page-level menu hiding rules. */
-@media (hover: hover) and (min-width: 1121px) {
   html body header.site-header .nav-menu[data-nav-menu] > details.nav-dropdown {
     position: relative !important;
     overflow: visible !important;
   }
-  html body header.site-header .nav-menu[data-nav-menu] > details.nav-dropdown:hover > .nav-dropdown-menu,
-  html body header.site-header .nav-menu[data-nav-menu] > details.nav-dropdown:focus-within > .nav-dropdown-menu,
-  html body header.site-header .nav-menu[data-nav-menu] > details.nav-dropdown[open] > .nav-dropdown-menu {
-    display: grid !important;
-    position: absolute !important;
-    top: 100% !important;
-    left: 0 !important;
-    margin-top: 8px !important;
-    visibility: visible !important;
-    opacity: 1 !important;
-    pointer-events: auto !important;
-    transform: none !important;
-    z-index: 2147483000 !important;
-  }
-  html body header.site-header,
-  html body header.site-header .nav,
-  html body header.site-header .nav-menu {
-    overflow: visible !important;
-  }
-  html body header.site-header .nav-menu[data-nav-menu] > details.nav-dropdown:hover > summary::after,
-  html body header.site-header .nav-menu[data-nav-menu] > details.nav-dropdown:focus-within > summary::after,
-  html body header.site-header .nav-menu[data-nav-menu] > details.nav-dropdown[open] > summary::after {
-    transform: translateY(2px) rotate(225deg) !important;
-  }
-}
-
-
-/* Header dropdown stability and approved product list */
-@media (hover: hover) and (min-width: 1121px) {
-  html body header.site-header .nav-menu[data-nav-menu] > details.nav-dropdown:hover > summary::after,
-  html body header.site-header .nav-menu[data-nav-menu] > details.nav-dropdown:focus-within > summary::after,
-  html body header.site-header .nav-menu[data-nav-menu] > details.nav-dropdown[open] > summary::after {
-    transform: none !important;
-    transition: none !important;
-  }
-  html body header.site-header .nav-menu[data-nav-menu] > details.nav-dropdown > summary::after {
-    transition: none !important;
-  }
-}
-/* Only Site Radar and POS are listed under Products in the main header. */
-html body header.site-header .nav-menu[data-nav-menu] > details.nav-dropdown:first-of-type .nav-dropdown-menu a[href*="emenu"] {
-  display: none !important;
-}
-html body header.site-header .nav-menu[data-nav-menu] .nav-dropdown-menu .nav-dropdown-coming-soon,
-html body header.site-header .nav-menu[data-nav-menu] .nav-dropdown-menu [class*="coming-soon"],
-html body header.site-header .nav-menu[data-nav-menu] .nav-dropdown-menu [class*="in-development"] {
-  display: none !important;
-}
-
-
-/* Header dropdowns are click-controlled only. Hover never opens or moves arrows. */
-html body header.site-header .nav-menu[data-nav-menu] > details.nav-dropdown:hover > .nav-dropdown-menu,
-html body header.site-header .nav-menu[data-nav-menu] > details.nav-dropdown:focus-within:not([open]) > .nav-dropdown-menu {
-  display: none !important;
-  visibility: hidden !important;
-  opacity: 0 !important;
-  pointer-events: none !important;
-}
-html body header.site-header .nav-menu[data-nav-menu] > details.nav-dropdown[open] > .nav-dropdown-menu {
-  display: grid !important;
-  visibility: visible !important;
-  opacity: 1 !important;
-  pointer-events: auto !important;
-  transform: none !important;
-}
-html body header.site-header .nav-menu[data-nav-menu] > details.nav-dropdown > summary::after {
-  transform: translateY(-2px) rotate(45deg) !important;
-  transition: none !important;
-}
-html body header.site-header .nav-menu[data-nav-menu] > details.nav-dropdown[open] > summary::after {
-  transform: translateY(2px) rotate(225deg) !important;
-}
-html body header.site-header .nav-menu[data-nav-menu] > details.nav-dropdown .nav-dropdown-menu a[href*="emenu"] {
-  display: none !important;
-}
-html body header.site-header .nav-menu[data-nav-menu] .nav-dropdown-menu .nav-dropdown-coming-soon,
-html body header.site-header .nav-menu[data-nav-menu] .nav-dropdown-menu [class*="coming-soon"],
-html body header.site-header .nav-menu[data-nav-menu] .nav-dropdown-menu [class*="in-development"] {
-  display: none !important;
-}
-
-
-/* Keep the caret pointing down on hover/focus; rotate up only for an opened dropdown. */
-html body header.site-header .nav-menu[data-nav-menu] > details.nav-dropdown:not([open]):hover > summary::after,
-html body header.site-header .nav-menu[data-nav-menu] > details.nav-dropdown:not([open]):focus-within > summary::after {
-  transform: translateY(-2px) rotate(45deg) !important;
-}
-html body header.site-header .nav-menu[data-nav-menu] > details.nav-dropdown[open] > summary::after,
-html body header.site-header .nav-menu[data-nav-menu] > details.nav-dropdown[open]:hover > summary::after,
-html body header.site-header .nav-menu[data-nav-menu] > details.nav-dropdown[open]:focus-within > summary::after {
-  transform: translateY(2px) rotate(225deg) !important;
-}
-
-
-/* FINAL HEADER DROPDOWN RULES — the open attribute is the only visibility state. */
-@media (min-width: 1121px) {
   html body header.site-header .nav-menu[data-nav-menu] > details.nav-dropdown > .nav-dropdown-menu {
     display: none !important;
     position: absolute !important;
@@ -4509,14 +4360,14 @@ html body header.site-header .nav-menu[data-nav-menu] > details.nav-dropdown[ope
     right: auto !important;
     width: max-content !important;
     min-width: 230px !important;
-    max-width: min(320px, 80vw) !important;
+    max-width: min(340px, 80vw) !important;
     height: auto !important;
     min-height: 0 !important;
     box-sizing: border-box !important;
-    padding: 10px !important;
-    margin: 0 !important;
-    gap: 4px !important;
     grid-template-columns: minmax(0, 1fr) !important;
+    gap: 4px !important;
+    margin: 0 !important;
+    padding: 10px !important;
     background: #fff !important;
     border: 1px solid #dbe4ee !important;
     border-radius: 18px !important;
@@ -4554,8 +4405,9 @@ html body header.site-header .nav-menu[data-nav-menu] > details.nav-dropdown[ope
   html body header.site-header .nav-menu[data-nav-menu] > details.nav-dropdown > .nav-dropdown-menu > a:hover {
     background: #f2f6fa !important;
   }
-  html body header.site-header .nav-menu[data-nav-menu] > details.nav-dropdown:not([open]) > summary::after {
+  html body header.site-header .nav-menu[data-nav-menu] > details.nav-dropdown > summary::after {
     transform: translateY(-2px) rotate(45deg) !important;
+    transition: none !important;
   }
   html body header.site-header .nav-menu[data-nav-menu] > details.nav-dropdown[open] > summary::after {
     transform: translateY(2px) rotate(225deg) !important;
