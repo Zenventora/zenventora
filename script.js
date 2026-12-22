@@ -35,31 +35,35 @@
   mobileNav.addEventListener('change', () => setMenu(false));
 })();
 
-/* Header dropdowns: click to open one at a time; outside click closes all. */
+/* Header dropdowns: one open panel, click-only, outside-click dismiss. */
 (() => {
-  const dropdowns = [...document.querySelectorAll('header.site-header details.nav-dropdown')];
+  const navMenu = document.querySelector('header.site-header [data-nav-menu]');
+  if (!navMenu) return;
+  const dropdowns = [...navMenu.querySelectorAll(':scope > details.nav-dropdown')];
   if (!dropdowns.length) return;
-  const closeAll = (except = null) => dropdowns.forEach((item) => {
-    if (item !== except) item.removeAttribute('open');
-  });
-  dropdowns.forEach((dropdown) => {
-    const summary = dropdown.querySelector(':scope > summary');
-    if (!summary) return;
-    summary.addEventListener('click', (event) => {
-      event.preventDefault();
-      const willOpen = !dropdown.open;
-      closeAll(dropdown);
-      if (willOpen) dropdown.setAttribute('open', '');
-      else dropdown.removeAttribute('open');
-    });
-  });
+
+  const closeAll = () => dropdowns.forEach((item) => item.removeAttribute('open'));
+
+  navMenu.addEventListener('click', (event) => {
+    const summary = event.target.closest('details.nav-dropdown > summary');
+    if (!summary || !navMenu.contains(summary)) return;
+    event.preventDefault();
+    event.stopPropagation();
+    const dropdown = summary.parentElement;
+    const shouldOpen = !dropdown.hasAttribute('open');
+    closeAll();
+    if (shouldOpen) dropdown.setAttribute('open', '');
+  }, true);
+
   document.addEventListener('click', (event) => {
     if (!event.target.closest('header.site-header details.nav-dropdown')) closeAll();
   });
+
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') closeAll();
   });
-  window.addEventListener('resize', () => closeAll());
+
+  window.addEventListener('resize', closeAll);
 })();
 /* Shared currency handling for all public pricing pages.
    India visitors see INR; visitors outside India see USD on every page. */
