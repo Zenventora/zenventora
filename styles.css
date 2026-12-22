@@ -4485,3 +4485,15 @@ html body header.site-header .nav-menu[data-nav-menu] .nav-dropdown-menu [class*
 html body header.site-header .nav-menu[data-nav-menu] .nav-dropdown-menu [class*="in-development"] {
   display: none !important;
 }
+
+
+/* Keep the caret pointing down on hover/focus; rotate up only for an opened dropdown. */
+html body header.site-header .nav-menu[data-nav-menu] > details.nav-dropdown:not([open]):hover > summary::after,
+html body header.site-header .nav-menu[data-nav-menu] > details.nav-dropdown:not([open]):focus-within > summary::after {
+  transform: translateY(-2px) rotate(45deg) !important;
+}
+html body header.site-header .nav-menu[data-nav-menu] > details.nav-dropdown[open] > summary::after,
+html body header.site-header .nav-menu[data-nav-menu] > details.nav-dropdown[open]:hover > summary::after,
+html body header.site-header .nav-menu[data-nav-menu] > details.nav-dropdown[open]:focus-within > summary::after {
+  transform: translateY(2px) rotate(225deg) !important;
+}
