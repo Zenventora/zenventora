@@ -4471,11 +4471,11 @@ html body header.site-header .nav-menu[data-nav-menu] > details.nav-dropdown[ope
   transform: none !important;
 }
 html body header.site-header .nav-menu[data-nav-menu] > details.nav-dropdown > summary::after {
-  transform: none !important;
+  transform: translateY(-2px) rotate(45deg) !important;
   transition: none !important;
 }
 html body header.site-header .nav-menu[data-nav-menu] > details.nav-dropdown[open] > summary::after {
-  transform: rotate(225deg) !important;
+  transform: translateY(2px) rotate(225deg) !important;
 }
 html body header.site-header .nav-menu[data-nav-menu] > details.nav-dropdown .nav-dropdown-menu a[href*="emenu"] {
   display: none !important;
