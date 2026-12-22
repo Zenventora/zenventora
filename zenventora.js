@@ -344,7 +344,7 @@ function installGlobalNavigation() {
     menu.querySelectorAll(":scope > a, :scope > details").forEach(node => node.remove());
     const groups = [
       { title: "Products", links: [
-        ["SiteRadar — In development", null],
+        ["SiteRadar", "/siteradar/"],
         ["eMenu", "/emenu/"],
         ["ZenVentora POS — Coming soon", null]
       ]},
