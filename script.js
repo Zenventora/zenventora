@@ -54,7 +54,7 @@
     });
   });
   document.addEventListener('click', (event) => {
-    if (!event.target.closest('header.site-header .nav-menu')) closeAll();
+    if (!event.target.closest('header.site-header details.nav-dropdown')) closeAll();
   });
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') closeAll();
