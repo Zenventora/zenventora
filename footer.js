@@ -1,6 +1,6 @@
 (() => {
   const mountFooter = () => {
-    const existing = document.querySelector("footer.site-footer");
+    const existing = document.querySelector("footer.site-footer, footer.product-footer");
     const footer = document.createElement("footer");
     footer.className = "site-footer zv-site-footer";
     footer.setAttribute("aria-label", "ZenVentora website footer");
