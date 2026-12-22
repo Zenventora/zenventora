@@ -35,6 +35,21 @@
   mobileNav.addEventListener('change', () => setMenu(false));
 })();
 
+/* Normalize the Products menu consistently on every page using this shared script. */
+(() => {
+  const navMenu = document.querySelector('header.site-header [data-nav-menu]');
+  if (!navMenu) return;
+  const productMenu = [...navMenu.querySelectorAll(':scope > details.nav-dropdown')]
+    .find((item) => item.querySelector(':scope > summary')?.textContent.trim().toLowerCase() === 'products');
+  if (!productMenu) return;
+  const links = productMenu.querySelector(':scope > .nav-dropdown-menu');
+  if (!links) return;
+  links.replaceChildren(
+    Object.assign(document.createElement('a'), { href: '/siteradar/', textContent: 'Site Radar' }),
+    Object.assign(document.createElement('a'), { href: '/pos/', textContent: 'POS' })
+  );
+})();
+ 
 /* Header dropdowns: one open panel, click-only, outside-click dismiss. */
 (() => {
   const navMenu = document.querySelector('header.site-header [data-nav-menu]');
