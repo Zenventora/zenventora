@@ -50,31 +50,52 @@
   );
 })();
  
-/* Header dropdowns: one open panel, click-only, outside-click dismiss. */
+/* Header dropdowns: click one at a time; dismiss on any outside pointer/click. */
 (() => {
   const navMenu = document.querySelector('header.site-header [data-nav-menu]');
   if (!navMenu) return;
   const dropdowns = [...navMenu.querySelectorAll(':scope > details.nav-dropdown')];
   if (!dropdowns.length) return;
 
-  const closeAll = () => dropdowns.forEach((item) => item.removeAttribute('open'));
-  // Clear any stale/native persisted open state so a page never starts with stacked panels.
+  const closeAll = () => {
+    dropdowns.forEach((item) => {
+      item.removeAttribute('open');
+      const summary = item.querySelector(':scope > summary');
+      if (summary) summary.setAttribute('aria-expanded', 'false');
+    });
+  };
+
+  const isInsideDropdown = (event) =>
+    event.composedPath().some((node) => dropdowns.includes(node));
+
   closeAll();
 
   navMenu.addEventListener('click', (event) => {
     const summary = event.target.closest('summary');
     const dropdown = summary?.parentElement;
     if (!dropdown || !dropdowns.includes(dropdown)) return;
+
     event.preventDefault();
     event.stopImmediatePropagation();
+
     const shouldOpen = !dropdown.hasAttribute('open');
     closeAll();
-    if (shouldOpen) dropdown.setAttribute('open', '');
+    if (shouldOpen) {
+      dropdown.setAttribute('open', '');
+      summary.setAttribute('aria-expanded', 'true');
+    }
   }, true);
 
+  // Capture pointerdown so clicks anywhere outside the active dropdown dismiss it,
+  // including page content and other header items, before their click handlers run.
+  document.addEventListener('pointerdown', (event) => {
+    if (!isInsideDropdown(event)) closeAll();
+  }, true);
+
+  // Keep a click fallback for keyboard/synthetic click interactions.
   document.addEventListener('click', (event) => {
-    if (!event.target.closest('header.site-header details.nav-dropdown')) closeAll();
-  });
+    if (!isInsideDropdown(event)) closeAll();
+  }, true);
 
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') closeAll();
