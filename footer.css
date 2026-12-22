@@ -1,0 +1,23 @@
+/* ZenVentora shared site footer */
+.site-footer.zv-site-footer{background:#071b31;color:#dce9f6;padding:58px 0 24px;font-family:inherit}
+.zv-footer-main{display:grid;grid-template-columns:minmax(210px,1.12fr) minmax(180px,.92fr) minmax(190px,.98fr) minmax(290px,1.35fr);gap:clamp(28px,4vw,64px);align-items:start}
+.zv-site-footer .zv-footer-brand .brand-logo{display:block;width:210px;max-width:100%;height:auto;filter:drop-shadow(0 10px 24px rgba(255,255,255,.08))}
+.zv-footer-brand p{max-width:300px;margin:22px 0 0;color:#dce9f6;font-size:1rem;line-height:1.65}
+.zv-footer-group{display:grid;gap:42px}
+.zv-footer-block{min-width:0}
+.zv-site-footer .zv-footer-block h3{margin:0 0 17px;color:#b9cbe0;font-size:.94rem;font-weight:750;letter-spacing:.055em;text-transform:uppercase}
+.zv-site-footer .zv-footer-block>a{display:flex;align-items:center;gap:12px;width:fit-content;max-width:100%;margin:0 0 11px;color:#e2ebf5;font-size:.98rem;line-height:1.45;text-decoration:none;transition:color .18s ease}
+.zv-site-footer .zv-footer-block>a:hover,.zv-site-footer .zv-footer-bottom a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
+.zv-footer-right{display:grid;gap:28px}
+.zv-footer-contact>a{overflow-wrap:anywhere}
+.zv-contact-icon{display:inline-flex;align-items:center;justify-content:center;flex:0 0 22px;width:22px;color:#dce9f6;font-size:1.1rem}
+.zv-contact-icon.zv-whatsapp{color:#20d66b}
+.zv-site-footer .footer-social{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.zv-site-footer .footer-social-link{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;margin:0;border:1px solid rgba(220,233,246,.42);border-radius:50%;color:#dce9f6;transition:background .18s ease,border-color .18s ease,transform .18s ease}
+.zv-site-footer .footer-social-link:hover{background:rgba(255,255,255,.1);border-color:#fff;transform:translateY(-2px)}
+.zv-site-footer .footer-social-link svg{width:18px;height:18px;fill:currentColor;stroke:currentColor;stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round}
+.zv-site-footer .footer-social-link:first-child{color:#e7a1d4}
+.zv-site-footer .footer-bottom{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;margin-top:48px;padding-top:22px;border-top:1px solid rgba(220,233,246,.2);color:#a9bed2;font-size:.93rem}
+.zv-site-footer .footer-bottom a{display:inline;color:inherit;text-decoration:none}
+@media(max-width:1100px){.zv-footer-main{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:42px}.zv-footer-right{grid-column:1/-1;grid-template-columns:1fr 1fr;gap:30px}.zv-footer-right>.zv-footer-block:first-child{grid-column:1/-1}}
+@media(max-width:640px){.site-footer.zv-site-footer{padding:42px 0 22px}.zv-footer-main{grid-template-columns:1fr;gap:34px}.zv-footer-group{gap:28px}.zv-footer-right{grid-column:auto;grid-template-columns:1fr;gap:28px}.zv-footer-right>.zv-footer-block:first-child{grid-column:auto}.zv-footer-brand p{margin-top:16px}.zv-site-footer .footer-bottom{display:flex;flex-direction:column;align-items:flex-start;gap:12px;margin-top:34px;padding-top:18px}.zv-site-footer .footer-social{gap:9px}}
