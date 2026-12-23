@@ -1,3 +1,21 @@
+# Public website content is crawlable by default.
 User-agent: *
 Allow: /
+
+# Explicit access for common AI/search discovery crawlers.
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
 Sitemap: https://zenventora.in/sitemap.xml

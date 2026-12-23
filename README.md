@@ -51,3 +51,12 @@ python3 -m http.server 4173
 ```
 
 Open `http://localhost:4173` in a browser.
+
+
+## AI-readable page documentation (mandatory)
+
+Every HTML page must have a sibling Markdown companion at the same path with the `.html` extension replaced by `.md` (for example, `emenu/features.html` → `emenu/features.md`). The Markdown file must mirror the current visible page content and carry front matter for title, source, canonical URL, robots policy, and last-reviewed date.
+
+When a page is created, edited, renamed, redirected, or retired, update its Markdown companion in the same change. Also review `llms.txt`, `sitemap.xml`, canonical/robots metadata, internal links, and structured data where applicable. Pages marked noindex must have a companion for documentation parity but must not be added to the XML sitemap or the public indexable-page list in `llms.txt`.
+
+The repository check in `.github/workflows/ai-content-parity.yml` enforces HTML/Markdown parity, canonical sitemap coverage, and AI index references on pull requests and pushes.

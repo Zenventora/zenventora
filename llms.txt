@@ -166,3 +166,49 @@ Each form validates its own required fields and privacy consent, saves the enqui
 - Recurring session schedule: every Sunday, 4:00 PM–5:00 PM India Standard Time (IST). Registrants choose an upcoming Sunday in the registration form. The selected date is a request and is subject to a manual availability check; do not claim a seat is available until ZenVentora confirms it.
 - Registration and payment flow: submit the dedicated Webinar Registration form with the selected Sunday; no payment is collected in the form. If that Sunday has availability, ZenVentora sends the ₹99 payment QR and instructions. The seat is confirmed only after payment verification. If the selected Sunday is full, the registrant is asked to choose another upcoming Sunday.
 - Price offer: ₹99 per participant applies to the current webinar only. This is separate from ZenVentora website-development starting-price offers (currently described elsewhere in this file as starting from ₹1,999). Do not merge these offers or imply the webinar is included in website development.
+
+
+## Page-by-page Markdown companions
+
+The following Markdown files mirror the corresponding canonical, indexable HTML pages. Each file includes front matter identifying its source URL, canonical URL, robots policy and review date. Use the HTML page as the canonical public experience; use Markdown for text-first reading and AI-assisted retrieval.
+
+- [/](https://zenventora.in/) — [Markdown](https://zenventora.in/index.md)
+- [/contact.html](https://zenventora.in/contact.html) — [Markdown](https://zenventora.in/contact.md)
+- [/partner-with-us.html](https://zenventora.in/partner-with-us.html) — [Markdown](https://zenventora.in/partner-with-us.md)
+- [/privacy-policy.html](https://zenventora.in/privacy-policy.html) — [Markdown](https://zenventora.in/privacy-policy.md)
+- [/terms-and-conditions.html](https://zenventora.in/terms-and-conditions.html) — [Markdown](https://zenventora.in/terms-and-conditions.md)
+- [/emenu/](https://zenventora.in/emenu/) — [Markdown](https://zenventora.in/emenu/index.md)
+- [/emenu/features.html](https://zenventora.in/emenu/features.html) — [Markdown](https://zenventora.in/emenu/features.md)
+- [/emenu/pricing.html](https://zenventora.in/emenu/pricing.html) — [Markdown](https://zenventora.in/emenu/pricing.md)
+- [/emenu/request-demo.html](https://zenventora.in/emenu/request-demo.html) — [Markdown](https://zenventora.in/emenu/request-demo.md)
+- [/online-solutions/](https://zenventora.in/online-solutions/) — [Markdown](https://zenventora.in/online-solutions/index.md)
+- [/online-solutions/enquiry.html](https://zenventora.in/online-solutions/enquiry.html) — [Markdown](https://zenventora.in/online-solutions/enquiry.md)
+- [/pos/](https://zenventora.in/pos/) — [Markdown](https://zenventora.in/pos/index.md)
+- [/pos/features.html](https://zenventora.in/pos/features.html) — [Markdown](https://zenventora.in/pos/features.md)
+- [/pos/pricing.html](https://zenventora.in/pos/pricing.html) — [Markdown](https://zenventora.in/pos/pricing.md)
+- [/siteradar/](https://zenventora.in/siteradar/) — [Markdown](https://zenventora.in/siteradar/index.md)
+- [/siteradar/features.html](https://zenventora.in/siteradar/features.html) — [Markdown](https://zenventora.in/siteradar/features.md)
+- [/siteradar/pricing.html](https://zenventora.in/siteradar/pricing.html) — [Markdown](https://zenventora.in/siteradar/pricing.md)
+- [/siteradar/demo.html](https://zenventora.in/siteradar/demo.html) — [Markdown](https://zenventora.in/siteradar/demo.md)
+- [/solutions/hospital-management/](https://zenventora.in/solutions/hospital-management/) — [Markdown](https://zenventora.in/solutions/hospital-management/index.md)
+- [/solutions/restaurant-management/](https://zenventora.in/solutions/restaurant-management/) — [Markdown](https://zenventora.in/solutions/restaurant-management/index.md)
+- [/webinars/](https://zenventora.in/webinars/) — [Markdown](https://zenventora.in/webinars/index.md)
+- [/website/](https://zenventora.in/website/) — [Markdown](https://zenventora.in/website/index.md)
+- [/website/enquiry.html](https://zenventora.in/website/enquiry.html) — [Markdown](https://zenventora.in/website/enquiry.md)
+
+## Non-indexable and redirect page documentation
+
+These routes have Markdown companions for maintenance and AI context, but are intentionally excluded from the XML sitemap and the indexable page list above:
+- [Common account signup](https://zenventora.in/signup.html) — [Markdown](https://zenventora.in/signup.md) (noindex)
+- [eMenu signup](https://zenventora.in/emenu/signup.html) — [Markdown](https://zenventora.in/emenu/signup.md) (noindex)
+- [POS signup](https://zenventora.in/pos/signup.html) — [Markdown](https://zenventora.in/pos/signup.md) (noindex)
+- [POS demo availability](https://zenventora.in/pos/demo.html) — [Markdown](https://zenventora.in/pos/demo.md) (noindex)
+- [Site Radar signup](https://zenventora.in/siteradar/signup.html) — [Markdown](https://zenventora.in/siteradar/signup.md) (noindex)
+- [Site Radar legacy overview redirect](https://zenventora.in/siteradar/overview.html) — [Markdown](https://zenventora.in/siteradar/overview.md) (noindex)
+- [Legacy website-solutions redirects](https://zenventora.in/website-solutions/) — [Markdown](https://zenventora.in/website-solutions/index.md) (noindex)
+- [Legacy website-solutions enquiry redirect](https://zenventora.in/website-solutions/enquiry.html) — [Markdown](https://zenventora.in/website-solutions/enquiry.md) (noindex)
+- [404 page](https://zenventora.in/404.html) — [Markdown](https://zenventora.in/404.md) (noindex)
+
+## Maintenance rule
+
+When any HTML page changes, update its sibling Markdown file in the same commit. Keep page claims, features, pricing, availability, dates, links, headings and FAQs consistent. Update this index and the XML sitemap whenever indexable canonical routes are added, renamed, redirected or retired. Automated parity checks run through GitHub Actions.

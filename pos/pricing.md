@@ -1,0 +1,103 @@
+---
+title: "POS Pricing | Free and Standard Plan Status"
+source: "/pos/pricing.html"
+canonical: "https://zenventora.in/pos/pricing.html"
+robots: "index,follow"
+last_reviewed: "2026-12-23"
+---
+
+# POS Pricing | Free and Standard Plan Status
+
+POS pricing
+
+# Plan structure first. Confirmed pricing before activation.
+
+Free and Standard are the plan labels being prepared for POS. The POS-specific prices, billing cycle, limits, trial duration and included entitlements have not been approved for public sale.
+
+Availability: Public signup and paid subscription activation are not open. No live payment is collected through this pricing page.
+
+[Check access status](signup.html)[Contact ZenVentora](../contact.html) Plan status UNDER REVIEW Free Proposed tier Standard Proposed tier ₹— Price not approved — Trial not approved
+
+Proposed plan framework
+
+## Two plan labels. No unapproved promises.
+
+These cards describe the plan structure under consideration, not active subscriptions or a current checkout offer.
+
+Proposed entry tier
+
+### Free
+
+Not published
+A basic starting option is being considered. Included modules, user limits, usage limits and availability are not yet approved.
+
+- Retail and Restaurant access scope to be confirmed
+
+- Included users and permissions to be confirmed
+
+- Product and transaction limits to be confirmed
+
+- Support and onboarding scope to be confirmed
+[Check availability](signup.html)
+Proposed expanded tier
+
+### Standard
+
+Not published
+An expanded operating option is being considered. No price or paid entitlement set has been approved.
+
+- Included modules and advanced tools to be confirmed
+
+- Users, roles and business limits to be confirmed
+
+- Optional inventory/reporting availability to be confirmed
+
+- Support, billing cycle and terms to be confirmed
+[Discuss requirements](../contact.html)
+Pricing transparency: No POS-specific monthly or annual amount, free-plan limit, Standard-plan entitlement, trial duration or payment activation has been approved. The product repository contains plan/payment foundations and test-only checkout work; this does not mean live subscriptions or payments are enabled.
+
+Before launch
+
+## What will be confirmed before plans open?
+
+### Plan limits
+
+Included users, role permissions, business-mode access, transaction limits and any optional modules.
+
+### Billing terms
+
+Monthly or annual billing, taxes, renewal/cancellation terms and any trial duration, if approved.
+
+### Activation and support
+
+Account activation, onboarding, support scope and the verified payment process before a paid plan is offered.
+
+Pricing questions
+
+## Frequently asked questions.
+
+### Can I purchase POS now?
+
+No. Public signup and paid subscription activation are not open while the product.
+
+### Is the Free plan available now?
+
+Free is a proposed plan label. Its approved limits and public availability have not yet been confirmed.
+
+### Is there a 30-day trial?
+
+No POS-specific trial duration has been approved. Do not assume another ZenVentora product's trial terms apply to POS.
+
+### Are live online payments or subscriptions enabled?
+
+No live paid subscription activation is offered through this page. The presence of test checkout code is not a live payment offer.
+
+## Need the latest POS availability?
+
+Talk to the ZenVentora team. We will share confirmed plan information when it is approved.
+
+[Contact the team →](../contact.html)
+
+---
+
+Source page: [https://zenventora.in/pos/pricing.html](https://zenventora.in/pos/pricing.html)

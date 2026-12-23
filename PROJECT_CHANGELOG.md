@@ -467,3 +467,11 @@ The complete historical chat transcript has not yet been supplied in this worksp
 - Added a dedicated Zoho POS Consulting section to llms.txt.
 - Documented the separate official Zoho POS for Retail and Zoho POS for Restaurants destinations and their distinct workflow focus.
 - Clarified the difference between Zoho POS for Restaurants, ZenVentora eMenu, and the planned ZenVentora Restaurant Management solution.
+
+
+## 2026-12-23 — Add mandatory AI-readable Markdown page companions
+
+- **Request:** Maintain a Markdown companion for every HTML page so AI systems and developers can consume page content without relying only on rendered markup.
+- **Changes:** Added sibling Markdown companions for all 32 HTML files, including noindex and redirect pages. Added a page-by-page Markdown index to `llms.txt`, aligned the XML sitemap with indexable canonical pages, clarified crawler access in `robots.txt`, and introduced a repository rule plus CI validation.
+- **Policy:** Any future page creation, edit, rename, redirect, or retirement must update the corresponding Markdown, AI index, sitemap, canonical and robots metadata in the same change.
+- **Scope:** Markdown mirrors visible page content and page status; it does not create new claims or override the canonical HTML page. Noindex pages remain out of the sitemap and indexable AI page list.
