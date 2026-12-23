@@ -475,3 +475,11 @@ The complete historical chat transcript has not yet been supplied in this worksp
 - **Changes:** Added sibling Markdown companions for all 32 HTML files, including noindex and redirect pages. Added a page-by-page Markdown index to `llms.txt`, aligned the XML sitemap with indexable canonical pages, clarified crawler access in `robots.txt`, and introduced a repository rule plus CI validation.
 - **Policy:** Any future page creation, edit, rename, redirect, or retirement must update the corresponding Markdown, AI index, sitemap, canonical and robots metadata in the same change.
 - **Scope:** Markdown mirrors visible page content and page status; it does not create new claims or override the canonical HTML page. Noindex pages remain out of the sitemap and indexable AI page list.
+
+
+## 2026-12-23 — Extend structured data and complete AI-readability audit
+
+- Added BreadcrumbList structured data to eMenu pricing, Site Radar features/pricing/demo, Hospital Management and Restaurant Management pages.
+- Added Open Graph and Twitter card metadata to the two solution landing pages.
+- Added a repository-wide audit report at `SEO_AI_AUDIT.md` documenting the 32-page inventory, indexability boundaries, discovery files, existing strengths and remaining quality work.
+- Strengthened CI to check visible H1-H3 heading parity as well as Markdown companion coverage, canonical sitemap entries and llms.txt references. Added the missing webinar modal heading/details to the webinar Markdown companion after the check identified it.
