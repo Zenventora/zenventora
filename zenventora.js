@@ -333,102 +333,22 @@ function init() {
 }
 
 
-// Keep the main ZenVentora navigation and footer architecture consistent on every main-site page.
+// Shared shell markup and styling are authored in each page. This script only marks the active item.
 function installGlobalNavigation() {
-  const path = window.location.pathname;
-  const root = "/";
-  const active = href => path === href || (href !== "/" && path.startsWith(href));
-  const menu = document.querySelector("[data-nav-menu]");
-  if (menu) {
-    const account = menu.querySelector("[data-account-actions]");
-    menu.querySelectorAll(":scope > a, :scope > details").forEach(node => node.remove());
-    const groups = [
-      { title: "Products", links: [
-        ["SiteRadar", "/siteradar/"],
-        ["eMenu", "/emenu/"],
-        ["ZenVentora POS — Coming soon", null]
-      ]},
-      { title: "Services", links: [
-        ["Website Development", "/website/"],
-        ["Online Solutions", "/online-solutions/"]
-      ]},
-      { title: "Solutions", links: [
-        ["Hospital Management", "/solutions/hospital-management/"],
-        ["Restaurant Management", "/solutions/restaurant-management/"]
-      ]}
-    ];
-    groups.forEach(group => {
-      const details = document.createElement("details");
-      details.className = "nav-dropdown";
-      const summary = document.createElement("summary");
-      summary.textContent = group.title;
-      details.appendChild(summary);
-      const panel = document.createElement("div");
-      panel.className = "nav-dropdown-menu";
-      let groupIsActive = false;
-      group.links.forEach(([label, href]) => {
-        const item = href ? document.createElement("a") : document.createElement("span");
-        item.textContent = label;
-        if (href) {
-          item.href = href;
-          if (active(href)) {
-            item.classList.add("active");
-            item.setAttribute("aria-current", "page");
-            groupIsActive = true;
-          }
-        } else {
-          item.className = "nav-dropdown-coming-soon";
-        }
-        panel.appendChild(item);
-      });
-      if (groupIsActive) {
+  const currentPath = window.location.pathname.replace(/\\/$/, "") || "/";
+  document.querySelectorAll("[data-nav-menu] a[href]").forEach(link => {
+    const target = new URL(link.href, window.location.origin);
+    const targetPath = target.pathname.replace(/\\/$/, "") || "/";
+    if (targetPath === currentPath) {
+      link.classList.add("active");
+      link.setAttribute("aria-current", "page");
+      const dropdown = link.closest(".nav-dropdown");
+      const summary = dropdown && dropdown.querySelector(":scope > summary");
+      if (summary) {
         summary.classList.add("active");
         summary.setAttribute("aria-current", "page");
       }
-      details.appendChild(panel);
-      if (account) menu.insertBefore(details, account); else menu.appendChild(details);
-    });
-    const webinar = document.createElement("a");
-    webinar.href = "/webinars/";
-    webinar.textContent = "Webinars";
-    webinar.dataset.globalWebinarsLink = "true";
-    if (active("/webinars/")) { webinar.classList.add("active"); webinar.setAttribute("aria-current", "page"); }
-    if (account) menu.insertBefore(webinar, account); else menu.appendChild(webinar);
-    const partner = document.createElement("a");
-    partner.href = "/partner-with-us.html";
-    partner.textContent = "Partner With Us";
-    if (active("/partner-with-us.html")) { partner.classList.add("active"); partner.setAttribute("aria-current", "page"); }
-    if (account) menu.insertBefore(partner, account); else menu.appendChild(partner);
-    const contact = document.createElement("a");
-    contact.href = "/contact.html";
-    contact.textContent = "Contact";
-    if (active("/contact.html")) { contact.classList.add("active"); contact.setAttribute("aria-current", "page"); }
-    if (account) menu.insertBefore(contact, account); else menu.appendChild(contact);
-  }
-
-  document.querySelectorAll(".site-footer .footer-grid").forEach(grid => {
-    if (grid.querySelector("[data-global-footer-nav]")) return;
-    const nav = document.createElement("div");
-    nav.dataset.globalFooterNav = "true";
-    nav.className = "footer-navigation-groups";
-    const columns = [
-      ["Products", [["SiteRadar — In development",null],["eMenu","/emenu/"],["ZenVentora POS — Coming soon",null]]],
-      ["Services", [["Website Development","/website/"],["Online Solutions","/online-solutions/"]]],
-      ["Solutions", [["Hospital Management","/solutions/hospital-management/"],["Restaurant Management","/solutions/restaurant-management/"]]],
-      ["Webinars", [["Upcoming & Current Webinars","/webinars/"]]]
-    ];
-    columns.forEach(([heading, links]) => {
-      const col = document.createElement("div");
-      const h = document.createElement("h3"); h.textContent = heading; col.appendChild(h);
-      links.forEach(([label, href]) => {
-        const item = href ? document.createElement("a") : document.createElement("span");
-        item.textContent = label;
-        if (href) item.href = href;
-        col.appendChild(item);
-      });
-      nav.appendChild(col);
-    });
-    grid.insertBefore(nav, grid.children[1] || null);
+    }
   });
 }
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", installGlobalNavigation, { once: true });
