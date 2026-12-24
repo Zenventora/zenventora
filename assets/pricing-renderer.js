@@ -1,0 +1,34 @@
+/* Monthly/yearly pricing cards. Prices are supplied by pricing-config.json. */
+(function () {
+  'use strict';
+  function mount(api) {
+    document.querySelectorAll('[data-zv-pricing]').forEach(root => {
+      const product = root.getAttribute('data-zv-pricing');
+      let cycle = 'monthly';
+      const update = () => {
+        const price = api.getSubscription(product, cycle);
+        if (!price) return;
+        root.querySelectorAll('[data-price-amount]').forEach(el => { el.textContent = price.formatted; });
+        root.querySelectorAll('[data-price-cycle]').forEach(el => { el.textContent = cycle === 'monthly' ? '/ month' : '/ year'; });
+        root.querySelectorAll('[data-cycle-button]').forEach(el => {
+          const active = el.getAttribute('data-cycle-button') === cycle;
+          el.setAttribute('aria-pressed', active ? 'true' : 'false');
+          el.classList.toggle('is-active', active);
+        });
+        root.querySelectorAll('[data-annual-saving]').forEach(el => {
+          const monthly = api.getSubscription(product, 'monthly');
+          const yearly = api.getSubscription(product, 'yearly');
+          el.textContent = monthly && yearly ? 'Save ' + api.format(monthly.amount * 12 - yearly.amount) + ' with annual billing' : '';
+        });
+        root.querySelectorAll('[data-plan-country]').forEach(el => { el.textContent = api.country === 'IN' ? 'India pricing (INR)' : 'International pricing (USD)'; });
+      };
+      root.querySelectorAll('[data-cycle-button]').forEach(button => button.addEventListener('click', () => {
+        cycle = button.getAttribute('data-cycle-button');
+        update();
+      }));
+      update();
+    });
+  }
+  if (window.ZV_PRICING) mount(window.ZV_PRICING);
+  window.addEventListener('zv:pricing-ready', event => mount(event.detail));
+})();
