@@ -26,3 +26,31 @@ Share your workflow requirements with our team so we can understand the needs be
 ---
 
 Source page: [https://zenventora.in/solutions/hospital-management/](https://zenventora.in/solutions/hospital-management/)
+
+
+<!-- HTML heading parity -->
+## Page structure
+
+- Hospital Management Solutions
+- Organised around the hospital journey.
+- Patient registration
+- Appointments & OPD
+- Consultation workflow
+- Billing & payments
+- Pharmacy & inventory
+- Laboratory coordination
+- Staff & departments
+- Reports & administration
+- Start with your current workflow—not a generic feature list.
+- Understand the facility
+- Map the workflows
+- Define the scope
+- Review and plan
+- Privacy, security and clinical responsibility
+- Tell us how your hospital operates.
+- Products
+- Services
+- Solutions
+- Company
+- Contact
+- Follow ZenVentora
