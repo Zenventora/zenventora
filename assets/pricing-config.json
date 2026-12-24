@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "countryDetection": {
     "provider": "ipapi.co",
     "endpoint": "https://ipapi.co/country/",
@@ -9,8 +9,7 @@
   },
   "currencyRules": {
     "IN": "INR",
-    "DEFAULT": "USD",
-    "webinars": "INR"
+    "DEFAULT": "USD"
   },
   "subscriptions": {
     "emenu": {
@@ -24,6 +23,7 @@
         "USD": 10
       },
       "yearlyBillingMonths": 10,
+      "trialDays": 30,
       "free": {
         "menuChangesPerMonth": 5
       },
@@ -41,7 +41,8 @@
         "INR": 1990,
         "USD": 20
       },
-      "yearlyBillingMonths": 10
+      "yearlyBillingMonths": 10,
+      "trialDays": 30
     },
     "pos": {
       "name": "POS Standard",
@@ -53,16 +54,13 @@
         "INR": 1990,
         "USD": 20
       },
-      "yearlyBillingMonths": 10
+      "yearlyBillingMonths": 10,
+      "trialDays": 30
     }
   },
   "services": {
     "website": {
-      "paymentType": "one-time-project-payment",
-      "startingPrice": {
-        "INR": 1999,
-        "USD": 20
-      },
+      "paymentType": "one-time-project-quote",
       "maintenanceMonthly": [
         {
           "INR": 99,
@@ -91,11 +89,7 @@
       ]
     },
     "onlineSolutions": {
-      "paymentType": "one-time-setup-plus-optional-monthly-maintenance",
-      "startingPrice": {
-        "INR": 3999,
-        "USD": 40
-      },
+      "paymentType": "one-time-setup-quote-plus-optional-monthly-maintenance",
       "maintenanceMonthly": [
         {
           "INR": 99,
@@ -126,7 +120,7 @@
   },
   "webinars": {
     "paymentType": "one-time-per-registration",
-    "currency": "INR",
-    "registrationPrice": 99
+    "subscription": false,
+    "price": "display-only-when-confirmed"
   }
 }
