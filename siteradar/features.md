@@ -3,7 +3,7 @@ title: "Site Radar Features | Technical SEO Checks and Audit Workflow"
 source: "/siteradar/features.html"
 canonical: "https://zenventora.in/siteradar/features.html"
 robots: "index,follow"
-last_reviewed: "2026-12-23"
+last_reviewed: "2026-12-24"
 ---
 
 # Site Radar Features | Technical SEO Checks and Audit Workflow
@@ -12,7 +12,7 @@ Site Radar features
 
 # Technical SEO findings, backed by page-level evidence.
 
-The current Site Radar crawler performs on-demand static-HTML audits and returns focused technical SEO findings. This page separates shipped checks from capabilities planned for later phases.
+The current Site Radar crawler performs on-demand static-HTML audits and returns focused technical SEO findings. The current feature set is focused on static-HTML audits and page-level technical SEO evidence.
 
 [Start with Site Radar](signup.html)[Request a walkthrough](demo.html) Current audit scope ON DEMAND HTTP Status and fetch errors SEO Metadata and headings Links Internal discovery Issues Severity and status
 Crawl and discovery
@@ -91,9 +91,9 @@ See your own website list, recent audit activity, issue counts and workspace hea
 
 Authenticated API reads and writes are scoped by workspace membership. Database constraints also tie audit, page and issue records to the correct workspace and site.
 
-Not in the current release
+Current scope boundaries
 
-## Capabilities that are planned, not shipped.
+## What the current crawler does not do.
 
 We do not present these as available Site Radar features until the implementation and release checks are complete.
 
@@ -119,7 +119,7 @@ PDF/CSV report exports and team invitations are not part of the current product 
 
 ### Paid billing
 
-Payment collection and paid subscription activation are not enabled. Free and Standard plan limits are still being confirmed.
+Paid plan activation is presented through the website plan flow; account entitlements and billing availability depend on product rollout.
 
 ## See how the current audit workflow fits your website.
 
@@ -135,7 +135,39 @@ Source page: [https://zenventora.in/siteradar/features.html](https://zenventora.
 <!-- HTML heading parity -->
 ## Page structure
 
-- See how the current audit workflow fits your website.
+- SiteRadar features
+- Technical SEO findings, backed by page-level evidence.
+- Crawl and discovery
+- Understand which public pages your crawler can reach.
+- On-demand crawl runs
+- Robots and sitemap discovery
+- Controlled crawl scope
+- Safe request handling
+- Technical SEO checks
+- Specific checks the current crawler performs.
+- HTTP and crawl errors
+- Title tags
+- Meta descriptions
+- Heading structure
+- Canonical and indexability
+- Mobile viewport and image alt
+- Review and manage
+- Keep the audit findings organised.
+- Page-level details
+- Severity labels
+- Issue status
+- Audit history
+- Workspace dashboard
+- Customer data isolation
+- Current scope boundaries
+- What the current crawler does not do.
+- JavaScript rendering
+- Performance analysis
+- Accessibility and security scanning
+- Scheduled audits and notifications
+- Exports and team collaboration
+- Paid billing
+- Make your next website audit actionable.
 - Products
 - Services
 - Solutions
