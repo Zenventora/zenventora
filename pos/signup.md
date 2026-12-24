@@ -63,3 +63,8 @@ Source page: [https://zenventora.in/pos/signup.html](https://zenventora.in/pos/s
 - Company
 - Contact
 - Follow ZenVentora
+
+
+## Updated page structure
+
+- Contact ZenVentora about POS
