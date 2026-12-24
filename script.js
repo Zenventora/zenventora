@@ -219,6 +219,8 @@
   const key = Object.keys(products).find((name) => path === '/' + name + '/' || path.startsWith('/' + name + '/'));
   const product = key ? products[key] : null;
   const header = document.querySelector('header.site-header');
+  // Contact is intentionally available in the footer only, across the entire site.
+  header?.querySelectorAll('[data-nav-menu] > a[href="/contact.html"]').forEach((link) => link.remove());
   if (product && header) {
     const navMenu = header.querySelector('[data-nav-menu]');
     // Pass the current product to the shared Accounts session renderer.
@@ -246,7 +248,7 @@
     const links = document.createElement('div'); links.className = 'zv-product-links';
     product.links.forEach(([label, href]) => {
       const a = document.createElement('a'); a.href = href; a.textContent = label;
-      const current = path.replace(/\\/$/, '') === href.replace(/\\/$/, '') ||
+      const current = path.replace(/\/$/, '') === href.replace(/\/$/, '') ||
         (label === 'Overview' && path === '/' + key + '/index.html');
       if (current) { a.classList.add('active'); a.setAttribute('aria-current', 'page'); }
       links.append(a);
