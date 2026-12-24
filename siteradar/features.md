@@ -130,3 +130,15 @@ Request a walkthrough or create a Site Radar account through ZenVentora Accounts
 ---
 
 Source page: [https://zenventora.in/siteradar/features.html](https://zenventora.in/siteradar/features.html)
+
+
+<!-- HTML heading parity -->
+## Page structure
+
+- See how the current audit workflow fits your website.
+- Products
+- Services
+- Solutions
+- Company
+- Contact
+- Follow ZenVentora
