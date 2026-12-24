@@ -219,7 +219,18 @@
   const key = Object.keys(products).find((name) => path === '/' + name + '/' || path.startsWith('/' + name + '/'));
   const product = key ? products[key] : null;
   const header = document.querySelector('header.site-header');
+  if (product && header) {
+    const navMenu = header.querySelector('[data-nav-menu]');
+    // Contact stays in the footer; keep the global product header focused.
+    navMenu?.querySelectorAll(':scope > a[href="/contact.html"]').forEach((link) => link.remove());
+    const cta = header.querySelector('.account-nav-actions a.account-get-started, .account-nav-actions a.btn-primary');
+    if (cta) {
+      cta.href = product.signup;
+      cta.setAttribute('data-account-product', key);
+    }
+  }
   if (product && header && !document.querySelector('.zv-product-subnav')) {
+    header.dataset.productHeader = key;
     const bar = document.createElement('nav');
     bar.className = 'zv-product-subnav';
     bar.setAttribute('aria-label', product.name + ' navigation');
@@ -240,8 +251,6 @@
     });
     bar.append(identity, links);
     header.insertAdjacentElement('afterend', bar);
-    const cta = header.querySelector('.account-nav-actions a.account-get-started, .account-nav-actions a.btn-primary');
-    if (cta) cta.href = product.signup;
   }
 
   // Use the same approved product logo wherever a homepage product card links to that product.
