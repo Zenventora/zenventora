@@ -1,0 +1,132 @@
+{
+  "version": 1,
+  "countryDetection": {
+    "provider": "ipapi.co",
+    "endpoint": "https://ipapi.co/country/",
+    "indiaCountryCode": "IN",
+    "fallback": "browser-timezone-and-locale",
+    "currencyOverride": "localStorage"
+  },
+  "currencyRules": {
+    "IN": "INR",
+    "DEFAULT": "USD",
+    "webinars": "INR"
+  },
+  "subscriptions": {
+    "emenu": {
+      "name": "eMenu Standard",
+      "monthly": {
+        "INR": 99,
+        "USD": 1
+      },
+      "yearly": {
+        "INR": 990,
+        "USD": 10
+      },
+      "yearlyBillingMonths": 10,
+      "free": {
+        "menuChangesPerMonth": 5
+      },
+      "standard": {
+        "menuChangesPerMonth": "unlimited"
+      }
+    },
+    "siteradar": {
+      "name": "SiteRadar Standard",
+      "monthly": {
+        "INR": 199,
+        "USD": 2
+      },
+      "yearly": {
+        "INR": 1990,
+        "USD": 20
+      },
+      "yearlyBillingMonths": 10
+    },
+    "pos": {
+      "name": "POS Standard",
+      "monthly": {
+        "INR": 199,
+        "USD": 2
+      },
+      "yearly": {
+        "INR": 1990,
+        "USD": 20
+      },
+      "yearlyBillingMonths": 10
+    }
+  },
+  "services": {
+    "website": {
+      "paymentType": "one-time-project-payment",
+      "startingPrice": {
+        "INR": 1999,
+        "USD": 20
+      },
+      "maintenanceMonthly": [
+        {
+          "INR": 99,
+          "USD": 1
+        },
+        {
+          "INR": 199,
+          "USD": 2
+        },
+        {
+          "INR": 499,
+          "USD": 5
+        },
+        {
+          "INR": 999,
+          "USD": 10
+        },
+        {
+          "INR": 1999,
+          "USD": 20
+        },
+        {
+          "INR": 3999,
+          "USD": 40
+        }
+      ]
+    },
+    "onlineSolutions": {
+      "paymentType": "one-time-setup-plus-optional-monthly-maintenance",
+      "startingPrice": {
+        "INR": 3999,
+        "USD": 40
+      },
+      "maintenanceMonthly": [
+        {
+          "INR": 99,
+          "USD": 1
+        },
+        {
+          "INR": 199,
+          "USD": 2
+        },
+        {
+          "INR": 499,
+          "USD": 5
+        },
+        {
+          "INR": 999,
+          "USD": 10
+        },
+        {
+          "INR": 1999,
+          "USD": 20
+        },
+        {
+          "INR": 3999,
+          "USD": 40
+        }
+      ]
+    }
+  },
+  "webinars": {
+    "paymentType": "one-time-per-registration",
+    "currency": "INR",
+    "registrationPrice": 99
+  }
+}
