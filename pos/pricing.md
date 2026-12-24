@@ -101,3 +101,22 @@ Talk to the ZenVentora team. We will share confirmed plan information when it is
 ---
 
 Source page: [https://zenventora.in/pos/pricing.html](https://zenventora.in/pos/pricing.html)
+
+
+<!-- HTML heading parity -->
+## Page structure
+
+- Start simple. Run your business with clarity.
+- Free for the essentials. Standard for the full workflow.
+- Free
+- Standard
+- Choose the workflow that matches your business.
+- Retail POS
+- Restaurant POS
+- Need help choosing the right POS workflow?
+- Products
+- Services
+- Solutions
+- Company
+- Contact
+- Follow ZenVentora
