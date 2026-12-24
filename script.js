@@ -253,7 +253,10 @@
       if (current) { a.classList.add('active'); a.setAttribute('aria-current', 'page'); }
       links.append(a);
     });
-    bar.append(identity, links);
+    const inner = document.createElement('div');
+    inner.className = 'zv-product-subnav-inner';
+    inner.append(identity, links);
+    bar.append(inner);
     header.insertAdjacentElement('afterend', bar);
   }
 
