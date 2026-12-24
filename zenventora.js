@@ -181,10 +181,10 @@ function updateCtas(session) {
       element.dataset.accountAction = "access";
       if (product) element.dataset.accountProduct = product;
     } else {
-      element.textContent = element.dataset.accountCta === "signup"
+      element.textContent = element.dataset.accountLabel || (element.dataset.accountCta === "signup"
         ? (element.closest(".cta-area") ? "Get Started Free →" : "Get Started")
-        : "Get Started";
-      element.href = accountUrl("signup", product);
+        : "Get Started");
+      element.href = element.dataset.accountSignupUrl || accountUrl("signup", product);
       element.dataset.accountAction = "signup";
     }
   });
