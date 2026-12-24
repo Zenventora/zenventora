@@ -1,3 +1,46 @@
+/* Shared form-page alignment: hero copy and form card use one centered content rail. */
+.webform-page .webform-hero > .container,
+.webform-page main > section:not(.webform-hero) > .webform-layout {
+  box-sizing: border-box !important;
+  width: min(1060px, calc(100% - 48px)) !important;
+  max-width: 1060px !important;
+  margin-inline: auto !important;
+}
+.webform-page .webform-hero {
+  padding: clamp(38px, 4vw, 48px) 0 10px;
+}
+.webform-page main > section:not(.webform-hero) {
+  padding: 28px 0 clamp(56px, 6vw, 76px);
+}
+.webform-page .webform-card {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  margin-inline: auto;
+}
+.webform-page .webform-card-head {
+  margin-bottom: 28px;
+}
+@media (max-width: 760px) {
+  .webform-page .webform-hero > .container,
+  .webform-page main > section:not(.webform-hero) > .webform-layout {
+    width: calc(100% - 32px) !important;
+    max-width: 1060px !important;
+  }
+  .webform-page .webform-hero {
+    padding: 34px 0 8px;
+  }
+  .webform-page main > section:not(.webform-hero) {
+    padding: 22px 0 48px;
+  }
+}
+@media (max-width: 420px) {
+  .webform-page .webform-hero > .container,
+  .webform-page main > section:not(.webform-hero) > .webform-layout {
+    width: calc(100% - 28px) !important;
+  }
+}
+
 /* ZenVentora enquiry forms — shared, consistent styling across all four dedicated forms. */
 .webform-page {
   background: #fff;
