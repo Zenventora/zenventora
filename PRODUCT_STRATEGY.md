@@ -73,3 +73,14 @@ Note: POS limits and modules are proposals only. Confirm actual runtime capabili
 7. Hospital and Restaurant Management solution pages as enquiry-led service pages, with contact forms instead of product signup.
 8. Product/service visual asset audit: use real, licensed photography/product screenshots; no generated fake UI presented as actual software.
 9. QA: INR/USD, monthly/yearly totals, responsive layout, all CTA routes, schema metadata, HTML/Markdown parity.
+
+
+## Implementation alignment notes (2026-12-24)
+
+- Public website pricing now shows the approved Standard monthly rates and annual totals (10 monthly charges) with India INR / other-country USD selection.
+- eMenu's production publish service already enforces five free publishes per India-calendar month and unlocks unlimited publishes when the monthly usage row is paid. However, the eMenu product repository's current Razorpay server configuration still defaults to ₹49/month and INR-only billing. The website therefore routes plan enquiries to ZenVentora instead of activating checkout until product billing is aligned to ₹99 / US$1 and the subscription lifecycle is confirmed.
+- SiteRadar and POS public plan pages are enquiry-first. Their proposed Free/Standard entitlements are commercial packaging recommendations and must be implemented/enforced in their respective product backends before self-serve checkout is enabled.
+- Website Development and Online Solutions show one-time starting project fees (₹1,999 / US$20 and ₹3,999 / US$40 respectively) plus separate monthly maintenance tiers from ₹99 / US$1 through ₹3,999 / US$40.
+- Webinar registration remains a one-time per-participant payment; no monthly/yearly subscription toggle is used.
+- Hospital Management and Restaurant Management are enquiry-led solution pages. They describe scope areas for discovery and do not claim product availability, certification or completed integrations.
+- Product hero imagery uses real Unsplash photography with source attribution. These are contextual business photographs, not screenshots of ZenVentora product interfaces.
