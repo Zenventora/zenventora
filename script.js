@@ -45,9 +45,12 @@
   const links = productMenu.querySelector(':scope > .nav-dropdown-menu');
   if (!links) return;
   links.replaceChildren(
+    Object.assign(document.createElement('a'), { href: '/emenu/', textContent: 'eMenu' }),
     Object.assign(document.createElement('a'), { href: '/siteradar/', textContent: 'SiteRadar' }),
     Object.assign(document.createElement('a'), { href: '/pos/', textContent: 'POS' })
   );
+  // Contact remains available in the footer, not in the global header.
+  navMenu.querySelectorAll(':scope > a[href="/contact.html"]').forEach((link) => link.remove());
 })();
  
 /* Header dropdowns: click one at a time; dismiss on any outside pointer/click. */
