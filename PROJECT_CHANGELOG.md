@@ -483,3 +483,18 @@ The complete historical chat transcript has not yet been supplied in this worksp
 - Added Open Graph and Twitter card metadata to the two solution landing pages.
 - Added a repository-wide audit report at `SEO_AI_AUDIT.md` documenting the 32-page inventory, indexability boundaries, discovery files, existing strengths and remaining quality work.
 - Strengthened CI to check visible H1-H3 heading parity as well as Markdown companion coverage, canonical sitemap entries and llms.txt references. Added the missing webinar modal heading/details to the webinar Markdown companion after the check identified it.
+
+
+## 2026-12-24 — Product pages, plans and country-based pricing
+
+- Reworked eMenu, SiteRadar and POS pricing pages around Free and Standard plans, with a 30-day Standard trial and monthly/yearly billing switch.
+- Added shared country detection and a single JSON pricing source: India visitors see INR; visitors elsewhere see USD.
+- Applied the approved eMenu (₹99/$1), SiteRadar (₹199/$2) and POS (₹199/$2) Standard monthly prices; annual billing is 10 monthly payments.
+- eMenu Free plan states five menu changes per month; Standard states unlimited changes.
+- Added one-time Website Development and Online Solutions starting fees (₹1,999/$20 and ₹3,999/$40) with separate monthly maintenance tiers.
+- Kept webinars as one-time per-registration payments.
+- Replaced product signup routes with enquiry/contact routes while product plan activation is handled by the team.
+- Rebuilt Hospital Management and Restaurant Management as requirement-led solution pages with contact CTAs.
+- Added real-world product-context photography with Unsplash attribution; no generated mock product screenshots.
+- Updated affected Markdown companions and validated HTML/Markdown heading parity.
+- Note: eMenu's product backend still has a ₹49 INR-only Razorpay default; public checkout remains contact-led until billing is aligned. SiteRadar/POS plan limits require backend enforcement before self-serve sales.
