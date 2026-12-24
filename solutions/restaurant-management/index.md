@@ -12,16 +12,13 @@ ZenVentora Solutions
 
 # Restaurant Management
 
-A planned technology solution focused on helping restaurants organise day-to-day business operations.
+A requirement-led operations service for restaurants, cafés, QSRs and multi-outlet food businesses. Scope can include menu and catalogue management, tables and orders, kitchen coordination, takeaway and delivery, billing and payments, inventory and purchasing, customer engagement and operational reporting.
 
-Currently in development. Product capabilities, integrations, availability and pricing will be announced after validation.
+[Get in touch](/contact.html?solution=restaurant-management)
 
-[Discuss your requirements](/contact.html)
-## Designed around restaurant workflows
+## Map the service before choosing the system.
 
-We are shaping this solution around discovery with restaurant owners and teams. No feature, integration, launch date or commercial availability is being promised at this stage.
-
-Share your operational requirements with our team so we can understand the needs before defining the product scope.
+We review the outlet's service style, seating, menu, peak hours and team structure; map order capture, kitchen routing, billing, inventory and customer communication; identify integrations; and agree the delivery scope, training and support. Multi-outlet functionality is scoped only when required and agreed.
 
 ---
 
