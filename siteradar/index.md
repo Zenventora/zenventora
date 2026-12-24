@@ -87,3 +87,28 @@ No payment details are required to start the Standard trial. Paid billing is not
 ---
 
 Source page: [https://zenventora.in/siteradar/](https://zenventora.in/siteradar/)
+
+
+<!-- HTML heading parity -->
+## Page structure
+
+- Know what is holding your website back.
+- A focused website audit workflow.
+- On-demand website crawls
+- Technical SEO checks
+- Page-level evidence
+- Issue triage
+- Audit history
+- Private workspace
+- From account creation to an actionable audit.
+- Create your account
+- Complete onboarding
+- Run an audit
+- Review and triage
+- Start with Free or try Standard for 30 days.
+- Products
+- Services
+- Solutions
+- Company
+- Contact
+- Follow ZenVentora
