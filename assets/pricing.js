@@ -56,6 +56,11 @@
           const amount = plan && plan[cycle] && plan[cycle][currency];
           return amount == null ? null : { amount, currency, cycle, formatted: formatter.format(amount) };
         },
+        getServiceStarting(service) {
+          const plan = config.services[service];
+          const amount = plan && plan.startingPrice && plan.startingPrice[currency];
+          return amount == null ? null : { amount, formatted: formatter.format(amount) };
+        },
         getMaintenance(service) {
           const plan = config.services[service];
           return plan ? plan.maintenanceMonthly.map(item => ({ amount: item[currency], formatted: formatter.format(item[currency]) })) : [];
