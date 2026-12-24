@@ -48,3 +48,19 @@ Share your restaurant or café requirements with the ZenVentora team.
 ---
 
 Source page: [https://zenventora.in/emenu/pricing.html](https://zenventora.in/emenu/pricing.html)
+
+
+<!-- HTML heading parity -->
+## Page structure
+
+- Keep your menu fresh. Keep your QR code.
+- Two plans. One easier menu workflow.
+- Free
+- Standard
+- Need help setting up your menu?
+- Products
+- Services
+- Solutions
+- Company
+- Contact
+- Follow ZenVentora
