@@ -3,7 +3,7 @@ title: "POS | Retail and Restaurant POS Workflows"
 source: "/pos/index.html"
 canonical: "https://zenventora.in/pos/"
 robots: "index,follow"
-last_reviewed: "2026-12-23"
+last_reviewed: "2026-12-24"
 ---
 
 # POS | Retail and Restaurant POS Workflows
