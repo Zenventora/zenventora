@@ -133,3 +133,31 @@ Start with the free eMenu plan and publish your first QR menu.
 ---
 
 Source page: [https://zenventora.in/emenu/features.html](https://zenventora.in/emenu/features.html)
+
+
+<!-- HTML heading parity -->
+## Page structure
+
+- A clearer menu for guests. A simpler way to keep it current.
+- Build a menu that reflects what you serve.
+- Categories and item organisation
+- Detailed menu items
+- Voice-assisted menu entry
+- Availability controls
+- Today's Special
+- Menu templates and preview
+- One QR entry point. A menu you can keep updated.
+- Permanent QR code
+- Public mobile menu
+- Business information
+- Choose the way you maintain your menu.
+- Item-based editor
+- Existing-menu upload
+- Made for food businesses
+- Ready to put your menu online?
+- Products
+- Services
+- Solutions
+- Company
+- Contact
+- Follow ZenVentora
