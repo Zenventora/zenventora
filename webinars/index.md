@@ -114,3 +114,28 @@ Use the registration form or contact ZenVentora at [support@zenventora.in](mailt
 Enter the registrant's full name, business name, phone number and email address. The current webinar registration fee is ₹99. The registration form is associated with the selected Sunday session and displays live seat availability. Payment is completed through Razorpay Checkout; a seat is held for 10 minutes while payment is completed and is confirmed only after server-side payment verification. Full sessions cannot be booked.
 
 Source page: [https://zenventora.in/webinars/](https://zenventora.in/webinars/)
+
+
+<!-- HTML heading parity -->
+## Page structure
+
+- Learn. Apply. Grow your business.
+- Useful digital knowledge for your next business step.
+- Explore our webinars
+- Build Your Online Business & Digital Growth Skills
+- How it works
+- Choose a webinar
+- Choose your Sunday
+- Live seat availability
+- Pay securely online
+- Get confirmation
+- Your next business idea deserves the right guidance.
+- Frequently asked questions
+- Products
+- Services
+- Solutions
+- Company
+- Contact
+- Follow ZenVentora
+- What you will learn
+- Register for this webinar
