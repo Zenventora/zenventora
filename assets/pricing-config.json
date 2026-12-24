@@ -42,7 +42,19 @@
         "USD": 20
       },
       "yearlyBillingMonths": 10,
-      "trialDays": 30
+      "trialDays": 30,
+      "free": {
+        "websites": 1,
+        "auditsPerMonth": 2,
+        "pagesPerAudit": 100,
+        "historyDays": 7
+      },
+      "standard": {
+        "websites": 5,
+        "auditsPerMonth": 20,
+        "pagesPerAudit": 500,
+        "history": "full"
+      }
     },
     "pos": {
       "name": "POS Standard",
@@ -55,7 +67,19 @@
         "USD": 20
       },
       "yearlyBillingMonths": 10,
-      "trialDays": 30
+      "trialDays": 30,
+      "free": {
+        "locations": 1,
+        "staffAccounts": 1,
+        "activeItems": 100,
+        "businessModes": 1
+      },
+      "standard": {
+        "locations": 1,
+        "staffAccounts": 5,
+        "activeItems": "unlimited",
+        "businessModes": 1
+      }
     }
   },
   "services": {
@@ -129,6 +153,12 @@
   "webinars": {
     "paymentType": "one-time-per-registration",
     "subscription": false,
-    "price": "display-only-when-confirmed"
+    "price": {
+      "INR": 99
+    },
+    "currency": "INR",
+    "billingCycles": [
+      "one-time"
+    ]
   }
 }
