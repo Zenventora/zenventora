@@ -3,7 +3,7 @@ title: "POS Features | Retail POS and Restaurant POS"
 source: "/pos/features.html"
 canonical: "https://zenventora.in/pos/features.html"
 robots: "index,follow"
-last_reviewed: "2026-12-23"
+last_reviewed: "2026-12-24"
 ---
 
 # POS Features | Retail POS and Restaurant POS
@@ -156,9 +156,9 @@ Batch/expiry tracking, expiry alerts, purchase orders and inter-store transfers 
 
 Not advertised as released: multi-outlet management, offline billing/reconciliation, customer QR table ordering, live paid subscription activation, full tax-provider/e-invoicing integrations, complete authorization coverage, backup/recovery and full end-to-end production QA remain planned or release-gate work.
 
-## Need to understand product readiness?
+## Choose the POS workflow that fits your business.
 
-Public demos are not open yet. Contact the team for the current development and release status.
+Tell us whether you run a retail shop or a restaurant and discuss the right setup with the ZenVentora team.
 
 [Check demo availability →](demo.html)
 
@@ -170,7 +170,31 @@ Source page: [https://zenventora.in/pos/features.html](https://zenventora.in/pos
 <!-- HTML heading parity -->
 ## Page structure
 
-- Need to understand product readiness?
+- POS features
+- One POS foundation. Two business-specific workflows.
+- Shared foundation
+- Core operations in one workspace.
+- Billing and sales
+- Products and catalogue
+- Customers and suppliers
+- Payments and receipts
+- Returns and cash shifts
+- Reports and exports
+- Retail POS for product, stock and supplier operations.
+- Product catalogue and barcode lookup
+- Stock management
+- Purchases and suppliers
+- Customer and supplier ledgers
+- GST and accounting exports
+- Cash shifts
+- Restaurant POS for tables, orders and kitchen coordination.
+- Tables and open orders
+- Order lifecycle
+- KOT and kitchen workflow
+- Takeaway and delivery
+- Variants, add-ons and recipes
+- Reservations, tokens and reports
+- Choose the POS workflow that fits your business.
 - Products
 - Services
 - Solutions
