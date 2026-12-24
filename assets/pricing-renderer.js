@@ -2,6 +2,11 @@
 (function () {
   'use strict';
   function mount(api) {
+    document.querySelectorAll('[data-zv-service-start]').forEach(el => {
+      const service = el.getAttribute('data-zv-service-start');
+      const price = api.getServiceStarting(service);
+      if (price) el.textContent = price.formatted;
+    });
     document.querySelectorAll('[data-zv-maintenance]').forEach(root => {
       const service = root.getAttribute('data-zv-maintenance');
       const tiers = api.getMaintenance(service);
