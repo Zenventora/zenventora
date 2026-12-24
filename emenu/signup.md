@@ -58,3 +58,8 @@ Source page: [https://zenventora.in/emenu/signup.html](https://zenventora.in/eme
 - Company
 - Contact
 - Follow ZenVentora
+
+
+## Updated page structure
+
+- Contact ZenVentora about eMenu
