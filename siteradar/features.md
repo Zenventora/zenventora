@@ -133,6 +133,13 @@ Source page: [https://zenventora.in/siteradar/features.html](https://zenventora.
 
 
 <!-- HTML heading parity -->
+
+- Robots.txt and sitemap discovery
+- Spot common issues before they become harder to fix.
+- Title tags and descriptions
+- Turn audit results into an organised fix list.
+- Private workspace
+
 ## Page structure
 
 - SiteRadar features
