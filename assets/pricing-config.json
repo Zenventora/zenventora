@@ -86,7 +86,11 @@
           "INR": 3999,
           "USD": 40
         }
-      ]
+      ],
+      "startingPrice": {
+        "INR": 1999,
+        "USD": 20
+      }
     },
     "onlineSolutions": {
       "paymentType": "one-time-setup-quote-plus-optional-monthly-maintenance",
@@ -115,7 +119,11 @@
           "INR": 3999,
           "USD": 40
         }
-      ]
+      ],
+      "startingPrice": {
+        "INR": 3999,
+        "USD": 40
+      }
     }
   },
   "webinars": {
