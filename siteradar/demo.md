@@ -44,3 +44,20 @@ Create an account through ZenVentora Accounts, then complete your Site Radar wor
 ---
 
 Source page: [https://zenventora.in/siteradar/demo.html](https://zenventora.in/siteradar/demo.html)
+
+
+<!-- HTML heading parity -->
+## Page structure
+
+- See how Site Radar reviews your website.
+- Help us prepare a useful walkthrough.
+- Your website
+- Your audit goals
+- Your team workflow
+- Prefer to start yourself?
+- Products
+- Services
+- Solutions
+- Company
+- Contact
+- Follow ZenVentora
