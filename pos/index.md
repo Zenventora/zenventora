@@ -114,3 +114,31 @@ Public signup, live demos and paid plan activation are not open yet. Contact the
 ---
 
 Source page: [https://zenventora.in/pos/](https://zenventora.in/pos/)
+
+
+<!-- HTML heading parity -->
+## Page structure
+
+- One POS foundation. Two clear business workflows.
+- Retail and Restaurant are separate workflows.
+- Retail POS
+- Restaurant POS
+- Core business operations in one workspace.
+- Billing and invoices
+- Products and inventory
+- Customers and suppliers
+- Payments and receipts
+- Returns and cash shifts
+- Reports and exports
+- Set up the workspace around the way your team works.
+- Configure the business
+- Set team access
+- Run daily operations
+- Review business activity
+- Find the right workflow for your business.
+- Products
+- Services
+- Solutions
+- Company
+- Contact
+- Follow ZenVentora
