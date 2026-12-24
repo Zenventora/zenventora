@@ -2,6 +2,16 @@
 (function () {
   'use strict';
   function mount(api) {
+    document.querySelectorAll('[data-zv-maintenance]').forEach(root => {
+      const service = root.getAttribute('data-zv-maintenance');
+      const tiers = api.getMaintenance(service);
+      root.querySelectorAll('[data-maintenance-tier]').forEach((el, index) => {
+        if (!tiers[index]) return;
+        const amount = el.querySelector('[data-maintenance-amount]');
+        if (amount) amount.textContent = tiers[index].formatted;
+      });
+      root.querySelectorAll('[data-plan-country]').forEach(el => { el.textContent = api.country === 'IN' ? 'India pricing (INR)' : 'International pricing (USD)'; });
+    });
     document.querySelectorAll('[data-zv-pricing]').forEach(root => {
       const product = root.getAttribute('data-zv-pricing');
       let cycle = 'monthly';
