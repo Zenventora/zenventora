@@ -26,3 +26,35 @@ Share your operational requirements with our team so we can understand the needs
 ---
 
 Source page: [https://zenventora.in/solutions/restaurant-management/](https://zenventora.in/solutions/restaurant-management/)
+
+
+<!-- HTML heading parity -->
+## Page structure
+
+- Restaurant Management Solutions
+- Connect the front of house with the back of house.
+- Menu & catalogue
+- Table & order management
+- Kitchen coordination
+- Takeaway & delivery
+- Billing & payments
+- Inventory & purchasing
+- Customer engagement
+- Reports & multi-outlet view
+- One restaurant does not operate like every other restaurant.
+- Quick service & takeaway
+- Casual & fine dining
+- Cafés & bakeries
+- Multi-outlet operations
+- Map the service before choosing the system.
+- Understand your outlet
+- Map daily operations
+- Define integrations
+- Agree the delivery scope
+- Tell us how your restaurant runs.
+- Products
+- Services
+- Solutions
+- Company
+- Contact
+- Follow ZenVentora
