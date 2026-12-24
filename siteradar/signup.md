@@ -46,3 +46,21 @@ Account creation and verification are handled by ZenVentora Accounts.
 ---
 
 Source page: [https://zenventora.in/siteradar/signup.html](https://zenventora.in/siteradar/signup.html)
+
+
+<!-- HTML heading parity -->
+## Page structure
+
+- Your account starts with ZenVentora Accounts.
+- A clear sign-up and return flow.
+- New user
+- Existing user
+- Choose a plan
+- Private workspace
+- Start your Site Radar account.
+- Products
+- Services
+- Solutions
+- Company
+- Contact
+- Follow ZenVentora
