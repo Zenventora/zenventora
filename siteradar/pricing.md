@@ -92,3 +92,19 @@ ZenVentora Accounts handles identity and verification. Site Radar takes over for
 ---
 
 Source page: [https://zenventora.in/siteradar/pricing.html](https://zenventora.in/siteradar/pricing.html)
+
+
+<!-- HTML heading parity -->
+## Page structure
+
+- Find the issues. Fix what matters.
+- Free to start. Standard when you need more.
+- Free
+- Standard
+- Want to see how an audit works?
+- Products
+- Services
+- Solutions
+- Company
+- Contact
+- Follow ZenVentora
