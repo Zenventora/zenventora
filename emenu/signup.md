@@ -45,3 +45,16 @@ Your account is managed by ZenVentora Accounts. No third-party promotions or unr
 ---
 
 Source page: [https://zenventora.in/emenu/signup.html](https://zenventora.in/emenu/signup.html)
+
+
+<!-- HTML heading parity -->
+## Page structure
+
+- Bring your menu online. Grow your business.
+- Create your eMenu account
+- Products
+- Services
+- Solutions
+- Company
+- Contact
+- Follow ZenVentora
