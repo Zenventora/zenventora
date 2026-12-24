@@ -3,7 +3,7 @@ title: "Site Radar Pricing | Free Plan and 30-Day Standard Trial"
 source: "/siteradar/pricing.html"
 canonical: "https://zenventora.in/siteradar/pricing.html"
 robots: "index,follow"
-last_reviewed: "2026-12-23"
+last_reviewed: "2026-12-24"
 ---
 
 # Site Radar Pricing | Free Plan and 30-Day Standard Trial
@@ -12,11 +12,11 @@ Site Radar pricing
 
 # Start free. Try Standard for 30 days.
 
-Site Radar offers a Free plan and a 30-day Standard trial. No payment details are required to start the trial, and payment collection or paid activation is not enabled yet.
+Site Radar offers a Free plan and a 30-day Standard trial. The Standard plan includes a 30-day free trial, then costs ₹199/month or ₹1,990/year in India and $2/month or $20/year elsewhere.
 
 Plan limits: Exact website counts and pages-per-audit allowances are still being confirmed. We will publish approved limits before paid plans open.
 
-[Start Free](signup.html?plan=free)[Start 30-day Standard trial](signup.html?plan=standard) Plan overview NO PAYMENT REQUIRED Free ₹0 Standard 30-day trial Limits Being confirmed Billing Not enabled
+[Start Free](signup.html?plan=free)[Start 30-day Standard trial](signup.html?plan=standard) Plan overview NO PAYMENT REQUIRED Free ₹0 Standard 30-day trial Free: 1 website, 2 audits/month and 100 pages per audit. Standard: 5 websites, 20 audits/month and 500 pages per audit.
 Plan options
 
 ## Choose how you want to start.
@@ -57,7 +57,7 @@ Try the Standard plan for 30 days. No payment details are required to begin.
 
 - After the trial, the workspace returns to Free
 [Start Standard trial](signup.html?plan=standard)
-Payment status: Site Radar does not currently collect payments or activate paid subscriptions. A paid Standard price, billing cycle and final entitlements have not been published.
+Standard pricing is published: ₹199/month or ₹1,990/year in India; $2/month or $20/year elsewhere. Annual billing is ten monthly charges.
 
 Pricing questions
 
@@ -73,7 +73,7 @@ The current product logic returns an expired Standard trial workspace to the Fre
 
 ### How many websites and pages can I audit?
 
-Exact Free and Standard website/page limits are still being confirmed. The development defaults are not being published as approved plan limits.
+Free includes 1 website, 2 audits per month, 100 pages per audit and 7-day history. Standard includes 5 websites, 20 audits per month, 500 pages per audit and full audit history.
 
 ### Can I pay for Standard now?
 
