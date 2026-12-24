@@ -221,6 +221,8 @@
   const header = document.querySelector('header.site-header');
   if (product && header) {
     const navMenu = header.querySelector('[data-nav-menu]');
+    // Pass the current product to the shared Accounts session renderer.
+    header.querySelector('[data-account-actions]')?.setAttribute('data-account-product', key);
     // Contact stays in the footer; keep the global product header focused.
     navMenu?.querySelectorAll(':scope > a[href="/contact.html"]').forEach((link) => link.remove());
     const cta = header.querySelector('.account-nav-actions a.account-get-started, .account-nav-actions a.btn-primary');
