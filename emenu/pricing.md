@@ -3,7 +3,7 @@ title: "eMenu Pricing | ZenVentora"
 source: "/emenu/pricing.html"
 canonical: "https://zenventora.in/emenu/pricing.html"
 robots: "index,follow"
-last_reviewed: "2026-12-23"
+last_reviewed: "2026-12-24"
 ---
 
 # eMenu Pricing | ZenVentora
@@ -14,7 +14,7 @@ Simple plan choices
 
 # Start with a Free digital menu.
 
-The current eMenu website confirms a Free plan. A public Standard price and complete Standard entitlement table are not present in the product source, so those details are not guessed here.
+eMenu has two plans: Free with up to five menu changes per month, and Standard with unlimited menu changes. Standard includes a 30-day free trial.
 
 Start here
 
@@ -37,7 +37,7 @@ Free digital menu plan.
 
 - Customers open the menu in their phone browser
 [Create Free eMenu](signup.html?plan=free)
-The Free plan is the only eMenu plan currently approved and published. No Standard or other paid plan, billing cycle, price or paid entitlement set has been decided. Paid tiers will be added only after those details are formally confirmed.
+Standard is ₹99/month or ₹990/year in India, and $1/month or $10/year outside India. Annual billing is ten monthly charges, equivalent to two months free.
 
 ## Need help choosing?
 
