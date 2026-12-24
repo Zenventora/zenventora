@@ -200,3 +200,63 @@
     detectPricing();
   }
 })();
+
+
+/* ZenVentora product identity: one brand colour and one shared secondary navigation. */
+(() => {
+  const products = {
+    emenu: { name: 'eMenu', logo: '/assets/emenu-logo.svg', signup: '/emenu/signup.html', links: [
+      ['Overview', '/emenu/'], ['Features', '/emenu/features.html'], ['Pricing', '/emenu/pricing.html'], ['Demo', '/emenu/request-demo.html']
+    ] },
+    siteradar: { name: 'SiteRadar', logo: '/assets/siteradar-logo.svg', signup: '/siteradar/signup.html', links: [
+      ['Overview', '/siteradar/'], ['Features', '/siteradar/features.html'], ['Pricing', '/siteradar/pricing.html'], ['Demo', '/siteradar/demo.html']
+    ] },
+    pos: { name: 'POS', logo: '/assets/pos-logo.svg', signup: '/pos/signup.html', links: [
+      ['Overview', '/pos/'], ['Features', '/pos/features.html'], ['Pricing', '/pos/pricing.html'], ['Demo', '/pos/demo.html']
+    ] }
+  };
+  const path = window.location.pathname;
+  const key = Object.keys(products).find((name) => path === '/' + name + '/' || path.startsWith('/' + name + '/'));
+  const product = key ? products[key] : null;
+  const header = document.querySelector('header.site-header');
+  if (product && header && !document.querySelector('.zv-product-subnav')) {
+    const bar = document.createElement('nav');
+    bar.className = 'zv-product-subnav';
+    bar.setAttribute('aria-label', product.name + ' navigation');
+    const identity = document.createElement('a');
+    identity.className = 'zv-product-identity';
+    identity.href = '/' + key + '/';
+    const logo = document.createElement('img');
+    logo.src = product.logo; logo.alt = product.name + ' logo'; logo.width = 48; logo.height = 48;
+    const name = document.createElement('span'); name.textContent = product.name;
+    identity.append(logo, name);
+    const links = document.createElement('div'); links.className = 'zv-product-links';
+    product.links.forEach(([label, href]) => {
+      const a = document.createElement('a'); a.href = href; a.textContent = label;
+      const current = path.replace(/\\/$/, '') === href.replace(/\\/$/, '') ||
+        (label === 'Overview' && path === '/' + key + '/index.html');
+      if (current) { a.classList.add('active'); a.setAttribute('aria-current', 'page'); }
+      links.append(a);
+    });
+    bar.append(identity, links);
+    header.insertAdjacentElement('afterend', bar);
+    const cta = header.querySelector('.account-nav-actions a.account-get-started, .account-nav-actions a.btn-primary');
+    if (cta) cta.href = product.signup;
+  }
+
+  // Use the same approved product logo wherever a homepage product card links to that product.
+  if (path === '/' || path === '/index.html') {
+    Object.entries(products).forEach(([slug, item]) => {
+      document.querySelectorAll('a[href^="/' + slug + '/"]').forEach((link) => {
+        const card = link.closest('.product-card, .product-item, .solution-card, article, li');
+        const target = card || link;
+        if (!target.querySelector('.zv-product-card-logo')) {
+          const img = document.createElement('img');
+          img.className = 'zv-product-card-logo';
+          img.src = item.logo; img.alt = item.name + ' logo'; img.width = 56; img.height = 56;
+          target.insertBefore(img, target.firstChild);
+        }
+      });
+    });
+  }
+})();
