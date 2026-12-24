@@ -3,7 +3,7 @@ title: "Site Radar | Technical SEO Website Audits by ZenVentora"
 source: "/siteradar/index.html"
 canonical: "https://zenventora.in/siteradar/"
 robots: "index,follow"
-last_reviewed: "2026-12-23"
+last_reviewed: "2026-12-24"
 ---
 
 # Site Radar | Technical SEO Website Audits by ZenVentora
@@ -80,7 +80,7 @@ Open the findings, inspect page evidence and track issues as open, resolved or i
 
 ## Start with Free or try Standard for 30 days.
 
-No payment details are required to start the Standard trial. Paid billing is not enabled.
+Standard includes a 30-day free trial, then costs ₹199/month or ₹1,990/year in India and $2/month or $20/year elsewhere. Annual billing is ten monthly charges.
 
 [Create your Site Radar account →](signup.html)
 
