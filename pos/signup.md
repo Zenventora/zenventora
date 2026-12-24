@@ -46,3 +46,20 @@ Verified account entry, product activation, support and live payment/subscriptio
 ---
 
 Source page: [https://zenventora.in/pos/signup.html](https://zenventora.in/pos/signup.html)
+
+
+<!-- HTML heading parity -->
+## Page structure
+
+- Public signup is not open yet.
+- Already have a POS account?
+- What is still being finalised?
+- Release readiness
+- Plan definition
+- Public onboarding
+- Products
+- Services
+- Solutions
+- Company
+- Contact
+- Follow ZenVentora
