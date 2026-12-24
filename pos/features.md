@@ -165,3 +165,15 @@ Public demos are not open yet. Contact the team for the current development and 
 ---
 
 Source page: [https://zenventora.in/pos/features.html](https://zenventora.in/pos/features.html)
+
+
+<!-- HTML heading parity -->
+## Page structure
+
+- Need to understand product readiness?
+- Products
+- Services
+- Solutions
+- Company
+- Contact
+- Follow ZenVentora
