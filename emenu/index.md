@@ -3,7 +3,7 @@ title: "Free QR Menu for Restaurants & Cafés | ZenVentora eMenu"
 source: "/emenu/index.html"
 canonical: "https://zenventora.in/emenu/"
 robots: "index,follow"
-last_reviewed: "2026-12-23"
+last_reviewed: "2026-12-24"
 ---
 
 # Free QR Menu for Restaurants & Cafés | ZenVentora eMenu
@@ -112,7 +112,7 @@ Free plan
 
 Give customers a simple way to browse what you serve today—without printing a new menu for every change. The Free plan is for restaurants, cafés, hotels and food businesses that want to publish a clear, mobile-first menu.
 
-There is no separate public pricing ladder to compare. Start free, set up your menu and share the same QR code wherever customers find you.
+Choose Free or Standard. Free includes up to five menu changes each month; Standard includes unlimited menu changes after a 30-day free trial. Standard costs ₹99/month or ₹990/year in India and $1/month or $10/year elsewhere.
 
 Included
 
