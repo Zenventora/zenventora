@@ -3,7 +3,7 @@ title: "POS Pricing | Free and Standard Plan Status"
 source: "/pos/pricing.html"
 canonical: "https://zenventora.in/pos/pricing.html"
 robots: "index,follow"
-last_reviewed: "2026-12-23"
+last_reviewed: "2026-12-24"
 ---
 
 # POS Pricing | Free and Standard Plan Status
@@ -12,11 +12,11 @@ POS pricing
 
 # Plan structure first. Confirmed pricing before activation.
 
-Free and Standard are the plan labels being prepared for POS. The POS-specific prices, billing cycle, limits, trial duration and included entitlements have not been approved for public sale.
+POS has Free and Standard plans. Standard includes a 30-day free trial, then costs ₹199/month or ₹1,990/year in India and $2/month or $20/year elsewhere.
 
 Availability: Public signup and paid subscription activation are not open. No live payment is collected through this pricing page.
 
-[Check access status](signup.html)[Contact ZenVentora](../contact.html) Plan status UNDER REVIEW Free Proposed tier Standard Proposed tier ₹— Price not approved — Trial not approved
+[Check access status](signup.html)[Contact ZenVentora](../contact.html) Free: 1 location, 1 owner account and up to 100 active items. Standard: up to 5 staff accounts and unlimited items.
 
 Proposed plan framework
 
@@ -54,7 +54,7 @@ An expanded operating option is being considered. No price or paid entitlement s
 
 - Support, billing cycle and terms to be confirmed
 [Discuss requirements](../contact.html)
-Pricing transparency: No POS-specific monthly or annual amount, free-plan limit, Standard-plan entitlement, trial duration or payment activation has been approved. The product repository contains plan/payment foundations and test-only checkout work; this does not mean live subscriptions or payments are enabled.
+Standard pricing: ₹199/month or ₹1,990/year in India; $2/month or $20/year elsewhere. Annual billing is ten monthly charges. The product repository contains plan/payment foundations and test-only checkout work; this does not mean live subscriptions or payments are enabled.
 
 Before launch
 
@@ -82,7 +82,7 @@ No. Public signup and paid subscription activation are not open while the produc
 
 ### Is the Free plan available now?
 
-Free is a proposed plan label. Its approved limits and public availability have not yet been confirmed.
+Free includes one location, one owner account, one business mode and up to 100 active products or menu items. Standard includes up to five staff accounts and unlimited items.
 
 ### Is there a 30-day trial?
 
