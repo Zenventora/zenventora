@@ -107,8 +107,13 @@ Deno.serve(async (req: Request) => {
   if (clean(incoming.website_company, 200)) return json({ success: true, message: "Thank you. Your enquiry has been received." }, 200, origin);
 
   const formType = clean(incoming.form_type, 40) as keyof typeof formConfig;
-  const config = formConfig[formType];
-  if (!config) return json({ success: false, message: "Unknown form type." }, 400, origin);
+  const baseConfig = formConfig[formType];
+  if (!baseConfig) return json({ success: false, message: "Unknown form type." }, 400, origin);
+  const requestedSolution = clean(incoming.solution_type, 80);
+  const demoLabel = requestedSolution === "POS Demo Request" ? "POS" : requestedSolution === "Site Radar Demo Request" ? "Site Radar" : "";
+  const config = formType === "emenu_demo" && demoLabel
+    ? { ...baseConfig, subject: `ZenVentora – ${demoLabel} Demo Request`, title: `${demoLabel} Demo Request` }
+    : baseConfig;
 
   const fields: Record<string, string> = {};
   for (const key of Object.keys(fieldLabels)) fields[key] = clean(incoming[key], key === "message" ? 4000 : 500);
