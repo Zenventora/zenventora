@@ -62,3 +62,19 @@ Source page: [https://zenventora.in/pos/demo.html](https://zenventora.in/pos/dem
 - Company
 - Contact
 - Follow ZenVentora
+
+
+## Updated page structure
+
+- Let’s understand your POS workflow.
+- Help us understand the workflow you need.
+- Retail workflow
+- Restaurant workflow
+- Team and access
+- Ask for a product status update.
+- Products
+- Services
+- Solutions
+- Company
+- Contact
+- Follow ZenVentora
