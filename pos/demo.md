@@ -45,3 +45,20 @@ WhatsApp +91 93607 82707 · sales@zenventora.in
 ---
 
 Source page: [https://zenventora.in/pos/demo.html](https://zenventora.in/pos/demo.html)
+
+
+<!-- HTML heading parity -->
+## Page structure
+
+- Live product walkthroughs are not open yet.
+- Help us understand the workflow you need.
+- Retail workflow
+- Restaurant workflow
+- Team and access
+- Ask for a product status update.
+- Products
+- Services
+- Solutions
+- Company
+- Contact
+- Follow ZenVentora
