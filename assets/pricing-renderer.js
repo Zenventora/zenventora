@@ -30,6 +30,7 @@
           el.setAttribute('aria-pressed', active ? 'true' : 'false');
           el.classList.toggle('is-active', active);
         });
+        root.querySelectorAll('[data-plan-signup]').forEach(el => { const url = new URL(el.getAttribute('href'), window.location.origin); url.searchParams.set('view', 'signup'); url.searchParams.set('product', product); url.searchParams.set('plan', el.getAttribute('data-plan-signup')); url.searchParams.set('type', cycle); url.searchParams.set('returnTo', 'https://zenventora.in/' + product + '/'); el.setAttribute('href', url.toString()); el.textContent = 'Sign up'; });
         root.querySelectorAll('[data-annual-saving]').forEach(el => {
           const monthly = api.getSubscription(product, 'monthly');
           const yearly = api.getSubscription(product, 'yearly');
