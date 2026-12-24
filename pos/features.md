@@ -177,3 +177,14 @@ Source page: [https://zenventora.in/pos/features.html](https://zenventora.in/pos
 - Company
 - Contact
 - Follow ZenVentora
+
+
+## Updated page structure
+
+- Want to plan your POS setup?
+- Products
+- Services
+- Solutions
+- Company
+- Contact
+- Follow ZenVentora
