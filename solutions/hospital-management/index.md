@@ -12,16 +12,13 @@ ZenVentora Solutions
 
 # Hospital Management
 
-A planned technology solution focused on helping healthcare teams organise essential operational workflows.
+A requirement-led digital operations service for hospitals, clinics and healthcare centres. Scope can include patient registration, appointments and OPD, consultation workflows, billing, pharmacy and inventory, laboratory coordination, staff and department administration, and operational reports. The final modules and integrations are agreed after reviewing the facility's workflows.
 
-Currently in development. Product capabilities, integrations, availability and pricing will be announced after validation.
+[Get in touch](/contact.html?solution=hospital-management)
 
-[Discuss your requirements](/contact.html)
-## Built around real operational needs
+## Start with your current workflow—not a generic feature list.
 
-We are shaping this solution around discovery with healthcare organisations. No feature, compliance certification, integration or launch date is being promised at this stage.
-
-Share your workflow requirements with our team so we can understand the needs before defining the product scope.
+We assess the facility, map existing processes, define the required modules and integrations, and prepare a scoped implementation proposal. Healthcare data governance, access controls, hosting, backup and clinical responsibilities must be agreed before implementation. No medical-device or regulatory-compliance certification is implied.
 
 ---
 
