@@ -43,7 +43,8 @@ function accountUrl(view, product = "") {
     const signupPaths = { emenu: "/emenu/signup.html", pos: "/pos/signup.html", siteradar: "/siteradar/signup.html" };
     const path = signupPaths[product] || "/signup.html";
     const url = new URL(path, "https://zenventora.in");
-    if (product && !signupPaths[product]) url.searchParams.set("product", product);
+    if (product) url.searchParams.set("product", product);
+    if (product) url.searchParams.set("plan", "free");
     return url.toString();
   }
 
