@@ -2,6 +2,7 @@
 (function () {
   'use strict';
   function mount(api) {
+    document.querySelectorAll('[data-plan-country]').forEach(el => { el.textContent = api.country === 'IN' ? 'India pricing (INR)' : 'International pricing (USD)'; });
     document.querySelectorAll('[data-zv-service-start]').forEach(el => {
       const service = el.getAttribute('data-zv-service-start');
       const price = api.getServiceStarting(service);
@@ -30,7 +31,11 @@
           el.setAttribute('aria-pressed', active ? 'true' : 'false');
           el.classList.toggle('is-active', active);
         });
-        root.querySelectorAll('[data-plan-signup]').forEach(el => { const url = new URL(el.getAttribute('href'), window.location.origin); url.searchParams.set('view', 'signup'); url.searchParams.set('product', product); url.searchParams.set('plan', el.getAttribute('data-plan-signup')); url.searchParams.set('type', cycle); url.searchParams.set('returnTo', 'https://zenventora.in/' + product + '/'); el.setAttribute('href', url.toString()); el.textContent = 'Sign up'; });
+        root.querySelectorAll('[data-plan-signup]').forEach(el => {
+          const plan = el.getAttribute('data-plan-signup');
+          if (plan === 'free') { const url = new URL('/signup.html', window.location.origin); url.searchParams.set('product', product); url.searchParams.set('plan', 'free'); el.setAttribute('href', url.toString()); el.textContent = 'Get Started Free'; }
+          else { const url = new URL(el.getAttribute('href'), window.location.origin); url.searchParams.set('view', 'signup'); url.searchParams.set('product', product); url.searchParams.set('plan', plan); url.searchParams.set('type', cycle); url.searchParams.set('returnTo', 'https://zenventora.in/' + product + '/'); el.setAttribute('href', url.toString()); el.textContent = 'Sign up'; }
+        });
         root.querySelectorAll('[data-annual-saving]').forEach(el => {
           const monthly = api.getSubscription(product, 'monthly');
           const yearly = api.getSubscription(product, 'yearly');

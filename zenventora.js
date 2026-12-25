@@ -86,6 +86,7 @@ async function activateProductSession(product, session) {
 }
 
 function renderSignedIn(root, user) {
+  const product = root.dataset.accountProduct || "";
   const meta = user.user_metadata || {};
   const name =
     meta.full_name ||
@@ -108,6 +109,7 @@ function renderSignedIn(root, user) {
         '<span class="account-profile-name">' + escapeHtml(name) + '</span>' +
         '<span class="account-chevron" aria-hidden="true">▾</span>' +
       '</button>' +
+      '<a class="btn btn-primary btn-small account-cta account-session-cta" data-account-action="access" data-account-product="' + escapeHtml(product) + '" href="' + escapeHtml(PRODUCT_ORIGINS[product] || window.location.origin) + '">Access Now</a>' +
       '<div class="account-profile-card" hidden>' +
         '<div class="account-card-heading">' +
           (avatar
@@ -150,7 +152,7 @@ function renderSignedOut(root) {
   const product = root.dataset.accountProduct || "";
   const signupLink =
     '<a class="btn btn-primary btn-small account-get-started account-cta account-session-cta" data-account-cta="signup" data-account-action="signup" href="' +
-      accountUrl("signup", product) + '">Get Started</a>';
+      accountUrl("signup", product) + '">Get Started Free</a>';
 
   // Every product uses the shared ZenVentora Accounts sign-in page.
   // Keep Sign in visible for signed-out visitors; the session updater hides it
@@ -182,7 +184,7 @@ function updateCtas(session) {
       element.dataset.accountAction = "access";
       if (product) element.dataset.accountProduct = product;
     } else {
-      element.textContent = element.dataset.accountLabel || (element.dataset.accountCta === "signup" ? "Sign up" : "Sign up");
+      element.textContent = element.dataset.accountLabel || "Get Started Free";
       element.href = element.dataset.accountSignupUrl || accountUrl("signup", product);
       element.dataset.accountAction = "signup";
     }
