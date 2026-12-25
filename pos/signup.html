@@ -27,14 +27,16 @@ button.primary{width:100%;height:49px;border:0;border-radius:10px;background:#0e
 .otp{display:none}.otp.active{display:block}.otp p{color:#718096;font-size:13px;line-height:1.6;margin:0 0 16px}.otp input{letter-spacing:8px;text-align:center;font-size:22px;font-weight:800}.secondary{width:100%;height:46px;border:1px solid #cbdde3;border-radius:10px;background:#fff;color:#0e7779;font-weight:750;cursor:pointer;margin-top:10px}
 .foot{margin-top:22px;text-align:center;color:#718096;font-size:13px}.foot a{color:#0a8c8b;text-decoration:none;font-weight:750}.foot a:hover{text-decoration:underline}.legal{font-size:11px;color:#9aa5b4;line-height:1.6;text-align:center;margin-top:18px}
 @media(max-width:760px){body{padding:14px}.layout{grid-template-columns:1fr;min-height:0}.intro{padding:30px 26px}.eyebrow{margin-top:28px}.intro h1{font-size:30px}.points{display:none}.formside{padding:34px 25px 38px}}
+/* Signup pages keep the single product header authored below the global header. */
+.zv-product-subnav{display:none!important}
 </style>
   <link rel="stylesheet" href="../zenventora.css?v=1">
 <link rel="stylesheet" href="../styles.css?v=nav-final-20261222c">
 <link rel="stylesheet" href="../product-pages.css?v=section-rhythm-20261224">
 <link rel="stylesheet" href="/shared-shell.css?v=zoho-aligned-product-header-20261224">
 </head>
-<body class="product-shell pos-signup-page"><header class="site-header" data-header><nav class="nav container" aria-label="Primary navigation"><a class="brand" href="/" aria-label="ZenVentora home"><img class="brand-logo" src="/assets/zenventora-logo.svg" alt="ZenVentora" itemprop="logo"></a><button class="nav-toggle" type="button" aria-controls="nav-menu" aria-expanded="false" data-nav-toggle>Menu</button><div id="nav-menu" class="nav-menu" data-nav-menu><details class="nav-dropdown"><summary>Products</summary><div class="nav-dropdown-menu"><a href="/emenu/">eMenu</a><a href="/siteradar/">SiteRadar</a><a href="/pos/">POS</a></div></details><details class="nav-dropdown"><summary>Services</summary><div class="nav-dropdown-menu"><a href="/website/">Website Development</a><a href="/online-solutions/">Online Solutions</a></div></details><details class="nav-dropdown"><summary>Solutions</summary><div class="nav-dropdown-menu"><a href="/solutions/hospital-management/">Hospital Management</a><a href="/solutions/restaurant-management/">Restaurant Management</a></div></details><a href="/webinars/">Webinars</a><a href="/partner-with-us.html">Partner With Us</a><div class="account-nav-actions" data-account-actions data-account-product="pos"><a class="account-nav-link account-signin-link" data-account-action="signin" href="https://accounts.zenventora.in/login?view=signin&amp;product=pos&amp;returnTo=https%3A%2F%2Fzenventora.in%2Fpos%2F">Sign in</a><a class="btn btn-primary btn-small account-get-started account-cta" data-account-cta="signup" data-account-label="Get Started Free" data-account-product="pos" href="#form">Get Started Free</a></div></div></nav></header>
-<div class="product-subnav"><div class="product-wrap"><strong>POS</strong><nav aria-label="POS pages"><a href="/pos/">Overview</a><a href="/pos/features.html">Features</a><a href="/pos/pricing.html">Pricing</a><a href="/pos/demo.html">Demo</a></nav></div></div>
+<body class="product-shell pos-signup-page"><header class="site-header" data-header><nav class="nav container" aria-label="Primary navigation"><a class="brand" href="/" aria-label="ZenVentora home"><img class="brand-logo" src="/assets/zenventora-logo.svg" alt="ZenVentora" itemprop="logo"></a><button class="nav-toggle" type="button" aria-controls="nav-menu" aria-expanded="false" data-nav-toggle>Menu</button><div id="nav-menu" class="nav-menu" data-nav-menu><details class="nav-dropdown"><summary>Products</summary><div class="nav-dropdown-menu"><a href="/pos/">eMenu</a><a href="/siteradar/">SiteRadar</a><a href="/pos/">POS</a></div></details><details class="nav-dropdown"><summary>Services</summary><div class="nav-dropdown-menu"><a href="/website/">Website Development</a><a href="/online-solutions/">Online Solutions</a></div></details><details class="nav-dropdown"><summary>Solutions</summary><div class="nav-dropdown-menu"><a href="/solutions/hospital-management/">Hospital Management</a><a href="/solutions/restaurant-management/">Restaurant Management</a></div></details><a href="/webinars/">Webinars</a><a href="/partner-with-us.html">Partner With Us</a><div class="account-nav-actions" data-account-actions data-account-product="pos"><a class="account-nav-link account-signin-link" data-account-action="signin" href="https://accounts.zenventora.in/login?view=signin&amp;product=pos&amp;returnTo=https%3A%2F%2Fzenventora.in%2Fpos%2F">Sign in</a><a class="btn btn-primary btn-small account-get-started account-cta" data-account-cta="signup" data-account-label="Get Started Free" data-account-product="pos" href="#form">Get Started Free</a></div></div></nav></header>
+<div class="product-subnav"><div class="product-wrap"><strong>POS</strong><nav aria-label="POS pages"><a href="/pos/">Overview</a><a href="/pos/features.html">Features</a><a href="/pos/pricing.html">Pricing</a><a href="/pos/request-demo.html">Demo</a></nav></div></div>
 <main class="layout">
 <section class="intro">
 <div class="brand"><img src="https://zenventora.in/assets/zenventora-logo.svg" alt="ZenVentora"><span>ZENVENTORA <span class="product">POS</span></span></div>
@@ -80,7 +82,7 @@ button.primary{width:100%;height:49px;border:0;border-radius:10px;background:#0e
   function message(text,type){msg.textContent=text;msg.className='message '+type;}
   async function finish(session){
     if(!session?.access_token||!session?.refresh_token) throw new Error('Your ZenVentora account session is incomplete. Please sign in again.');
-    // Use a top-level POST so POS receives its own HttpOnly session cookies.
+    // Use a top-level POST so eMenu receives its own HttpOnly session cookies.
     // Tokens stay in the POST body and never appear in the browser URL.
     const handoff=document.createElement('form');
     handoff.method='POST';
@@ -156,7 +158,7 @@ button.primary{width:100%;height:49px;border:0;border-radius:10px;background:#0e
 })();
 </script>
   <script type="module" src="../zenventora.js?v=product-header-final3-20261224"></script>
-  <script src="../script.js?v=zoho-aligned-product-header-20261224" defer></script>
+  <script src="../script.js?v=signup-single-product-header-20261225" defer></script>
   <footer class="site-footer zv-site-footer">
   <div class="container">
     <div class="zv-footer-main">
@@ -165,7 +167,7 @@ button.primary{width:100%;height:49px;border:0;border-radius:10px;background:#0e
         <p>Empowering growth. Together.</p>
       </div>
       <div class="zv-footer-group">
-        <section class="zv-footer-block"><h3>Products</h3><a href="/emenu/">eMenu</a><a href="/siteradar/">SiteRadar</a><a href="/pos/">POS</a></section>
+        <section class="zv-footer-block"><h3>Products</h3><a href="/pos/">eMenu</a><a href="/siteradar/">SiteRadar</a><a href="/pos/">POS</a></section>
         <section class="zv-footer-block"><h3>Services</h3><a href="/website/">Website Development</a><a href="/online-solutions/">Online Solutions</a><a href="/webinars/">Webinars</a></section>
       </div>
       <div class="zv-footer-group">
