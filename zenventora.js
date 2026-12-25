@@ -379,9 +379,10 @@ async function init() {
     // marker is not reliable across every iOS/Safari privacy configuration.
     const returnUrl = new URL(window.location.href);
     returnUrl.searchParams.set("account_sync_attempt", "1");
-    const checkUrl = new URL(ACCOUNT_ORIGIN + "/session-bridge.html");
-    checkUrl.searchParams.set("returnTo", returnUrl.toString());
-    window.location.replace(checkUrl.toString());
+    const loginUrl = new URL(ACCOUNT_ORIGIN + "/login");
+    loginUrl.searchParams.set("view", "signin");
+    loginUrl.searchParams.set("returnTo", returnUrl.toString());
+    window.location.replace(loginUrl.toString());
     return;
   } else if (!handoffSession) {
     updateCtas(null);
