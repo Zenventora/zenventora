@@ -18,6 +18,7 @@ const siteSupabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
 const PRODUCT_ORIGINS = {
   emenu: "https://emenu.zenventora.in/",
   siteradar: "https://siteradar.zenventora.in/",
+  pos: "https://zenventora.in/pos/",
   vadix: "https://vadix.zenventora.in/"
 };
 
