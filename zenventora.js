@@ -372,15 +372,16 @@ async function init() {
   const { data } = await siteSupabase.auth.getSession();
   if (data.session) {
     applySession(data.session);
-  } else if (!handoffSession && hasSharedAccountPresence() &&
+  } else if (!handoffSession &&
              !new URLSearchParams(window.location.search).has("account_sync_attempt") &&
              !new URLSearchParams(window.location.search).has("account_signed_out")) {
+    // Always perform a brief first-party check at Accounts. A shared cookie
+    // marker is not reliable across every iOS/Safari privacy configuration.
     const returnUrl = new URL(window.location.href);
     returnUrl.searchParams.set("account_sync_attempt", "1");
-    const loginUrl = new URL(ACCOUNT_ORIGIN + "/login");
-    loginUrl.searchParams.set("view", "signin");
-    loginUrl.searchParams.set("returnTo", returnUrl.toString());
-    window.location.replace(loginUrl.toString());
+    const checkUrl = new URL(ACCOUNT_ORIGIN + "/session-bridge.html");
+    checkUrl.searchParams.set("returnTo", returnUrl.toString());
+    window.location.replace(checkUrl.toString());
     return;
   } else if (!handoffSession) {
     updateCtas(null);
