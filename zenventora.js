@@ -40,8 +40,10 @@ let sessionBridgeReady = false;
 
 function accountUrl(view, product = "") {
   if (view === "signup") {
-    const url = new URL("https://zenventora.in/signup.html");
-    if (product) url.searchParams.set("product", product);
+    const signupPaths = { emenu: "/emenu/signup.html", pos: "/pos/signup.html", siteradar: "/siteradar/signup.html" };
+    const path = signupPaths[product] || "/signup.html";
+    const url = new URL(path, "https://zenventora.in");
+    if (product && !signupPaths[product]) url.searchParams.set("product", product);
     return url.toString();
   }
 
