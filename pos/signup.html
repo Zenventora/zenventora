@@ -80,7 +80,7 @@ button.primary{width:100%;height:49px;border:0;border-radius:10px;background:#0e
   function message(text,type){msg.textContent=text;msg.className='message '+type;}
   async function finish(session){
     if(!session?.access_token||!session?.refresh_token) throw new Error('Your ZenVentora account session is incomplete. Please sign in again.');
-    // Use a top-level POST so eMenu receives its own HttpOnly session cookies.
+    // Use a top-level POST so the product receives its own HttpOnly session cookies.
     // Tokens stay in the POST body and never appear in the browser URL.
     const handoff=document.createElement('form');
     handoff.method='POST';
