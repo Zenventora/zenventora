@@ -12,8 +12,8 @@
     .map((part) => part[0]?.toUpperCase() || "").join("") || "Z";
 
   const signedOutMarkup = () => `
-    <a class="btn btn-primary btn-small" href="https://zenventora.in/emenu/signup.html">Get Started Free</a>
-    <a class="btn btn-secondary btn-small" href="https://accounts.zenventora.in/?view=signin&amp;returnTo=https%3A%2F%2Femenu.zenventora.in%2F&amp;product=emenu">Sign In</a>`;
+    <a class="btn btn-primary btn-small" href="https://zenventora.in/signup.html?product=emenu">Sign up</a>
+    <a class="btn btn-secondary btn-small" href="https://accounts.zenventora.in/login?view=signin&amp;product=emenu&amp;returnTo=https%3A%2F%2Femenu.zenventora.in%2F">Sign in</a>`;
 
   function renderSignedOut() {
     host.className = "cta-area cta-area--header";

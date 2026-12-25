@@ -205,13 +205,13 @@
 /* ZenVentora product identity: one brand colour and one shared secondary navigation. */
 (() => {
   const products = {
-    emenu: { name: 'eMenu', logo: '/assets/emenu-logo.svg', signup: '/emenu/signup.html', links: [
+    emenu: { name: 'eMenu', logo: '/assets/emenu-logo.svg', signup: '/signup.html?product=emenu', links: [
       ['Overview', '/emenu/'], ['Features', '/emenu/features.html'], ['Pricing', '/emenu/pricing.html'], ['Demo', '/emenu/request-demo.html']
     ] },
-    siteradar: { name: 'SiteRadar', logo: '/assets/siteradar-logo.svg', signup: '/siteradar/signup.html', links: [
+    siteradar: { name: 'SiteRadar', logo: '/assets/siteradar-logo.svg', signup: '/signup.html?product=siteradar', links: [
       ['Overview', '/siteradar/'], ['Features', '/siteradar/features.html'], ['Pricing', '/siteradar/pricing.html'], ['Demo', '/siteradar/demo.html']
     ] },
-    pos: { name: 'POS', logo: '/assets/pos-logo.svg', signup: '/pos/signup.html', links: [
+    pos: { name: 'POS', logo: '/assets/pos-logo.svg', signup: '/signup.html?product=pos', links: [
       ['Overview', '/pos/'], ['Features', '/pos/features.html'], ['Pricing', '/pos/pricing.html'], ['Demo', '/pos/demo.html']
     ] }
   };

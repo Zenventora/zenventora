@@ -18,6 +18,7 @@ const siteSupabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
 const PRODUCT_ORIGINS = {
   emenu: "https://emenu.zenventora.in/",
   siteradar: "https://siteradar.zenventora.in/",
+  pos: "https://zenventora.in/pos/",
   vadix: "https://vadix.zenventora.in/"
 };
 
@@ -39,9 +40,9 @@ let sessionBridgeReady = false;
 
 function accountUrl(view, product = "") {
   if (view === "signup") {
-    return product === "emenu"
-      ? "https://zenventora.in/emenu/signup.html"
-      : "https://zenventora.in/signup.html";
+    const url = new URL("https://zenventora.in/signup.html");
+    if (product) url.searchParams.set("product", product);
+    return url.toString();
   }
 
   const path = view === "forgot" ? "/forgot" : "/login";
@@ -181,9 +182,7 @@ function updateCtas(session) {
       element.dataset.accountAction = "access";
       if (product) element.dataset.accountProduct = product;
     } else {
-      element.textContent = element.dataset.accountLabel || (element.dataset.accountCta === "signup"
-        ? (element.closest(".cta-area") ? "Get Started Free →" : "Get Started")
-        : "Get Started");
+      element.textContent = element.dataset.accountLabel || (element.dataset.accountCta === "signup" ? "Sign up" : "Sign up");
       element.href = element.dataset.accountSignupUrl || accountUrl("signup", product);
       element.dataset.accountAction = "signup";
     }
