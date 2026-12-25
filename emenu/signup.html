@@ -158,8 +158,12 @@ button.primary{width:100%;height:49px;border:0;border-radius:10px;background:#0e
 })();
 </script>
   <script type="module" src="../zenventora.js?v=product-header-final3-20261224"></script>
-  <script src="../script.js?v=signup-single-product-header-20261225" defer></script>
-  <footer class="site-footer zv-site-footer">
+  <script src="../script.js?v=signup-nav-cleanup-20261225" defer></script>
+  <script>
+// Signup pages use the product navigation already present in their markup. Remove any legacy duplicate injected by cached/shared scripts.
+document.querySelectorAll(".zv-product-subnav").forEach((node) => node.remove());
+</script>
+<footer class="site-footer zv-site-footer">
   <div class="container">
     <div class="zv-footer-main">
       <div class="zv-footer-brand">
