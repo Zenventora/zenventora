@@ -3684,8 +3684,12 @@ body.online-solutions-page:not(.website-page) .website-hero-panel > * {
 .zv-client-slide { position:relative; padding-top:42px; }
 .zv-client-slide .zv-client-kind { position:absolute; top:15px; left:50%; transform:translateX(-50%); white-space:nowrap; }
 .zv-client-logo-wrap { margin-top:12px; }
-.zv-emenu-client-track { justify-content:center; }
-.zv-emenu-client .zv-client-slide { max-width:500px; margin-inline:auto; }
+.zv-emenu-client-track { justify-content:center; gap:20px; }
+.zv-emenu-client .zv-client-slide { flex:0 1 500px; max-width:500px; margin-inline:0; }
+@media(max-width:680px) {
+ .zv-emenu-client-track { flex-wrap:wrap; }
+ .zv-emenu-client .zv-client-slide { flex:1 1 100%; max-width:500px; }
+}
 @media(max-width:680px) {
  .zv-client-slide { padding-top:40px; }
  .zv-client-slide .zv-client-kind { top:13px; }
