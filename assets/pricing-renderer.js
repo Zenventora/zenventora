@@ -33,7 +33,7 @@
         });
         root.querySelectorAll('[data-plan-signup]').forEach(el => {
           const plan = el.getAttribute('data-plan-signup');
-          if (plan === 'free') { const signupPaths = { emenu: '/emenu/signup.html', pos: '/pos/signup.html', siteradar: '/siteradar/signup.html' }; const url = new URL(signupPaths[product] || '/signup.html', window.location.origin); url.searchParams.set('plan', 'free'); el.setAttribute('href', url.toString()); el.textContent = 'Get Started Free'; }
+          if (plan === 'free') { const signupPaths = { emenu: '/emenu/signup.html', pos: '/pos/signup.html', siteradar: '/siteradar/signup.html' }; const url = new URL(signupPaths[product] || '/signup.html', window.location.origin); url.searchParams.set('product', product); url.searchParams.set('plan', 'free'); el.setAttribute('href', url.toString()); el.textContent = 'Get Started Free'; }
           else { const url = new URL(el.getAttribute('href'), window.location.origin); url.searchParams.set('view', 'signup'); url.searchParams.set('product', product); url.searchParams.set('plan', plan); url.searchParams.set('type', cycle); url.searchParams.set('returnTo', 'https://zenventora.in/' + product + '/'); el.setAttribute('href', url.toString()); el.textContent = 'Sign up'; }
         });
         root.querySelectorAll('[data-annual-saving]').forEach(el => {
