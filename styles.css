@@ -4417,3 +4417,37 @@ body:not(.website-page):not(.online-solutions-page):not(.emenu-page) .zv-client-
     transform: translateY(2px) rotate(225deg) !important;
   }
 }
+
+
+/* Shared ZenVentora signed-in account profile */
+.site-header .account-profile-wrap{position:relative;display:flex;align-items:center;gap:10px}
+.site-header .account-profile-trigger{display:inline-flex;align-items:center;gap:9px;min-height:40px;padding:4px 10px 4px 5px;border:1px solid var(--border,#dbe3ea);border-radius:999px;background:#fff;color:var(--text,#263746);font:600 .84rem Inter,sans-serif;cursor:pointer}
+.site-header .account-profile-trigger:hover,.site-header .account-profile-trigger[aria-expanded="true"]{border-color:var(--teal,#0ea5a4);background:#f7ffff}
+.site-header .account-avatar{width:32px;height:32px;border-radius:50%;object-fit:cover;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
+.site-header .account-avatar-initials{background:linear-gradient(135deg,#0ea5a4,#0f3b68);color:#fff;font-size:.8rem;font-weight:800}
+.site-header .account-profile-name{max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.site-header .account-chevron{font-size:.72rem;color:#64748b;transition:transform .18s}
+.site-header .account-profile-trigger[aria-expanded="true"] .account-chevron{transform:rotate(180deg)}
+.site-header .account-session-cta{white-space:nowrap}
+.site-header .account-profile-card{position:absolute;right:0;top:calc(100% + 10px);z-index:1000;width:270px;padding:10px;background:#fff;border:1px solid #e2e8f0;border-radius:16px;box-shadow:0 18px 50px rgba(15,23,42,.18);color:#1e293b}
+.site-header .account-profile-card[hidden]{display:none!important}
+.site-header .account-card-heading{display:flex;align-items:center;gap:11px;padding:9px 8px 14px;border-bottom:1px solid #eef2f6;margin-bottom:7px}
+.site-header .account-card-avatar{width:42px;height:42px}
+.site-header .account-card-heading>span:last-child{display:flex;flex-direction:column;min-width:0}
+.site-header .account-card-heading strong{font-size:.84rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.site-header .account-card-heading small{font-size:.7rem;color:#64748b;overflow-wrap:anywhere}
+.site-header .account-manage-link,.site-header .account-signout-button{display:flex;align-items:center;justify-content:space-between;width:100%;padding:10px 9px;border:0;border-radius:9px;background:transparent;color:#334155;text-decoration:none;text-align:left;font:600 .78rem Inter,sans-serif;cursor:pointer}
+.site-header .account-manage-link:hover{background:#f1f5f9}
+.site-header .account-signout-button{color:#dc2626}
+.site-header .account-signout-button:hover{background:#fef2f2}
+@media(max-width:1120px){
+  .site-header .account-profile-wrap{flex-wrap:wrap;justify-content:flex-end}
+  .site-header .account-profile-name{max-width:110px}
+  .site-header .account-profile-card{right:0}
+}
+@media(max-width:520px){
+  .site-header .account-profile-name{display:none}
+  .site-header .account-profile-trigger{padding-right:8px}
+  .site-header .account-session-cta{font-size:.72rem;padding:8px 11px}
+  .site-header .account-profile-card{width:min(270px,calc(100vw - 32px))}
+}
