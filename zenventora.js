@@ -352,3 +352,17 @@ function installGlobalNavigation() {
 }
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", installGlobalNavigation, { once: true });
 else installGlobalNavigation();
+
+
+// Keep product signup language consistent across eMenu, POS and SiteRadar.
+// Standard plan CTAs on pricing pages intentionally retain their plan-specific label.
+function applyGetStartedFreeLabels() {
+  document.querySelectorAll('a[href*="signup"], a[data-plan-signup="free"], a.account-cta[data-account-action="signup"]').forEach(link => {
+    if (link.matches('[data-plan-signup="standard"]')) return;
+    if (link.matches('.account-signin-link, [data-account-action="signin"]')) return;
+    link.textContent = 'Get Started Free';
+    if (link.matches('.account-cta')) link.dataset.accountLabel = 'Get Started Free';
+  });
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', applyGetStartedFreeLabels, { once: true });
+else applyGetStartedFreeLabels();
