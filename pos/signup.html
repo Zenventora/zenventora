@@ -33,7 +33,7 @@ button.primary{width:100%;height:49px;border:0;border-radius:10px;background:#0e
 <link rel="stylesheet" href="../product-pages.css?v=section-rhythm-20261224">
 <link rel="stylesheet" href="/shared-shell.css?v=zoho-aligned-product-header-20261224">
 </head>
-<body class="product-shell pos-signup-page"><header class="site-header" data-header><nav class="nav container" aria-label="Primary navigation"><a class="brand" href="/" aria-label="ZenVentora home"><img class="brand-logo" src="/assets/zenventora-logo.svg" alt="ZenVentora" itemprop="logo"></a><button class="nav-toggle" type="button" aria-controls="nav-menu" aria-expanded="false" data-nav-toggle>Menu</button><div id="nav-menu" class="nav-menu" data-nav-menu><details class="nav-dropdown"><summary>Products</summary><div class="nav-dropdown-menu"><a href="/pos/">POS</a><a href="/siteradar/">SiteRadar</a><a href="/pos/">POS</a></div></details><details class="nav-dropdown"><summary>Services</summary><div class="nav-dropdown-menu"><a href="/website/">Website Development</a><a href="/online-solutions/">Online Solutions</a></div></details><details class="nav-dropdown"><summary>Solutions</summary><div class="nav-dropdown-menu"><a href="/solutions/hospital-management/">Hospital Management</a><a href="/solutions/restaurant-management/">Restaurant Management</a></div></details><a href="/webinars/">Webinars</a><a href="/partner-with-us.html">Partner With Us</a><div class="account-nav-actions" data-account-actions data-account-product="pos"><a class="account-nav-link account-signin-link" data-account-action="signin" href="https://accounts.zenventora.in/login?view=signin&amp;product=pos&amp;returnTo=https%3A%2F%2Fzenventora.in%2Fpos%2F">Sign in</a><a class="btn btn-primary btn-small account-get-started account-cta" data-account-cta="signup" data-account-label="Get Started Free" data-account-product="pos" href="#form">Get Started Free</a></div></div></div></nav></header>
+<body class="product-shell pos-signup-page"><header class="site-header" data-header><nav class="nav container" aria-label="Primary navigation"><a class="brand" href="/" aria-label="ZenVentora home"><img class="brand-logo" src="/assets/zenventora-logo.svg" alt="ZenVentora" itemprop="logo"></a><button class="nav-toggle" type="button" aria-controls="nav-menu" aria-expanded="false" data-nav-toggle>Menu</button><div id="nav-menu" class="nav-menu" data-nav-menu><details class="nav-dropdown"><summary>Products</summary><div class="nav-dropdown-menu"><a href="/emenu/">eMenu</a><a href="/siteradar/">SiteRadar</a><a href="/pos/">POS</a></div></details><details class="nav-dropdown"><summary>Services</summary><div class="nav-dropdown-menu"><a href="/website/">Website Development</a><a href="/online-solutions/">Online Solutions</a></div></details><details class="nav-dropdown"><summary>Solutions</summary><div class="nav-dropdown-menu"><a href="/solutions/hospital-management/">Hospital Management</a><a href="/solutions/restaurant-management/">Restaurant Management</a></div></details><a href="/webinars/">Webinars</a><a href="/partner-with-us.html">Partner With Us</a><div class="account-nav-actions" data-account-actions data-account-product="pos"><a class="account-nav-link account-signin-link" data-account-action="signin" href="https://accounts.zenventora.in/login?view=signin&amp;product=pos&amp;returnTo=https%3A%2F%2Fzenventora.in%2Fpos%2F">Sign in</a><a class="btn btn-primary btn-small account-get-started account-cta" data-account-cta="signup" data-account-label="Get Started Free" data-account-product="pos" href="#form">Get Started Free</a></div></div></nav></header>
 <div class="product-subnav"><div class="product-wrap"><strong>POS</strong><nav aria-label="POS pages"><a href="/pos/">Overview</a><a href="/pos/features.html">Features</a><a href="/pos/pricing.html">Pricing</a><a href="/pos/demo.html">Demo</a></nav></div></div>
 <main class="layout">
 <section class="intro">
@@ -84,7 +84,7 @@ button.primary{width:100%;height:49px;border:0;border-radius:10px;background:#0e
     // Tokens stay in the POST body and never appear in the browser URL.
     const handoff=document.createElement('form');
     handoff.method='POST';
-    handoff.action='https://pos.zenventora.in/api/auth/common/session';
+    handoff.action='https://zenventora.in/api/auth/common/session';
     const fields={accessToken:session.access_token,refreshToken:session.refresh_token,productFlow:'signup',handoffMode:'navigation'};
     Object.entries(fields).forEach(([name,value])=>{
       const field=document.createElement('input');
@@ -97,7 +97,7 @@ button.primary{width:100%;height:49px;border:0;border-radius:10px;background:#0e
     const host=document.getElementById('googleButton');
     if(!host)return;
     try{
-      const response=await fetch('https://pos.zenventora.in/api/auth/public-config',{cache:'no-store'});
+      const response=await fetch('https://zenventora.in/api/auth/public-config',{cache:'no-store'});
       if(!response.ok)throw new Error('Google sign-up is not configured on the POS service.');
       const config=await response.json();
       if(!config.googleClientId)throw new Error('Google sign-up is not configured yet. Please use email signup.');
