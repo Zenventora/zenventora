@@ -329,10 +329,13 @@ async function consumeAccountHandoff() {
   const refreshToken = params.get("refresh_token");
 
   // Remove credentials from the visible URL and browser history immediately.
+  const cleanUrl = new URL(window.location.href);
+  cleanUrl.hash = "";
+  cleanUrl.searchParams.delete("account_sync_attempt");
   window.history.replaceState(
     window.history.state,
     document.title,
-    window.location.pathname + window.location.search
+    cleanUrl.pathname + cleanUrl.search
   );
 
   if (!accessToken || !refreshToken) {
@@ -353,28 +356,41 @@ async function consumeAccountHandoff() {
   return data.session;
 }
 
+function hasSharedAccountPresence() {
+  return document.cookie.split(";").some(cookie => cookie.trim() === "zv_account_session=1");
+}
+
 async function init() {
   installAccessNowHandler();
 
-  // A first-party redirect handoff is authoritative. Unlike an embedded
-  // cross-site iframe, it works when browser privacy settings partition
-  // third-party storage (notably Firefox Total Cookie Protection).
+  // First-party handoff is the reliable path on iOS Safari. The Accounts
+  // origin sets a non-sensitive presence marker cookie on .zenventora.in;
+  // when it exists, redirect once to Accounts and return with the session.
   const handoffSession = await consumeAccountHandoff();
-  if (handoffSession?.user) {
-    applySession(handoffSession);
+  if (handoffSession?.user) applySession(handoffSession);
+
+  const { data } = await siteSupabase.auth.getSession();
+  if (data.session) {
+    applySession(data.session);
+  } else if (!handoffSession && hasSharedAccountPresence() &&
+             !new URLSearchParams(window.location.search).has("account_sync_attempt") &&
+             !new URLSearchParams(window.location.search).has("account_signed_out")) {
+    const returnUrl = new URL(window.location.href);
+    returnUrl.searchParams.set("account_sync_attempt", "1");
+    const loginUrl = new URL(ACCOUNT_ORIGIN + "/login");
+    loginUrl.searchParams.set("view", "signin");
+    loginUrl.searchParams.set("returnTo", returnUrl.toString());
+    window.location.replace(loginUrl.toString());
+    return;
+  } else if (!handoffSession) {
+    updateCtas(null);
   }
 
   ensureSessionBridge();
-
-  // Keep the bridge as a fallback for an already-open Accounts session.
   requestAccountsSession();
   window.setTimeout(requestAccountsSession, 500);
   window.setTimeout(requestAccountsSession, 1500);
   window.setTimeout(requestAccountsSession, 3000);
-
-  const { data } = await siteSupabase.auth.getSession();
-  if (data.session) applySession(data.session);
-  else if (!handoffSession) updateCtas(null);
 }
 
 
