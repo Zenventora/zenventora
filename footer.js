@@ -1,6 +1,8 @@
 (() => {
   const mountFooter = () => {
     const existing = document.querySelector("footer.site-footer, footer.product-footer");
+    // Preserve product-aware footer markup authored on eMenu, POS and SiteRadar pages.
+    if (existing && existing.querySelector(".zv-product-footer-nav")) return;
     const footer = document.createElement("footer");
     footer.className = "site-footer zv-site-footer";
     footer.setAttribute("aria-label", "ZenVentora website footer");
