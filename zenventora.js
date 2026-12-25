@@ -319,21 +319,60 @@ if (document.readyState === "loading") {
   init();
 }
 
-function init() {
-  ensureSessionBridge();
+async function consumeAccountHandoff() {
+  const params = new URLSearchParams(window.location.hash.replace(/^#/, ""));
+  if (params.get("type") !== "account_handoff") return null;
+
+  const accessToken = params.get("access_token");
+  const refreshToken = params.get("refresh_token");
+
+  // Remove credentials from the visible URL and browser history immediately.
+  window.history.replaceState(
+    window.history.state,
+    document.title,
+    window.location.pathname + window.location.search
+  );
+
+  if (!accessToken || !refreshToken) {
+    console.error("ZenVentora account handoff is incomplete.");
+    return null;
+  }
+
+  const { data, error } = await siteSupabase.auth.setSession({
+    access_token: accessToken,
+    refresh_token: refreshToken
+  });
+
+  if (error || !data.session) {
+    console.error("ZenVentora account handoff could not be completed:", error);
+    return null;
+  }
+
+  return data.session;
+}
+
+async function init() {
   installAccessNowHandler();
 
-  // First request immediately, then retry after the bridge has loaded.
+  // A first-party redirect handoff is authoritative. Unlike an embedded
+  // cross-site iframe, it works when browser privacy settings partition
+  // third-party storage (notably Firefox Total Cookie Protection).
+  const handoffSession = await consumeAccountHandoff();
+  if (handoffSession?.user) {
+    applySession(handoffSession);
+  }
+
+  ensureSessionBridge();
+
+  // Keep the bridge as a fallback for an already-open Accounts session.
   requestAccountsSession();
   window.setTimeout(requestAccountsSession, 500);
   window.setTimeout(requestAccountsSession, 1500);
   window.setTimeout(requestAccountsSession, 3000);
 
-  // Render the existing state immediately; the bridge will upgrade it to signed-in.
-  siteSupabase.auth.getSession().then(({ data }) => {
-    if (data.session) applySession(data.session);
-    else updateCtas(null);
-  });
+  const { data } = await siteSupabase.auth.getSession();
+  if (data.session) applySession(data.session);
+  else if (!handoffSession) updateCtas(null);
 }
 
 
