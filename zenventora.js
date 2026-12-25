@@ -288,8 +288,10 @@ window.addEventListener("message", async event => {
   const session = event.data.session;
 
   if (!session?.access_token || !session?.refresh_token) {
-    currentSiteSession = null;
-    applySession(null);
+    // A partitioned third-party iframe may see no Accounts session even after
+    // a successful first-party redirect handoff. Never let that empty fallback
+    // response erase a valid session already established in this page.
+    if (!currentSiteSession?.user) applySession(null);
     return;
   }
 
