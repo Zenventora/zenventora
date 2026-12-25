@@ -321,7 +321,7 @@ if (document.readyState === "loading") {
   init();
 }
 
-async function consumeAccountHandoff() {
+async async function consumeAccountHandoff() {
   const params = new URLSearchParams(window.location.hash.replace(/^#/, ""));
   if (params.get("type") !== "account_handoff") return null;
 
