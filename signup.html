@@ -112,7 +112,7 @@ f.onsubmit=async x=>{
   const{data,error}=await s.auth.signUp({email:e,password:document.getElementById('password').value,options:{data:{full_name:document.getElementById('name').value.trim(),phone_number:document.getElementById('phone').value.trim()},emailRedirectTo}});
   if(error)throw error;
   if(data.user&&Array.isArray(data.user.identities)&&data.user.identities.length===0)throw new Error('An account with this email already exists. Please use Sign in.');
-  if(data.session){await s.auth.signOut({scope:'local'});go();return}
+  if(data.session){f.style.display='none';say('Your account is ready. You are signed in and can access your product workspace.','success');return}
   document.getElementById('otpEmail').textContent=e;f.style.display='none';o.classList.add('show');say('Verification code sent. Check your inbox and spam folder.','success');
  }catch(err){say(err.message||'Could not create your account.','error');b.disabled=false;b.textContent='Create ZenVentora account'}
 };
