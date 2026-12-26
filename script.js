@@ -206,13 +206,13 @@
 (() => {
   const products = {
     emenu: { name: 'eMenu', logo: '/assets/emenu-logo.svg', signup: '/emenu/signup.html?product=emenu&plan=free', links: [
-      ['Features', '/emenu/features.html'], ['Pricing', '/emenu/pricing.html'], ['Demo', '/emenu/request-demo.html']
+      ['Features', '/emenu/features.html'], ['Pricing', '/emenu/pricing.html'], ['How it works', '/emenu/howitworks.html'], ['Use cases', '/emenu/usecases.html'], ['Resources', '/emenu/resources.html'], ['Signup', '/emenu/signup.html?product=emenu&plan=free'], ['Demo', '/emenu/request-demo.html']
     ] },
     siteradar: { name: 'SiteRadar', logo: '/assets/siteradar-logo.svg', signup: '/siteradar/signup.html?product=siteradar&plan=free', links: [
-      ['Features', '/siteradar/features.html'], ['Pricing', '/siteradar/pricing.html'], ['Demo', '/siteradar/demo.html']
+      ['Features', '/siteradar/features.html'], ['Pricing', '/siteradar/pricing.html'], ['How it works', '/siteradar/howitworks.html'], ['Use cases', '/siteradar/usecases.html'], ['Resources', '/siteradar/resources.html'], ['Signup', '/siteradar/signup.html?product=siteradar&plan=free'], ['Demo', '/siteradar/demo.html']
     ] },
     pos: { name: 'POS', logo: '/assets/pos-logo.svg', signup: '/pos/signup.html?product=pos&plan=free', links: [
-      ['Features', '/pos/features.html'], ['Pricing', '/pos/pricing.html'], ['Demo', '/pos/demo.html']
+      ['Retail POS', '/pos/retail.html'], ['Restaurant POS', '/pos/restaurant.html'], ['Features', '/pos/features.html'], ['Pricing', '/pos/pricing.html'], ['How it works', '/pos/howitworks.html'], ['Use cases', '/pos/usecases.html'], ['Resources', '/pos/resources.html'], ['Signup', '/pos/signup.html?product=pos&plan=free'], ['Demo', '/pos/demo.html']
     ] }
   };
   const path = window.location.pathname;
