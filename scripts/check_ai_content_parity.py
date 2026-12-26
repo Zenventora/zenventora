@@ -6,6 +6,7 @@ from html import unescape
 import re
 import sys
 import xml.etree.ElementTree as ET
+from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = "https://zenventora.in"
@@ -101,20 +102,69 @@ for page in html_files:
             fail(f"HTML heading missing from Markdown companion ({rel}): {heading}")
 
 sitemap_path = ROOT / "sitemap.xml"
+ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+sitemap_urls = set()
+expected_sitemaps = {
+    "sitemap-main.xml",
+    "sitemap-emenu.xml",
+    "sitemap-pos.xml",
+    "sitemap-siteradar.xml",
+}
 try:
-    tree = ET.parse(sitemap_path)
-    ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
-    sitemap_urls = {node.text.rstrip("/") for node in tree.findall(".//s:loc", ns) if node.text}
+    index_tree = ET.parse(sitemap_path)
+    index_root = index_tree.getroot()
+    if index_root.tag != f"{{{ns['s']}}}sitemapindex":
+        fail("sitemap.xml must be a sitemap index")
+        sitemap_files = []
+    else:
+        sitemap_files = []
+        for node in index_root.findall("s:sitemap", ns):
+            loc_node = node.find("s:loc", ns)
+            if loc_node is None or not loc_node.text:
+                fail("Sitemap index contains a sitemap entry without loc")
+                continue
+            loc = loc_node.text.strip()
+            parsed = urlparse(loc)
+            if parsed.scheme != "https" or parsed.netloc != "zenventora.in":
+                fail(f"Unexpected sitemap host: {loc}")
+                continue
+            if parsed.query or parsed.fragment:
+                fail(f"Sitemap location must not contain query or fragment: {loc}")
+                continue
+            sitemap_file = (ROOT / parsed.path.lstrip("/")).resolve()
+            if ROOT.resolve() not in sitemap_file.parents:
+                fail(f"Sitemap path escapes repository root: {loc}")
+                continue
+            sitemap_files.append(sitemap_file)
+        actual_sitemaps = {path.name for path in sitemap_files}
+        if actual_sitemaps != expected_sitemaps:
+            fail(
+                "Sitemap index must reference exactly the main, eMenu, POS and "
+                f"SiteRadar sitemap files; found: {sorted(actual_sitemaps)}"
+            )
+        for sitemap_file in sitemap_files:
+            if not sitemap_file.is_file():
+                fail(f"Referenced sitemap file does not exist: {sitemap_file.name}")
+                continue
+            child_tree = ET.parse(sitemap_file)
+            child_root = child_tree.getroot()
+            if child_root.tag != f"{{{ns['s']}}}urlset":
+                fail(f"Nested index or invalid sitemap URL set: {sitemap_file.name}")
+                continue
+            for node in child_root.findall("s:url/s:loc", ns):
+                if node.text:
+                    sitemap_urls.add(node.text.strip().rstrip("/"))
 except Exception as exc:
-    fail(f"Invalid sitemap.xml: {exc}")
+    fail(f"Invalid sitemap index or child sitemap: {exc}")
     sitemap_urls = set()
 
 for rel, md_rel, canonical in indexable:
     if canonical not in sitemap_urls:
-        fail(f"Indexable canonical missing from sitemap.xml: {canonical}")
+        fail(f"Indexable canonical missing from product/main sitemap set: {canonical}")
 for url in sitemap_urls:
-    if not url.startswith(BASE):
-        fail(f"Unexpected sitemap host: {url}")
+    parsed = urlparse(url)
+    if parsed.scheme != "https" or parsed.netloc != "zenventora.in":
+        fail(f"Unexpected sitemap URL host: {url}")
 
 llms_path = ROOT / "llms.txt"
 llms = llms_path.read_text(encoding="utf-8") if llms_path.exists() else ""
