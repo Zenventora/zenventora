@@ -1,71 +1,40 @@
 ---
-title: "SiteRadar Resources | Website Audit and Technical SEO Guides"
+title: "SiteRadar Resources | Technical SEO Audit & Website Maintenance Guides"
 source: "/siteradar/resources.html"
 canonical: "https://zenventora.in/siteradar/resources.html"
 robots: "noindex,follow"
 last_reviewed: "2026-12-26"
 ---
 
-# SiteRadar Resources | Website Audit and Technical SEO Guides
+# SiteRadar Resources | Technical SEO Audit & Website Maintenance Guides
 
-- Product: SiteRadar
-- Canonical: https://zenventora.in/siteradar/resources.html
-- SEO title: SiteRadar Resources | Website Audit and Technical SEO Guides
-- Meta description: Practical guides for website audits, technical SEO metadata, broken links, sitemap discovery, robots.txt and website maintenance.
-- Language: en-IN
-- Primary CTA: Preserve the current SiteRadar signup destination and product query parameters.
-- Secondary CTA: Preserve the existing SiteRadar demo destination.
+Practical SiteRadar guides to website crawl preparation, technical SEO metadata, robots.txt and sitemaps, broken links, issue triage and manual re-audits.
 
-## H1
-Understand the checks behind a healthier website.
+## Practical guides
 
-## Page purpose
-Explain website audit concepts and the current technical SEO signals SiteRadar checks. Avoid claiming SiteRadar features that are not shipped.
+### Guide 1 · Prepare a website for a technical audit
 
-## Resource sections
-### Website audit checklist
-Review crawl access, titles, descriptions, headings, canonical tags, indexability, internal links and image alternatives.
+Before starting an audit, confirm that the website is publicly accessible and that you are authorised to review it. Check that the canonical domain is selected, important pages are linked internally and robots.txt and sitemap.xml are available where appropriate. Decide which page groups matter most to the business.
 
-### Technical SEO metadata guide
-Understand title tags, meta descriptions, H1 headings, canonical URLs, viewport metadata and social sharing metadata.
+**Practical steps:** After the crawl, compare the discovered URL list with the pages you expected. A static-HTML crawler can only report the pages it can discover and fetch within the configured limits. Pages that require authentication or depend on client-side rendering may not be represented as expected.
 
-### Sitemap and robots.txt guide
-Learn how sitemap.xml and robots.txt help crawlers discover URLs and understand crawl directives.
+### Guide 2 · Review titles, descriptions, headings and canonicals
 
-### Broken link troubleshooting
-Trace a broken link to its source page, check the destination and correct or remove outdated references.
+For each important page, write a unique title that describes its subject and a concise meta description that matches the visible content. Use one clear H1 for the page's main topic, then organise supporting content with logical H2 and H3 headings. Check that canonical URLs point to the preferred page and that noindex is used intentionally.
 
-### Website maintenance after launch
-Revisit key pages after content changes, navigation updates, migrations and new releases. Run an on-demand audit when needed.
+**Practical steps:** A technical check can identify missing or repeated signals, but it cannot decide whether the page fully satisfies search intent. Review the actual page content, internal links and business purpose before changing metadata.
 
-## FAQs
-### Does an audit guarantee higher rankings?
-No. An audit can identify technical issues, but rankings depend on many factors and cannot be guaranteed.
+### Guide 3 · Triage issues and re-audit after fixes
 
-### Does SiteRadar measure Core Web Vitals?
-Not in the current release; Lighthouse and CrUX integration are not shipped.
+Start with Critical findings, then review Warnings and informational observations. Open the affected URL and inspect the recorded page evidence before making a change. Assign the fix to the right website owner or developer, then update the issue state to Resolved only after the correction is made and checked.
 
-### Are scheduled audits available?
-Not in the current release. Audits are started manually.
+**Practical steps:** SiteRadar audits are manually started. After a content or technical change, run a new audit and compare the latest findings with the earlier run. The score is derived from SiteRadar's checks; it is not a Lighthouse, Core Web Vitals or Google ranking score.
 
-## SEO and AEO
-- One H1 and a clear H2/H3 hierarchy.
-- Answer each resource question directly.
-- Link to SiteRadar overview, features, pricing, how-it-works and use-cases pages.
-- Keep canonical, Open Graph, Twitter metadata and structured data aligned with the page URL.
-- Do not use ranking guarantees or broad "all-in-one SEO platform" claims.
+## Continue learning
+- [Features](/siteradar/features.html)
+- [How it works](/siteradar/howitworks.html)
+- [Use cases](/siteradar/usecases.html)
+- [Pricing](/siteradar/pricing.html)
 
-## Product image policy
-Only genuine SiteRadar application screenshots captured from the matching running build may be presented as product UI. No dummy dashboard or AI-generated interface. No verified runtime screenshot is embedded in this page yet.
-
-## CTA and authentication protection
-Do not change existing signup, signin, Access Now, demo URLs, product identifiers, query parameters, returnTo values or Common Accounts session handoff.
-
-## Publish checks
-Verify current product claims, mobile layout, all internal links, JSON-LD, canonical metadata and real screenshot provenance before production publication.
-
-
-<!-- HTML heading parity -->
-## Page structure
-
-- frequently asked questions
+## Indexing note
+This resource hub remains noindex until the guides are reviewed, supported by the current product build and published as complete editorial resources.
