@@ -1,3 +1,11 @@
+---
+title: "POS Resources | Retail Billing and Restaurant Operations Guides"
+source: "/pos/resources.html"
+canonical: "https://zenventora.in/pos/resources.html"
+robots: "noindex,follow"
+last_reviewed: "2026-12-26"
+---
+
 # POS Resources | Retail Billing and Restaurant Operations Guides
 
 - Product: POS
@@ -85,3 +93,10 @@ Use these guides to prepare your business data, choose the right POS mode and or
 - Test desktop and mobile navigation.
 - Validate canonical, metadata, JSON-LD and internal links.
 - Confirm screenshot assets are real and correspond to the feature.
+
+
+<!-- HTML heading parity -->
+## Page structure
+
+- pos practical guidance for your next step
+- explore pos with zenventora
