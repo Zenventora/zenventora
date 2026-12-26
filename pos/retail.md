@@ -1,106 +1,106 @@
 ---
-title: "Retail POS Software | Billing, Inventory and Stock Management"
+title: "Retail POS Software for Shops | Billing, Inventory & Purchases | ZenVentora"
 source: "/pos/retail.html"
 canonical: "https://zenventora.in/pos/retail.html"
 robots: "index,follow,max-image-preview:large"
 last_reviewed: "2026-12-26"
 ---
 
-# Retail POS Software | Billing, Inventory and Stock Management
+# Retail POS Software for Shops
 
-- Product: POS
-- Canonical: https://zenventora.in/pos/retail.html
-- Language: en-IN
-- Primary audience: Retail business owners and store teams
-- Primary intent: Retail POS Software
-- SEO title: Retail POS Software | Billing, Inventory and Stock Management
-- Meta description: Explore ZenVentora Retail POS workflows for product billing, barcode and SKU lookup, inventory, purchases, suppliers, customers, returns and business reporting.
-- Primary CTA: Get Started Free → /pos/signup.html?product=pos&plan=free
-- Secondary CTA: Talk to our team → /pos/demo.html
-- Authentication: Preserve the existing ZenVentora Accounts signup/sign-in and product handoff. Do not change URL parameters, product identifiers, returnTo values or session behavior.
+ZenVentora POS Retail mode supports product-led sales and the operational records around a small retail checkout.
 
-## H1
+## Daily retail workflow
+1. Find the product using catalogue search and supported SKU or barcode lookup.
+2. Add items and quantities to the bill.
+3. Review configured discounts and tax.
+4. Record payment and generate the invoice.
+5. Retain sale history and corresponding stock movements.
 
-Retail POS for the work behind every sale.
+## Product catalogue and categories
+Maintain product names, SKU/barcode references, selling and purchase prices, categories, opening quantities and stock thresholds.
 
-## Introduction
+## Billing, invoices and sales history
+Build a cart, review quantities and configured tax, record payment and retain an invoice-linked sales record.
 
-Retail businesses need more than a checkout screen. Explore the Retail business mode for product-based billing, inventory, purchases and day-to-day store operations.
+## Inventory and stock movement
+Maintain opening quantities and review stock changes associated with purchases, sales and supported adjustments. Free includes inventory basics; advanced retail inventory is a Standard module.
 
-## Page sections
+## Purchases and supplier records
+Record purchases, maintain supplier details and use supported purchase-return workflows.
 
-### Product billing and checkout
+## Customers, returns and reports
+Maintain customer records, process supported returns against the original sale and review basic reports. Cash shifts, advanced reports and GST/accounting exports are Standard modules in the current plan map.
 
-Build a sale using product search and supported SKU or barcode lookup. Review quantities, discounts and configured tax before recording payment and generating the invoice.
+## Plan availability
 
-### Product catalogue and stock
+### Free
+- Dashboard and billing
+- Products and categories
+- Inventory basics
+- Purchases and suppliers
+- Customers and returns
+- Basic reports and business profile
 
-Maintain product details, categories, selling and purchase prices, opening quantities, stock thresholds and traceable stock movements.
+### Standard
+- Advanced retail inventory
+- Cash shifts
+- GST and accounting exports
+- Advanced reports
+- Staff permissions and audit log
+- Additional customer engagement modules
 
-### Purchases and supplier records
-
-Record purchases and maintain supplier information. Use supported purchase-return and supplier-ledger workflows to keep records organised.
-
-### Customers, sales history and returns
-
-Maintain customer records, review transactions and process supported sales returns against the original sale.
-
-### Cash shifts, reports and exports
-
-Use the available cash-shift and reporting tools to review store activity. GST and accounting exports depend on the current configured capabilities.
+Module access depends on plan entitlement, role permissions and the current application build. Confirm scanner hardware compatibility and external payment integrations before relying on them.
 
 ## Frequently asked questions
 
-### Is Retail POS separate from Restaurant POS?
+### Is Retail POS suitable for a small shop?
+Retail mode is designed for small-business product sales, with billing, catalogue, inventory basics, purchases, customers, suppliers, returns and basic reports.
 
-Yes. The application uses a Retail business mode with its own module set.
+### Can I search products by SKU or barcode?
+The product specification includes SKU/barcode lookup. Confirm supported scanner hardware and device behaviour against the current build.
 
-### Does Retail POS support barcode workflows?
+### Does Free include advanced inventory?
+Free includes inventory basics. Advanced retail inventory is mapped to Standard.
 
-The product specification includes SKU/barcode lookup. Exact device and scanner compatibility should be confirmed against the current build.
+### Does Retail POS work offline?
+Offline billing is not a current marketing claim. Do not assume offline-first operation or automatic offline synchronisation.
 
-### Are all reports included in every plan?
+## Related POS pages
+- [POS overview](/pos/)
+- [Features](/pos/features.html)
+- [Pricing](/pos/pricing.html)
+- [How it works](/pos/howitworks.html)
+- [Use cases](/pos/usecases.html)
+- [Restaurant POS](/pos/restaurant.html)
 
-Feature availability follows the Free and Standard plan entitlements. Check the current pricing page for the verified comparison.
-
-## AEO answer summary
-
-Retail businesses need more than a checkout screen. Explore the Retail business mode for product-based billing, inventory, purchases and day-to-day store operations.
-
-## Internal links
-
-- Product overview: /pos/
-- Features: /pos/features.html
-- Pricing: /pos/pricing.html
-- Signup: /pos/signup.html?product=pos&plan=free
-- Demo / enquiry: /pos/demo.html
-
-## Structured data
-
-- WebPage
-- FAQPage
-- SoftwareApplication reference where appropriate; keep claims aligned with the current shipped product.
-
-## Image and screenshot requirements
-
-- Do not use generated or fabricated product UI.
-- Add only genuine screenshots captured from the corresponding running product build.
-- No screenshot is embedded in this first content pass because a verified capture from the live application was not available during this repository update.
-- For every future screenshot, record source screen, capture date, viewport, feature represented, and descriptive alt text.
-- Use genuine, licensed or original photography only. Do not present stock photography as a product screen.
-
-## Verification before publication
-
-- Confirm feature behavior against the current application.
-- Confirm Free and Standard entitlement for each claim.
-- Confirm all CTA destinations remain unchanged.
-- Test desktop and mobile navigation.
-- Validate canonical, metadata, JSON-LD and internal links.
-- Confirm screenshot assets are real and correspond to the feature.
+## Visual note
+Photos illustrate retail business environments only. They are not ZenVentora POS application screenshots. Genuine app captures must be taken from the current running build before being presented as product UI.
 
 
 <!-- HTML heading parity -->
-## Page structure
+# Retail POS that connects checkout with the work behind the counter.
 
-- pos practical guidance for your next step
-- explore pos with zenventora
+## From product lookup to a recorded sale.
+
+### Build the bill
+
+### Keep records aligned
+
+## Core modules for a small retail operation.
+
+## Keep customers, returns and reporting in view.
+
+### Sales returns
+
+### Reports and cash shifts
+
+## Start with core retail work. Add advanced controls when needed.
+
+### Everyday retail foundations
+
+### Additional store controls
+
+## Retail POS questions
+
+## Make every retail sale part of a better-organised operation.

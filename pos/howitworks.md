@@ -1,106 +1,78 @@
 ---
-title: "How POS Works | Retail and Restaurant Setup, Billing and Operations"
+title: "How POS Works | Retail and Restaurant Setup & Daily Operations | ZenVentora"
 source: "/pos/howitworks.html"
 canonical: "https://zenventora.in/pos/howitworks.html"
 robots: "index,follow,max-image-preview:large"
 last_reviewed: "2026-12-26"
 ---
 
-# How POS Works | Retail and Restaurant Setup, Billing and Operations
+# How POS Works | Retail and Restaurant Setup & Daily Operations | ZenVentora
 
-- Product: POS
-- Canonical: https://zenventora.in/pos/howitworks.html
-- Language: en-IN
-- Primary audience: Retail and restaurant operators
-- Primary intent: How POS Works
-- SEO title: How POS Works | Retail and Restaurant Setup, Billing and Operations
-- Meta description: Understand the ZenVentora POS setup flow, business-mode selection, products and menu setup, staff permissions, billing, inventory and operational reporting.
-- Primary CTA: Get Started Free → /pos/signup.html?product=pos&plan=free
-- Secondary CTA: Talk to our team → /pos/demo.html
-- Authentication: Preserve the existing ZenVentora Accounts signup/sign-in and product handoff. Do not change URL parameters, product identifiers, returnTo values or session behavior.
+ZenVentora POS is a mobile-first point-of-sale foundation with separate Retail and Restaurant business modes. Setup starts with business and localisation details, then exposes the modules relevant to the selected workflow, plan and staff permissions.
 
-## H1
+## POS setup and daily workflow
 
-Set up POS around your business workflow.
+### 1. Create your account and business
 
-## Introduction
+Start through the existing ZenVentora Accounts route. Configure the business profile and the supported country, currency, time zone, tax mode and invoice settings.
 
-ZenVentora POS uses one foundation with separate Retail and Restaurant modes. The enabled modules depend on the business mode, account plan and staff permissions.
+### 2. Choose Retail or Restaurant mode
 
-## Page sections
+Select Retail for product-led store operations or Restaurant for table, dine-in order and kitchen workflows. The selected mode controls which business-specific modules appear.
 
-### 1. Create your POS account
+### 3. Prepare products, customers and suppliers
 
-Start through the existing POS signup and ZenVentora Accounts flow. Keep the product identifier and return context intact.
+Set up the product catalogue or restaurant menu data, then add the customer and supplier records your daily operation needs.
 
-### 2. Configure the business
+### 4. Configure staff roles and permissions
 
-Set business details, country or region, currency, time zone, tax mode and invoice settings as supported by the current onboarding.
+Use the available owner and staff role model to control access to billing, products, inventory, purchases, customers, suppliers, reports and settings.
 
-### 3. Select the business mode
+### 5. Run daily sales and service
 
-Choose Retail for product-led store operations or Restaurant for table, order and kitchen workflows. The application presents the corresponding module set.
+Retail teams build product bills, record payment and issue invoices. Restaurant teams open tables, create dine-in orders, print KOTs and settle bills using the available restaurant modules.
 
-### 4. Prepare products, menu and team access
+### 6. Review stock, returns and business activity
 
-Set up products or restaurant menu data, relevant inventory records and owner/staff roles with module permissions.
+Maintain purchase and stock records, process supported returns and review the reports and operational records available to the account's plan and role.
 
-### 5. Run daily operations
+## Product boundaries
 
-Use billing, payments, invoices and the relevant Retail or Restaurant operations. Review reports and operational records.
+ZenVentora POS is a mobile-first POS foundation with separate Retail and Restaurant modes. Offline billing, multi-outlet enterprise management, customer QR table ordering and full tax filing are not included verified claims.
 
 ## Frequently asked questions
 
-### Can a business use both modes in one workspace?
+### Can I switch between Retail and Restaurant at any time?
 
-The current application is organised around a selected business mode. Confirm multi-mode or multi-outlet behavior in the deployed build before promising it.
+The application is organised around a selected business mode. Confirm the current workspace's mode-change rules in the deployed build before relying on switching behaviour.
 
-### Does setup automatically configure taxes?
+### Are all modules available to every user?
 
-Business tax settings are configured during setup, but actual tax treatment must be reviewed for the business jurisdiction.
+No. Module visibility depends on the selected business mode, plan entitlement and staff permissions.
 
-### Can staff have different permissions?
+### Does POS provide offline billing or full tax filing?
 
-The product specification includes roles and module permissions; exact role controls depend on the current release.
+Offline billing and full statutory tax filing are not part of the current verified product claims. Tax settings are configuration foundations, not a tax filing service.
 
-## AEO answer summary
-
-ZenVentora POS uses one foundation with separate Retail and Restaurant modes. The enabled modules depend on the business mode, account plan and staff permissions.
-
-## Internal links
-
-- Product overview: /pos/
-- Features: /pos/features.html
-- Pricing: /pos/pricing.html
-- Signup: /pos/signup.html?product=pos&plan=free
-- Demo / enquiry: /pos/demo.html
-
-## Structured data
-
-- WebPage
-- FAQPage
-- SoftwareApplication reference where appropriate; keep claims aligned with the current shipped product.
-
-## Image and screenshot requirements
-
-- Do not use generated or fabricated product UI.
-- Add only genuine screenshots captured from the corresponding running product build.
-- No screenshot is embedded in this first content pass because a verified capture from the live application was not available during this repository update.
-- For every future screenshot, record source screen, capture date, viewport, feature represented, and descriptive alt text.
-- Use genuine, licensed or original photography only. Do not present stock photography as a product screen.
-
-## Verification before publication
-
-- Confirm feature behavior against the current application.
-- Confirm Free and Standard entitlement for each claim.
-- Confirm all CTA destinations remain unchanged.
-- Test desktop and mobile navigation.
-- Validate canonical, metadata, JSON-LD and internal links.
-- Confirm screenshot assets are real and correspond to the feature.
+## Related pages
+- [POS overview](/pos/)
+- [Features](/pos/features.html)
+- [Pricing](/pos/pricing.html)
+- [Use cases](/pos/usecases.html)
+- [Resources](/pos/resources.html)
 
 
 <!-- HTML heading parity -->
-## Page structure
+# Set up your POS around the way your business serves customers.
 
-- pos practical guidance for your next step
-- explore pos with zenventora
+## The full workflow, from setup to the next action.
+
+## Know what the workflow includes.
+
+### What to expect
+
+### What not to assume
+
+## POS setup questions
+
+## Ready to take the next step?

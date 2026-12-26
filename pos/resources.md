@@ -1,102 +1,47 @@
 ---
-title: "POS Resources | Retail Billing and Restaurant Operations Guides"
+title: "POS Resources | Retail POS Setup, Inventory & Restaurant Operations Guides"
 source: "/pos/resources.html"
 canonical: "https://zenventora.in/pos/resources.html"
 robots: "noindex,follow"
 last_reviewed: "2026-12-26"
 ---
 
-# POS Resources | Retail Billing and Restaurant Operations Guides
+# POS Resources | Retail POS Setup, Inventory & Restaurant Operations Guides
 
-- Product: POS
-- Canonical: https://zenventora.in/pos/resources.html
-- Language: en-IN
-- Primary audience: Retail and restaurant operators
-- Primary intent: POS Resources
-- SEO title: POS Resources | Retail Billing and Restaurant Operations Guides
-- Meta description: Explore practical resources for retail POS setup, inventory, barcode workflows, restaurant tables, KOT, kitchen operations and point-of-sale management.
-- Primary CTA: Get Started Free → /pos/signup.html?product=pos&plan=free
-- Secondary CTA: Talk to our team → /pos/demo.html
-- Authentication: Preserve the existing ZenVentora Accounts signup/sign-in and product handoff. Do not change URL parameters, product identifiers, returnTo values or session behavior.
+Practical ZenVentora POS guides for preparing retail products, opening stock, purchases, restaurant tables, KOT workflows, staff roles and daily business records.
 
-## H1
+## Practical guides
 
-Guides for smoother retail and restaurant operations.
+### Guide 1 · Prepare a retail POS catalogue
 
-## Introduction
+Before setting up a retail workspace, collect product names, categories, SKUs or barcode references where used, selling and purchase prices, opening quantities and minimum stock thresholds. Check supplier details and confirm the tax settings with the business's accountant or authorised adviser.
 
-Use these guides to prepare your business data, choose the right POS mode and organise everyday operating procedures.
+**Practical steps:** Start with a small verified product import or catalogue batch. Review names, prices and quantities before using the data for live billing. Keep a documented process for correcting opening stock and recording later stock movements.
 
-## Page sections
+### Guide 2 · Define a restaurant table and KOT process
 
-### Retail POS setup checklist
+Map the dining room's table names or numbers and agree how staff open a table, add items, send a Kitchen Order Ticket, handle changes and settle the final bill. Make sure front-of-house and kitchen staff use the same order references and understand how to communicate corrections.
 
-Prepare product names, categories, SKUs or barcodes, prices, opening stock, suppliers, tax settings and invoice details.
+**Practical steps:** The current Free plan map includes restaurant tables, dine-in orders, KOT printing, table billing and table payments. Kitchen display, takeaway/delivery, token display, reservations, menu variants and add-ons, recipes and restaurant reports are Standard modules.
 
-### Inventory and stock movement basics
+### Guide 3 · Set staff permissions and daily checks
 
-Define how purchases, sales, returns and adjustments should update stock. Keep a traceable process for stock corrections.
+Give each staff member only the module access required for their role. Define who can bill, update products, adjust inventory, record purchases, review reports and change settings. Review access when responsibilities change and use the available audit and cash-shift modules where enabled by plan.
 
-### Restaurant table and order workflow
+**Practical steps:** At close of business, review recorded sales, payment status, returns and stock movements. Cash shifts, advanced reports and GST/accounting exports are Standard modules in the current plan map. POS is not a replacement for statutory tax filing or a full accounting service.
 
-Map table status, order entry, order changes, bill settlement and the handoff to kitchen preparation.
+## Continue learning
+- [Features](/pos/features.html)
+- [How it works](/pos/howitworks.html)
+- [Use cases](/pos/usecases.html)
+- [Pricing](/pos/pricing.html)
 
-### KOT and kitchen coordination
-
-Agree on ticket routing, preparation status and how front-of-house staff communicate changes to the kitchen.
-
-### Staff roles and permissions
-
-Give team members only the module access required for their duties. Review access when staff responsibilities change.
-
-## Frequently asked questions
-
-### What data should be prepared before POS setup?
-
-Prepare business details, products or menu items, prices, stock, suppliers, tax settings and staff roles.
-
-### Should a restaurant use the Retail mode?
-
-No. Restaurant operations should use the Restaurant business mode where tables, orders and kitchen workflows are relevant.
-
-## AEO answer summary
-
-Use these guides to prepare your business data, choose the right POS mode and organise everyday operating procedures.
-
-## Internal links
-
-- Product overview: /pos/
-- Features: /pos/features.html
-- Pricing: /pos/pricing.html
-- Signup: /pos/signup.html?product=pos&plan=free
-- Demo / enquiry: /pos/demo.html
-
-## Structured data
-
-- WebPage
-- FAQPage
-- SoftwareApplication reference where appropriate; keep claims aligned with the current shipped product.
-
-## Image and screenshot requirements
-
-- Do not use generated or fabricated product UI.
-- Add only genuine screenshots captured from the corresponding running product build.
-- No screenshot is embedded in this first content pass because a verified capture from the live application was not available during this repository update.
-- For every future screenshot, record source screen, capture date, viewport, feature represented, and descriptive alt text.
-- Use genuine, licensed or original photography only. Do not present stock photography as a product screen.
-
-## Verification before publication
-
-- Confirm feature behavior against the current application.
-- Confirm Free and Standard entitlement for each claim.
-- Confirm all CTA destinations remain unchanged.
-- Test desktop and mobile navigation.
-- Validate canonical, metadata, JSON-LD and internal links.
-- Confirm screenshot assets are real and correspond to the feature.
-
+## Indexing note
+This resource hub remains noindex until the guides are reviewed, supported by the current product build and published as complete editorial resources.
 
 <!-- HTML heading parity -->
-## Page structure
+# Prepare your retail or restaurant operation before the first live sale.
 
-- pos practical guidance for your next step
-- explore pos with zenventora
+## Start with the job you need to get done.
+
+## Continue with the relevant product page.

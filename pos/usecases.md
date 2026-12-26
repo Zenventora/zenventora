@@ -1,106 +1,112 @@
 ---
-title: "POS Use Cases | POS Software for Retail Shops and Restaurants"
+title: "POS Use Cases | Retail Shop & Restaurant POS Workflows | ZenVentora"
 source: "/pos/usecases.html"
 canonical: "https://zenventora.in/pos/usecases.html"
 robots: "index,follow,max-image-preview:large"
 last_reviewed: "2026-12-26"
 ---
 
-# POS Use Cases | POS Software for Retail Shops and Restaurants
+# POS Use Cases: Retail Shop and Restaurant Workflows
 
-- Product: POS
-- Canonical: https://zenventora.in/pos/usecases.html
-- Language: en-IN
-- Primary audience: Retail and restaurant operators
-- Primary intent: POS Use Cases
-- SEO title: POS Use Cases | POS Software for Retail Shops and Restaurants
-- Meta description: See how separate Retail and Restaurant POS workflows support shops, stores, cafés and restaurants with billing, inventory, orders and daily operations.
-- Primary CTA: Get Started Free → /pos/signup.html?product=pos&plan=free
-- Secondary CTA: Talk to our team → /pos/demo.html
-- Authentication: Preserve the existing ZenVentora Accounts signup/sign-in and product handoff. Do not change URL parameters, product identifiers, returnTo values or session behavior.
+ZenVentora POS is a mobile-first point-of-sale foundation for small businesses. It has separate Retail and Restaurant business modes, with shared sales and business records and different operational modules.
 
-## H1
+## Retail POS: product-led selling
 
-Choose the POS workflow that matches your business.
+For shops and stores that sell products by item, quantity or SKU.
 
-## Introduction
+1. Find or scan a product and add it to the bill.
+2. Review quantities, configured discounts and tax.
+3. Record payment and issue the invoice.
+4. Update stock and retain the sale history.
 
-Retail counters and restaurant service teams have different operational needs. ZenVentora POS separates these journeys while sharing a common product foundation.
+Retail workflows include product billing, catalogue and categories, basic inventory and stock movement, purchases, suppliers, customers, sales returns and basic reports. Cash shifts, GST/accounting exports and advanced inventory/reporting modules are Standard entitlements in the current plan map.
 
-## Page sections
+## Restaurant POS: table and order service
 
-### Retail shops and stores
+For restaurants and cafés managing dine-in service, table orders and kitchen preparation.
 
-Use product-based billing, catalogue management, stock records, purchases, suppliers, customer history and returns.
+1. Open a table and start a dine-in order.
+2. Add menu items and supported variants or add-ons.
+3. Send order details through the KOT workflow.
+4. Review the bill and record the supported payment.
 
-### Convenience and specialty retail
+The current Free plan map includes restaurant tables, dine-in orders, KOT printing, table billing and table payments. Kitchen display, takeaway/delivery, token display, reservations, menu variants/add-ons, recipes/raw materials and restaurant reports are Standard modules.
 
-Organise product categories and stock, process customer sales and review the operational records available in your plan.
+## Common business scenarios
 
-### Restaurants and cafés
+### Neighbourhood and specialty stores
+Maintain a product catalogue, record sales, manage customers and suppliers, track basic stock and handle supported returns.
 
-Use table operations, dine-in orders, KOT and kitchen workflows to coordinate front-of-house and preparation teams.
+### Stock-focused retail teams
+Check Standard entitlements for additional inventory operations, cash shifts, advanced reports and GST/accounting exports.
 
-### Takeaway-focused food businesses
+### Small dine-in restaurants
+Use restaurant tables, dine-in orders, KOT printing, table billing and table payments with shared business records.
 
-Review the supported takeaway and delivery order workflow alongside menu, billing and payment operations.
+### Restaurants with more service steps
+Where enabled, add kitchen display, takeaway/delivery, token display, reservations, menu variants and add-ons, recipes/raw materials and restaurant reports.
 
-### Growing small businesses
+## Shared operations
+- Products and customer records.
+- Purchases and supplier records.
+- Inventory movement and supported returns.
+- Basic reports, business profile, currency and tax settings.
 
-Use the shared business setup, roles, records and reports to bring daily sales operations into one organised workspace.
+## Current product boundaries
+Do not assume multi-outlet enterprise management, offline billing, customer QR table ordering, full statutory tax filing, live tax-provider integrations or unverified payment gateways.
+
+Module access depends on business mode, role permissions, current application availability and Free/Standard entitlements.
 
 ## Frequently asked questions
 
-### Which POS mode should I choose?
+### What is the difference between Retail POS and Restaurant POS?
+Retail focuses on product billing, catalogue, stock, purchases and supplier/customer records. Restaurant adds tables, dine-in orders and KOT, with further restaurant modules depending on plan and availability.
 
-Choose Retail for product-led store sales and Restaurant for table, order and kitchen operations.
+### Which restaurant features are available in Free?
+The current plan mapping includes restaurant tables, dine-in orders, KOT printing, table billing and table payments in Free. Kitchen display, takeaway/delivery, token display, reservations, menu variants/add-ons, recipes and restaurant reports are Standard modules.
 
-### Are features identical across modes?
+### Does Retail POS include advanced inventory in Free?
+Free includes inventory basics. Advanced retail inventory and related advanced tools are mapped to Standard.
 
-No. Common foundations are shared, but business-specific modules differ.
+### Does ZenVentora POS support mobile devices?
+The product is designed as a mobile-first React web/PWA foundation. Actual device and browser compatibility must be confirmed against the current release.
 
-### Are all capabilities included in Free?
+## Related POS pages
+- [POS overview](/pos/)
+- [Features](/pos/features.html)
+- [Retail POS](/pos/retail.html)
+- [Restaurant POS](/pos/restaurant.html)
+- [Pricing](/pos/pricing.html)
+- [How it works](/pos/howitworks.html)
+- [Demo](/pos/demo.html)
 
-No. Some advanced capabilities are Standard-only. Review the current plan comparison.
-
-## AEO answer summary
-
-Retail counters and restaurant service teams have different operational needs. ZenVentora POS separates these journeys while sharing a common product foundation.
-
-## Internal links
-
-- Product overview: /pos/
-- Features: /pos/features.html
-- Pricing: /pos/pricing.html
-- Signup: /pos/signup.html?product=pos&plan=free
-- Demo / enquiry: /pos/demo.html
-
-## Structured data
-
-- WebPage
-- FAQPage
-- SoftwareApplication reference where appropriate; keep claims aligned with the current shipped product.
-
-## Image and screenshot requirements
-
-- Do not use generated or fabricated product UI.
-- Add only genuine screenshots captured from the corresponding running product build.
-- No screenshot is embedded in this first content pass because a verified capture from the live application was not available during this repository update.
-- For every future screenshot, record source screen, capture date, viewport, feature represented, and descriptive alt text.
-- Use genuine, licensed or original photography only. Do not present stock photography as a product screen.
-
-## Verification before publication
-
-- Confirm feature behavior against the current application.
-- Confirm Free and Standard entitlement for each claim.
-- Confirm all CTA destinations remain unchanged.
-- Test desktop and mobile navigation.
-- Validate canonical, metadata, JSON-LD and internal links.
-- Confirm screenshot assets are real and correspond to the feature.
+## Visual note
+Photos on this page illustrate business environments only. They are not ZenVentora POS screenshots. Real application screenshots must be captured from the current running build before being presented as product UI.
 
 
 <!-- HTML heading parity -->
-## Page structure
+# Choose a POS workflow that matches the way your business runs.
 
-- pos practical guidance for your next step
-- explore pos with zenventora
+## Two distinct operating patterns on one POS foundation.
+
+## See how the workflows map to real daily operations.
+
+## Keep the records around each sale connected.
+
+### Products and customers
+
+### Purchases and suppliers
+
+### Inventory and returns
+
+### Reports and settings
+
+## Designed for focused small-business operations.
+
+### Current product direction
+
+### Do not assume these capabilities
+
+## Choosing the right POS workflow
+
+## Start with the workflow your team uses every day.

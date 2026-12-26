@@ -1,106 +1,84 @@
 ---
-title: "How eMenu Works | Create and Publish a Restaurant QR Menu"
+title: "How to Create a Restaurant QR Menu | eMenu Setup Guide | ZenVentora"
 source: "/emenu/howitworks.html"
 canonical: "https://zenventora.in/emenu/howitworks.html"
 robots: "index,follow,max-image-preview:large"
 last_reviewed: "2026-12-26"
 ---
 
-# How eMenu Works | Create and Publish a Restaurant QR Menu
+# How to Create a Restaurant QR Menu | eMenu Setup Guide | ZenVentora
 
-- Product: eMenu
-- Canonical: https://zenventora.in/emenu/howitworks.html
-- Language: en-IN
-- Primary audience: Restaurants, cafés, hotels and food businesses
-- Primary intent: How eMenu Works
-- SEO title: How eMenu Works | Create and Publish a Restaurant QR Menu
-- Meta description: See how to create a digital restaurant menu, add categories and items, manage availability, preview the customer menu and publish it with a permanent QR code.
-- Primary CTA: Get Started Free → /emenu/signup.html?product=emenu&plan=free
-- Secondary CTA: Talk to our team → /emenu/request-demo.html
-- Authentication: Preserve the existing ZenVentora Accounts signup/sign-in and product handoff. Do not change URL parameters, product identifiers, returnTo values or session behavior.
+ZenVentora eMenu gives restaurants, cafés and food businesses a practical way to publish a mobile-friendly menu. Follow the item-based editor workflow, or choose the separate file-upload path when your menu is already designed.
 
-## H1
+## eMenu setup workflow
 
-From menu setup to a QR code your guests can use.
+### 1. Prepare your business profile
 
-## Introduction
+Add your business name and the contact and location details supported by your profile. These details help customers recognise whose menu they are viewing.
 
-Set up your digital menu in a practical sequence. Add menu details, check the customer view and publish the QR menu using the existing eMenu workflow.
+### 2. Build the menu structure
 
-## Page sections
+Create categories, then add menu items with names, descriptions, prices and images. Use supported item types and badges to make choices easier to scan.
 
-### 1. Create your eMenu account
+### 3. Set what is available today
 
-Start through the existing ZenVentora Accounts signup route. Complete the product onboarding using the current eMenu account handoff.
+Use item and day availability controls in the structured editor. Today's Menu can reflect what the kitchen is currently serving; review the customer view after making changes.
 
-### 2. Set up your business menu
+### 4. Choose a customer presentation
 
-Add business details, menu categories, item names, descriptions, prices and available item images. Keep category and item information clear for customers.
+Select an available template and preview the public menu on a phone-sized layout. The current product offers predefined templates rather than unrestricted font and colour controls.
 
-### 3. Manage daily availability
+### 5. Publish the permanent QR destination
 
-Use the available item availability and Today’s Menu controls to reflect what your kitchen is serving. Update the menu when items change.
+Generate and share the QR code that opens the public menu. Customers use their phone camera or QR reader and open the menu in their browser; no customer app installation is required.
 
-### 4. Preview the customer experience
+## Product boundaries
 
-Review the mobile customer-facing menu, category navigation, item information and selected visual template before sharing.
-
-### 5. Publish and share the QR code
-
-Use the permanent QR code to direct guests to the public menu. Customers scan the code with their phone; they do not need to install a menu app.
+The verified eMenu scope is digital menu publishing, menu maintenance and QR sharing. Online ordering, payment processing, POS billing and inventory management are not included.
 
 ## Frequently asked questions
 
-### Do customers need an app?
+### Can I use an existing menu file instead?
 
-The public menu is opened through the customer's browser using the QR destination.
+Yes. The separate upload workflow accepts PNG, JPG and WebP images, up to 20 images per menu and 15MB per image. This workflow is distinct from the item-based editor.
 
-### Can I change menu items later?
+### Do I need a new QR code every time a price changes?
 
-Yes. Menu editing and publishing allowances depend on the selected Free or Standard plan.
+The product is designed around a permanent QR destination, so routine menu updates can be made behind the same QR code.
 
-### Does the QR code change when the menu is updated?
+### Can I accept orders and payments from the menu?
 
-The product is designed around a permanent QR destination; keep the same code while updating the menu within the product's supported workflow.
+Online ordering, checkout, payment processing and POS billing are not part of the current verified eMenu scope.
 
-## AEO answer summary
-
-Set up your digital menu in a practical sequence. Add menu details, check the customer view and publish the QR menu using the existing eMenu workflow.
-
-## Internal links
-
-- Product overview: /emenu/
-- Features: /emenu/features.html
-- Pricing: /emenu/pricing.html
-- Signup: /emenu/signup.html?product=emenu&plan=free
-- Demo / enquiry: /emenu/request-demo.html
-
-## Structured data
-
-- WebPage
-- FAQPage
-- SoftwareApplication reference where appropriate; keep claims aligned with the current shipped product.
-
-## Image and screenshot requirements
-
-- Do not use generated or fabricated product UI.
-- Add only genuine screenshots captured from the corresponding running product build.
-- No screenshot is embedded in this first content pass because a verified capture from the live application was not available during this repository update.
-- For every future screenshot, record source screen, capture date, viewport, feature represented, and descriptive alt text.
-- Use genuine, licensed or original photography only. Do not present stock photography as a product screen.
-
-## Verification before publication
-
-- Confirm feature behavior against the current application.
-- Confirm Free and Standard entitlement for each claim.
-- Confirm all CTA destinations remain unchanged.
-- Test desktop and mobile navigation.
-- Validate canonical, metadata, JSON-LD and internal links.
-- Confirm screenshot assets are real and correspond to the feature.
+## Related pages
+- [eMenu overview](/emenu/)
+- [Features](/emenu/features.html)
+- [Pricing](/emenu/pricing.html)
+- [Use cases](/emenu/usecases.html)
+- [Resources](/emenu/resources.html)
 
 
 <!-- HTML heading parity -->
-## Page structure
+# From your menu details to a QR code guests can scan.
 
-- emenu practical guidance for your next step
-- explore emenu with zenventora
+## The full workflow, from setup to the next action.
+
+## Know what the workflow includes.
+
+### What to expect
+
+### What not to assume
+
+## eMenu setup questions
+
+## Ready to take the next step?
+
+### Products
+
+### Services
+
+### Solutions
+
+### Company
+
+### Follow ZenVentora

@@ -161,3 +161,14 @@ Source page: [https://zenventora.in/emenu/features.html](https://zenventora.in/e
 - Company
 - Contact
 - Follow ZenVentora
+
+
+## Visual workflow map
+
+Business profile → Menu editor → Availability controls → Customer preview → Permanent QR publishing.
+
+This is a conceptual workflow illustration, not a screenshot of the live eMenu application. The current eMenu capability boundary excludes online ordering, checkout, payment processing, POS billing and inventory management.
+
+
+<!-- HTML heading parity -->
+## See how the eMenu parts fit together

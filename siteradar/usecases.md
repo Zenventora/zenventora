@@ -1,106 +1,96 @@
 ---
-title: "SiteRadar Use Cases | Website Audits for Agencies, Developers and Businesses"
+title: "SiteRadar Use Cases | Technical SEO Audits for Agencies, Developers & Website Teams"
 source: "/siteradar/usecases.html"
 canonical: "https://zenventora.in/siteradar/usecases.html"
 robots: "index,follow,max-image-preview:large"
 last_reviewed: "2026-12-26"
 ---
 
-# SiteRadar Use Cases | Website Audits for Agencies, Developers and Businesses
+# SiteRadar Use Cases: Technical SEO Audits by Role
 
-- Product: SiteRadar
-- Canonical: https://zenventora.in/siteradar/usecases.html
-- Language: en-IN
-- Primary audience: Website owners, agencies, developers and SEO teams
-- Primary intent: SiteRadar Use Cases
-- SEO title: SiteRadar Use Cases | Website Audits for Agencies, Developers and Businesses
-- Meta description: Explore how agencies, web developers, SEO professionals and business owners can use SiteRadar for on-demand website crawls and technical SEO issue review.
-- Primary CTA: Get Started Free → /siteradar/signup.html?product=siteradar&plan=free
-- Secondary CTA: Talk to our team → /siteradar/demo.html
-- Authentication: Preserve the existing ZenVentora Accounts signup/sign-in and product handoff. Do not change URL parameters, product identifiers, returnTo values or session behavior.
+SiteRadar helps website teams inspect public pages, review technical SEO signals and organise findings. It is an on-demand audit workspace, not an automatic remediation platform.
 
-## H1
+## Digital agencies
+Run an on-demand review when onboarding a client or after a content release. Keep each website's findings organised in its workspace, review severity and prepare a page-specific fix list.
 
-Website audit workflows for the teams responsible for quality.
+## SEO specialists
+Review technical signals available from fetched HTML: titles, descriptions, headings, canonicals, indexability directives, viewport metadata and image alternative text. Inspect affected URLs and track findings as Open, Resolved or Ignored.
 
-## Introduction
+## Web developers
+After navigation, metadata or content changes, check HTTP status, redirects, crawl responses and page-level SEO signals. Re-audit manually after making fixes.
 
-SiteRadar helps teams inspect public website pages, review technical SEO signals and organise findings. It is an on-demand audit workspace, not an automatic remediation platform.
+## Business owners
+Get a structured view of discovered public pages and reported findings before discussing maintenance with a developer or agency. Share affected URLs and issue details.
 
-## Page sections
+## Website maintenance teams
+Keep audit history, page counts, issue counts and issue status together in a workspace. Repeat an audit manually after maintenance work.
 
-### Digital agencies
+## Repeatable audit workflow
+1. Add a public website you own or are authorised to audit.
+2. Run an on-demand crawl using robots.txt, sitemap.xml and same-origin internal links within plan limits.
+3. Inspect page evidence including HTTP status, metadata, headings, canonical, internal links and image-alt signals.
+4. Mark issues Open, Resolved or Ignored, make fixes in the website platform and run another manual audit.
 
-Run an on-demand review of client websites, organise findings by severity and use page-level evidence to prepare a focused improvement list.
+## Current audit scope
+SiteRadar checks publicly accessible static HTML, HTTP responses, title and description metadata, H1 structure, canonical and noindex signals, viewport, social metadata, JSON-LD syntax and image alt presence.
 
-### Web developers
-
-Check page metadata, headings, canonical signals, crawl responses and internal links after content or structural changes.
-
-### SEO professionals
-
-Review technical SEO basics such as titles, descriptions, H1 structure, indexability signals, canonical presence and missing image alt attributes.
-
-### Business owners
-
-Get a structured view of crawl findings and understand which pages may need attention from a website maintainer.
-
-### Website maintenance teams
-
-Keep audit history and issue status organised across the websites in the workspace.
+## Not included in the current release
+JavaScript-rendered browser crawling, Lighthouse/CrUX/Core Web Vitals, full WCAG accessibility scanning, security vulnerability scanning, scheduled audits, notifications, CI gates, exports and automatic fixes. SiteRadar does not guarantee search rankings.
 
 ## Frequently asked questions
 
-### Is SiteRadar a full SEO platform?
-
-The current release focuses on on-demand crawling and a defined set of technical SEO checks. It does not replace a full SEO suite.
+### Can an agency review multiple client websites?
+Yes. SiteRadar provides website workspaces. Workspace and audit limits depend on the selected plan.
 
 ### Can it audit private websites behind login?
+Do not assume authenticated crawling. The current crawler is intended for publicly accessible pages.
 
-The current public crawler is designed for publicly accessible pages; do not assume authenticated crawling.
+### Does SiteRadar render JavaScript?
+No. It inspects static HTML responses and does not run a browser rendering engine.
 
-### Can teams automate release approval with SiteRadar?
+### Can it fix issues automatically?
+No. It identifies findings and organises issue status; the owner or development team makes the changes.
 
-Automated release gates and CI integrations are not part of the current release.
+### Is the audit score a Google ranking or Lighthouse score?
+No. The score is derived from SiteRadar audit findings. It is not a Google ranking, Lighthouse score or Core Web Vitals result.
 
-## AEO answer summary
+## Related SiteRadar pages
+- [SiteRadar overview](/siteradar/)
+- [Features](/siteradar/features.html)
+- [How it works](/siteradar/howitworks.html)
+- [Pricing](/siteradar/pricing.html)
+- [Resources](/siteradar/resources.html)
+- [Demo](/siteradar/demo.html)
 
-SiteRadar helps teams inspect public website pages, review technical SEO signals and organise findings. It is an on-demand audit workspace, not an automatic remediation platform.
-
-## Internal links
-
-- Product overview: /siteradar/
-- Features: /siteradar/features.html
-- Pricing: /siteradar/pricing.html
-- Signup: /siteradar/signup.html?product=siteradar&plan=free
-- Demo / enquiry: /siteradar/demo.html
-
-## Structured data
-
-- WebPage
-- FAQPage
-- SoftwareApplication reference where appropriate; keep claims aligned with the current shipped product.
-
-## Image and screenshot requirements
-
-- Do not use generated or fabricated product UI.
-- Add only genuine screenshots captured from the corresponding running product build.
-- No screenshot is embedded in this first content pass because a verified capture from the live application was not available during this repository update.
-- For every future screenshot, record source screen, capture date, viewport, feature represented, and descriptive alt text.
-- Use genuine, licensed or original photography only. Do not present stock photography as a product screen.
-
-## Verification before publication
-
-- Confirm feature behavior against the current application.
-- Confirm Free and Standard entitlement for each claim.
-- Confirm all CTA destinations remain unchanged.
-- Test desktop and mobile navigation.
-- Validate canonical, metadata, JSON-LD and internal links.
-- Confirm screenshot assets are real and correspond to the feature.
+## Visual note
+Photos illustrate website-work contexts only and are not SiteRadar application screenshots. Capture real workspace, audit summary, page evidence and issue-triage screens from the running application before using them as product UI.
 
 
 <!-- HTML heading parity -->
-## Page structure
+# Turn website audit findings into a clear team to-do list.
 
-- siteradar practical guidance for your next step
-- explore siteradar with zenventora
+## One audit workflow for different website responsibilities.
+
+## From a website URL to a reviewed fix.
+
+### Triage and re-audit
+
+## What SiteRadar checks—and what it is not designed to do.
+
+### Included in the current audit scope
+
+## SiteRadar use case questions
+
+## Give your next website review a clear starting point.
+
+### Products
+
+### Services
+
+### Solutions
+
+### Company
+
+### Contact
+
+### Follow ZenVentora

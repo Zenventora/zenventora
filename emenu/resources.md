@@ -1,102 +1,57 @@
 ---
-title: "eMenu Resources | QR Menu Setup and Digital Menu Guides"
+title: "eMenu Resources | Restaurant QR Menu Setup, Content & Availability Guides"
 source: "/emenu/resources.html"
 canonical: "https://zenventora.in/emenu/resources.html"
 robots: "noindex,follow"
 last_reviewed: "2026-12-26"
 ---
 
-# eMenu Resources | QR Menu Setup and Digital Menu Guides
+# eMenu Resources | Restaurant QR Menu Setup, Content & Availability Guides
 
-- Product: eMenu
-- Canonical: https://zenventora.in/emenu/resources.html
-- Language: en-IN
-- Primary audience: Restaurants, cafés, hotels and food businesses
-- Primary intent: eMenu Resources
-- SEO title: eMenu Resources | QR Menu Setup and Digital Menu Guides
-- Meta description: Read practical guides for setting up a restaurant QR menu, organising menu categories, writing item descriptions, managing availability and sharing a digital menu.
-- Primary CTA: Get Started Free → /emenu/signup.html?product=emenu&plan=free
-- Secondary CTA: Talk to our team → /emenu/request-demo.html
-- Authentication: Preserve the existing ZenVentora Accounts signup/sign-in and product handoff. Do not change URL parameters, product identifiers, returnTo values or session behavior.
+Practical eMenu guides for planning a restaurant QR menu, organising categories, writing clear item descriptions, managing availability and preparing menu images.
 
-## H1
+## Practical guides
 
-Practical guides for a clearer digital menu.
+### Guide 1 · Prepare a restaurant QR menu
 
-## Introduction
+Start with a verified source of menu information. Collect the business name and contact details, current menu categories, item names, prices, descriptions and original images. Confirm the operating days and which items are served only at certain times.
 
-Use these resources to plan menu content, prepare item information and make the customer-facing QR menu easier to browse.
+**Practical steps:** Checklist: confirm every price; group the menu in the order customers expect; check spelling and dietary notes with the kitchen; choose the item-based editor or the separate menu-file upload path; preview the menu on a phone before publishing.
 
-## Page sections
+### Guide 2 · Organise categories and item descriptions
 
-### Restaurant QR menu setup checklist
+Use category names customers understand quickly, such as Starters, Main Course, Drinks and Desserts. Keep categories distinct, avoid duplicate labels and put high-intent sections near the top. Write item descriptions that identify the dish and its key ingredients without making unverified dietary or health claims.
 
-Prepare business details, menu categories, item names, descriptions, prices and suitable product images before publishing.
+**Practical steps:** For each item, verify the name, price, description, image and supported item type or badge. Use consistent naming and avoid unexplained abbreviations. Keep descriptions concise enough to scan on a phone.
 
-### How to organise menu categories
+### Guide 3 · Keep menu availability and images accurate
 
-Group items using labels customers understand. Avoid duplicate categories and keep the browsing order consistent with the way guests choose.
+Review the public menu whenever a dish is sold out, a price changes or a seasonal item is introduced. In the item-based editor, use the available item and day availability controls and Today's Menu behaviour. If using uploaded menu images, replace or add the correct files; do not assume item-level controls apply to upload mode.
 
-### Writing useful menu descriptions
+**Practical steps:** Use original, well-lit photos that represent the actual dish. Keep a consistent crop and avoid using stock photos as if they depict the food you serve. For upload mode, use PNG, JPG or WebP; the documented limits are up to 20 images per menu and 15MB per image.
 
-Use clear dish names, concise descriptions and accurate prices. Include dietary or ingredient notes only when they are confirmed by the business.
+## Continue learning
+- [Features](/emenu/features.html)
+- [How it works](/emenu/howitworks.html)
+- [Use cases](/emenu/usecases.html)
+- [Pricing](/emenu/pricing.html)
 
-### Managing item availability
-
-Review availability when stock, kitchen hours or daily specials change. Keep the public menu aligned with what customers can actually order.
-
-### Preparing menu images
-
-Use original, well-lit food photographs with consistent cropping. Ensure every image represents the correct item.
-
-## Frequently asked questions
-
-### What should I prepare before creating a QR menu?
-
-Prepare your business details, category structure, menu item names, prices, descriptions and original images.
-
-### How often should a digital menu be reviewed?
-
-Review it whenever prices, availability, menu items or operating details change.
-
-## AEO answer summary
-
-Use these resources to plan menu content, prepare item information and make the customer-facing QR menu easier to browse.
-
-## Internal links
-
-- Product overview: /emenu/
-- Features: /emenu/features.html
-- Pricing: /emenu/pricing.html
-- Signup: /emenu/signup.html?product=emenu&plan=free
-- Demo / enquiry: /emenu/request-demo.html
-
-## Structured data
-
-- WebPage
-- FAQPage
-- SoftwareApplication reference where appropriate; keep claims aligned with the current shipped product.
-
-## Image and screenshot requirements
-
-- Do not use generated or fabricated product UI.
-- Add only genuine screenshots captured from the corresponding running product build.
-- No screenshot is embedded in this first content pass because a verified capture from the live application was not available during this repository update.
-- For every future screenshot, record source screen, capture date, viewport, feature represented, and descriptive alt text.
-- Use genuine, licensed or original photography only. Do not present stock photography as a product screen.
-
-## Verification before publication
-
-- Confirm feature behavior against the current application.
-- Confirm Free and Standard entitlement for each claim.
-- Confirm all CTA destinations remain unchanged.
-- Test desktop and mobile navigation.
-- Validate canonical, metadata, JSON-LD and internal links.
-- Confirm screenshot assets are real and correspond to the feature.
-
+## Indexing note
+This resource hub remains noindex until the guides are reviewed, supported by the current product build and published as complete editorial resources.
 
 <!-- HTML heading parity -->
-## Page structure
+# Make your QR menu easier to prepare, browse and maintain.
 
-- emenu practical guidance for your next step
-- explore emenu with zenventora
+## Start with the job you need to get done.
+
+## Continue with the relevant product page.
+
+### Products
+
+### Services
+
+### Solutions
+
+### Company
+
+### Follow ZenVentora
