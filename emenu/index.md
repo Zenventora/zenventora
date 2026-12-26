@@ -261,3 +261,9 @@ Source page: [https://zenventora.in/emenu/](https://zenventora.in/emenu/)
 - Company
 - Contact
 - Follow ZenVentora
+
+
+<!-- HTML heading parity -->
+## Page structure
+
+- cloudskape resort
