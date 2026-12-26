@@ -76,3 +76,31 @@ Offline billing is not a current marketing claim. Do not assume offline-first op
 
 ## Visual note
 Photos illustrate retail business environments only. They are not ZenVentora POS application screenshots. Genuine app captures must be taken from the current running build before being presented as product UI.
+
+
+<!-- HTML heading parity -->
+# Retail POS that connects checkout with the work behind the counter.
+
+## From product lookup to a recorded sale.
+
+### Build the bill
+
+### Keep records aligned
+
+## Core modules for a small retail operation.
+
+## Keep customers, returns and reporting in view.
+
+### Sales returns
+
+### Reports and cash shifts
+
+## Start with core retail work. Add advanced controls when needed.
+
+### Everyday retail foundations
+
+### Additional store controls
+
+## Retail POS questions
+
+## Make every retail sale part of a better-organised operation.
