@@ -38,3 +38,10 @@ Give each staff member only the module access required for their role. Define wh
 
 ## Indexing note
 This resource hub remains noindex until the guides are reviewed, supported by the current product build and published as complete editorial resources.
+
+<!-- HTML heading parity -->
+# Prepare your retail or restaurant operation before the first live sale.
+
+## Start with the job you need to get done.
+
+## Continue with the relevant product page.
