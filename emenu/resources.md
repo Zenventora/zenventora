@@ -38,3 +38,20 @@ Review the public menu whenever a dish is sold out, a price changes or a seasona
 
 ## Indexing note
 This resource hub remains noindex until the guides are reviewed, supported by the current product build and published as complete editorial resources.
+
+<!-- HTML heading parity -->
+# Make your QR menu easier to prepare, browse and maintain.
+
+## Start with the job you need to get done.
+
+## Continue with the relevant product page.
+
+### Products
+
+### Services
+
+### Solutions
+
+### Company
+
+### Follow ZenVentora
