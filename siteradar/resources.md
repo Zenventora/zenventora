@@ -1,3 +1,11 @@
+---
+title: "SiteRadar Resources | Website Audit and Technical SEO Guides"
+source: "/siteradar/resources.html"
+canonical: "https://zenventora.in/siteradar/resources.html"
+robots: "noindex,follow"
+last_reviewed: "2026-12-26"
+---
+
 # SiteRadar Resources | Website Audit and Technical SEO Guides
 
 - Product: SiteRadar
@@ -55,3 +63,9 @@ Do not change existing signup, signin, Access Now, demo URLs, product identifier
 
 ## Publish checks
 Verify current product claims, mobile layout, all internal links, JSON-LD, canonical metadata and real screenshot provenance before production publication.
+
+
+<!-- HTML heading parity -->
+## Page structure
+
+- frequently asked questions
