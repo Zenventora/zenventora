@@ -64,3 +64,33 @@ No. The score is derived from SiteRadar audit findings. It is not a Google ranki
 
 ## Visual note
 Photos illustrate website-work contexts only and are not SiteRadar application screenshots. Capture real workspace, audit summary, page evidence and issue-triage screens from the running application before using them as product UI.
+
+
+<!-- HTML heading parity -->
+# Turn website audit findings into a clear team to-do list.
+
+## One audit workflow for different website responsibilities.
+
+## From a website URL to a reviewed fix.
+
+### Triage and re-audit
+
+## What SiteRadar checks—and what it is not designed to do.
+
+### Included in the current audit scope
+
+## SiteRadar use case questions
+
+## Give your next website review a clear starting point.
+
+### Products
+
+### Services
+
+### Solutions
+
+### Company
+
+### Contact
+
+### Follow ZenVentora
