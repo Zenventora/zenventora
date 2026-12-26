@@ -205,3 +205,13 @@ Before a page is considered complete:
 9. Record what was tested, what remains unverified and the commit.
 
 Do not bypass this process for "small" page edits. The guidelines change only through an explicit documented revision, not ad hoc per-page styling.
+
+
+## 2.5 Card heading hierarchy (mandatory)
+- Section headings use the shared section scale; card headings must never inherit the global H2 scale.
+- Use H3 for card titles in source markup. Do not use H2 simply to make a card title visually prominent.
+- Standard card title: 18–20px, weight 700, line-height 1.25–1.3, restrained negative letter spacing. Mobile: 18px.
+- Standard card body: 14–15px, weight 400, line-height 1.65–1.7.
+- Apply the same tokens to feature cards, use-case cards, FAQ cards, pricing sub-cards and resource cards.
+- Audit nested headings on every page. A heading inside a card must be visually subordinate to the section heading above it.
+- CSS guardrails should protect legacy H2-in-card markup, but new content must use semantically correct heading levels.
