@@ -1,8 +1,30 @@
 (() => {
   const mountFooter = () => {
     const existing = document.querySelector("footer.site-footer, footer.product-footer");
-    // Preserve product-aware footer markup authored on eMenu, POS and SiteRadar pages.
-    if (existing && existing.querySelector(".zv-product-footer-nav")) return;
+    // Product pages share one fixed footer flow: Product + Company, then Products + Solutions + Services, then Contact + Follow.
+    if (existing && existing.querySelector(".zv-product-footer-nav")) {
+      const main = existing.querySelector(".zv-footer-main");
+      const productNav = main.querySelector(".zv-product-footer-nav");
+      const groups = [...main.querySelectorAll(".zv-footer-group")];
+      const blocks = [...main.querySelectorAll(".zv-footer-block")];
+      const company = blocks.find((el) => el.querySelector("h3")?.textContent.trim().toLowerCase() === "company");
+      const products = blocks.find((el) => el.querySelector("h3")?.textContent.trim().toLowerCase() === "products");
+      const solutions = blocks.find((el) => el.querySelector("h3")?.textContent.trim().toLowerCase() === "solutions");
+      const services = blocks.find((el) => el.querySelector("h3")?.textContent.trim().toLowerCase() === "services");
+      const contact = blocks.find((el) => el.classList.contains("zv-footer-contact"));
+      const follow = blocks.find((el) => el.querySelector("h3")?.textContent.trim().toLowerCase() === "follow zenventora");
+      if (productNav && company && products && solutions && services && contact && follow && groups.length >= 2) {
+        const productCompany = groups[0];
+        const productDirectory = groups[1];
+        productCompany.replaceChildren(productNav, company);
+        productDirectory.replaceChildren(products, solutions, services);
+        const right = main.querySelector(".zv-footer-right");
+        if (right) right.replaceChildren(contact, follow);
+        productCompany.classList.add("zv-product-footer-primary");
+        productDirectory.classList.add("zv-product-footer-directory");
+        return;
+      }
+    }
     const footer = document.createElement("footer");
     footer.className = "site-footer zv-site-footer";
     footer.setAttribute("aria-label", "ZenVentora website footer");
