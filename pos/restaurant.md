@@ -1,110 +1,78 @@
 ---
-title: "Restaurant POS Software | Tables, Orders, KOT and Kitchen Workflow"
+title: "Restaurant POS Software | Tables, Orders, KOT & Kitchen | ZenVentora"
 source: "/pos/restaurant.html"
 canonical: "https://zenventora.in/pos/restaurant.html"
 robots: "index,follow,max-image-preview:large"
 last_reviewed: "2026-12-26"
 ---
 
-# Restaurant POS Software | Tables, Orders, KOT and Kitchen Workflow
+# Restaurant POS Software for Table Service and Kitchen Operations
 
-- Product: POS
-- Canonical: https://zenventora.in/pos/restaurant.html
-- Language: en-IN
-- Primary audience: Restaurant owners and service teams
-- Primary intent: Restaurant POS Software
-- SEO title: Restaurant POS Software | Tables, Orders, KOT and Kitchen Workflow
-- Meta description: Explore ZenVentora Restaurant POS workflows for table management, dine-in orders, billing, KOT, kitchen operations, menus, reservations and restaurant reporting.
-- Primary CTA: Get Started Free → /pos/signup.html?product=pos&plan=free
-- Secondary CTA: Talk to our team → /pos/demo.html
-- Authentication: Preserve the existing ZenVentora Accounts signup/sign-in and product handoff. Do not change URL parameters, product identifiers, returnTo values or session behavior.
+ZenVentora POS Restaurant mode supports table-based dine-in operations and the order workflow between front of house and kitchen teams.
 
-## H1
+## Restaurant service flow
+1. Open a table and start a dine-in order.
+2. Add menu items and supported variants or add-ons where enabled.
+3. Send order details through the KOT workflow.
+4. Review the bill and record the supported payment.
 
-Restaurant POS built around the flow of service.
+## Tables and dine-in orders
+Maintain table records, open dine-in orders and connect the order with table billing and payment operations. These are included in the current Free plan mapping.
 
-## Introduction
+## KOT and kitchen coordination
+KOT printing is included in Free. A dedicated kitchen display is a Standard module.
 
-A restaurant workflow is different from a retail checkout. Explore the Restaurant business mode for table service, order handling and kitchen coordination.
+## Takeaway, delivery and token display
+These additional order and customer-facing service modules are mapped to Standard.
 
-## Page sections
+## Menu variants and add-ons
+Maintain supported item choices so order entry reflects available variants and extras. This is a Standard module.
 
-### Table and floor operations
+## Reservations and restaurant operations
+Reservations, recipes and raw-material inventory, restaurant reports, charges and bill options are Standard modules in the current plan map.
 
-Organise table records and table status. Start and manage dine-in orders against the relevant table workflow.
+## Plan availability
 
-### Order management and billing
+### Free
+- Restaurant tables
+- Dine-in orders
+- KOT printing
+- Table billing
+- Table payments
+- Shared billing, products and business records
 
-Create and update restaurant orders, review bill details and record supported payments through the configured order flow.
+### Standard
+- Kitchen display
+- Takeaway and delivery
+- Token display
+- Reservations
+- Menu variants and add-ons
+- Recipes and raw-material inventory
+- Restaurant reports, charges and bill options
 
-### KOT and kitchen coordination
-
-Use Kitchen Order Tickets and the supported kitchen workflow to communicate order details to preparation teams. Kitchen display and token display availability follows the Standard entitlement.
-
-### Menu, variants and add-ons
-
-Maintain menu items and supported variants or add-ons so order entry reflects the choices available to guests.
-
-### Reservations and restaurant operations
-
-Use reservation and restaurant-specific operational modules where enabled by the Standard plan and current application build.
-
-### Recipes and raw-material inventory
-
-Use the supported recipe and inventory modules to connect menu preparation with raw-material operations.
+Module visibility depends on business mode, role permissions, current application availability and plan entitlement.
 
 ## Frequently asked questions
 
-### Is Restaurant POS the same as Retail POS?
+### Does Restaurant POS support table-based dine-in orders?
+Yes. Restaurant mode includes table records, dine-in orders, table billing and table payments in the current Free plan mapping.
 
-No. Restaurant mode exposes restaurant-specific modules such as tables, dine-in orders and KOT.
+### Is KOT printing included in Free?
+Yes. KOT printing is included in the current Free plan mapping. The dedicated kitchen display is a Standard module.
 
-### Are kitchen display and reservations available in Free?
+### Are takeaway and delivery included?
+Takeaway and delivery are mapped as Standard modules.
 
-The current plan mapping places these capabilities in Standard. Confirm the live entitlement configuration before relying on access.
+### Can customers order by scanning a table QR code?
+Customer self-service QR table ordering is not part of the current verified product scope and should not be assumed.
 
-### Does it support takeaway and delivery?
+## Related POS pages
+- [POS overview](/pos/)
+- [Features](/pos/features.html)
+- [Pricing](/pos/pricing.html)
+- [How it works](/pos/howitworks.html)
+- [Use cases](/pos/usecases.html)
+- [Retail POS](/pos/retail.html)
 
-The product feature description includes takeaway and delivery workflows; availability and exact flow should be checked in the current build.
-
-## AEO answer summary
-
-A restaurant workflow is different from a retail checkout. Explore the Restaurant business mode for table service, order handling and kitchen coordination.
-
-## Internal links
-
-- Product overview: /pos/
-- Features: /pos/features.html
-- Pricing: /pos/pricing.html
-- Signup: /pos/signup.html?product=pos&plan=free
-- Demo / enquiry: /pos/demo.html
-
-## Structured data
-
-- WebPage
-- FAQPage
-- SoftwareApplication reference where appropriate; keep claims aligned with the current shipped product.
-
-## Image and screenshot requirements
-
-- Do not use generated or fabricated product UI.
-- Add only genuine screenshots captured from the corresponding running product build.
-- No screenshot is embedded in this first content pass because a verified capture from the live application was not available during this repository update.
-- For every future screenshot, record source screen, capture date, viewport, feature represented, and descriptive alt text.
-- Use genuine, licensed or original photography only. Do not present stock photography as a product screen.
-
-## Verification before publication
-
-- Confirm feature behavior against the current application.
-- Confirm Free and Standard entitlement for each claim.
-- Confirm all CTA destinations remain unchanged.
-- Test desktop and mobile navigation.
-- Validate canonical, metadata, JSON-LD and internal links.
-- Confirm screenshot assets are real and correspond to the feature.
-
-
-<!-- HTML heading parity -->
-## Page structure
-
-- pos practical guidance for your next step
-- explore pos with zenventora
+## Visual note
+Photos illustrate restaurant service environments only. They are not ZenVentora POS application screenshots. Genuine app captures must be taken from the current running build before being presented as product UI.
