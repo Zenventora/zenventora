@@ -1,3 +1,11 @@
+---
+title: "eMenu Resources | QR Menu Setup and Digital Menu Guides"
+source: "/emenu/resources.html"
+canonical: "https://zenventora.in/emenu/resources.html"
+robots: "noindex,follow"
+last_reviewed: "2026-12-26"
+---
+
 # eMenu Resources | QR Menu Setup and Digital Menu Guides
 
 - Product: eMenu
@@ -85,3 +93,10 @@ Use these resources to plan menu content, prepare item information and make the 
 - Test desktop and mobile navigation.
 - Validate canonical, metadata, JSON-LD and internal links.
 - Confirm screenshot assets are real and correspond to the feature.
+
+
+<!-- HTML heading parity -->
+## Page structure
+
+- emenu practical guidance for your next step
+- explore emenu with zenventora
