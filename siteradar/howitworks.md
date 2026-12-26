@@ -56,3 +56,31 @@ No. The current workflow is manually started and reports findings for your team 
 - [Pricing](/siteradar/pricing.html)
 - [Use cases](/siteradar/usecases.html)
 - [Resources](/siteradar/resources.html)
+
+
+<!-- HTML heading parity -->
+# From a public website URL to a prioritised audit review.
+
+## The full workflow, from setup to the next action.
+
+## Know what the workflow includes.
+
+### What to expect
+
+### What not to assume
+
+## SiteRadar setup questions
+
+## Ready to take the next step?
+
+### Products
+
+### Services
+
+### Solutions
+
+### Company
+
+### Contact
+
+### Follow ZenVentora
