@@ -38,3 +38,10 @@ Start with Critical findings, then review Warnings and informational observation
 
 ## Indexing note
 This resource hub remains noindex until the guides are reviewed, supported by the current product build and published as complete editorial resources.
+
+<!-- HTML heading parity -->
+# Understand your crawl findings and turn them into a repeatable website maintenance routine.
+
+## Start with the job you need to get done.
+
+## Continue with the relevant product page.
