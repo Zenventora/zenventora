@@ -212,3 +212,10 @@ Source page: [https://zenventora.in/pos/features.html](https://zenventora.in/pos
 - Company
 - Contact
 - Follow ZenVentora
+
+
+## Visual workflow map
+
+Business setup → Select Retail or Restaurant mode → Run the relevant operations → Maintain records → Review business activity.
+
+This is a conceptual workflow illustration, not a screenshot of the live POS application. Module availability depends on business mode, plan entitlement, staff permissions and the current application build.
