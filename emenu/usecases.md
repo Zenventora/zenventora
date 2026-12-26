@@ -1,106 +1,89 @@
 ---
-title: "eMenu Use Cases | QR Digital Menus for Restaurants, Cafés and Hotels"
+title: "QR Menu Use Cases for Restaurants, Cafés & Hotels | ZenVentora eMenu"
 source: "/emenu/usecases.html"
 canonical: "https://zenventora.in/emenu/usecases.html"
 robots: "index,follow,max-image-preview:large"
 last_reviewed: "2026-12-26"
 ---
 
-# eMenu Use Cases | QR Digital Menus for Restaurants, Cafés and Hotels
+# QR Menu Use Cases for Restaurants, Cafés & Hotels
 
-- Product: eMenu
-- Canonical: https://zenventora.in/emenu/usecases.html
-- Language: en-IN
-- Primary audience: Restaurants, cafés, hotels and food businesses
-- Primary intent: eMenu Use Cases
-- SEO title: eMenu Use Cases | QR Digital Menus for Restaurants, Cafés and Hotels
-- Meta description: Explore how restaurants, cafés, hotels and food businesses can use ZenVentora eMenu to publish mobile-friendly digital menus and keep menu information current.
-- Primary CTA: Get Started Free → /emenu/signup.html?product=emenu&plan=free
-- Secondary CTA: Talk to our team → /emenu/request-demo.html
-- Authentication: Preserve the existing ZenVentora Accounts signup/sign-in and product handoff. Do not change URL parameters, product identifiers, returnTo values or session behavior.
+ZenVentora eMenu helps restaurants, cafés, hotels and food businesses publish mobile-friendly digital menus. Customers scan a QR code and open the public menu in their phone browser.
 
-## H1
+## Restaurants
 
-A digital menu that fits the way food businesses serve.
+Present starters, mains, sides, beverages and desserts in a structured menu. Use customer-friendly categories, item names, descriptions, prices and photos. The item-based editor includes availability and Today's Menu controls for reflecting what the kitchen is currently serving.
 
-## Introduction
+## Cafés and coffee shops
 
-Different food businesses organise menus differently. eMenu provides menu categories, item information, availability controls and a QR-based customer view that can support these everyday use cases.
+Organise hot drinks, cold beverages, bakery items and add-ons into clear categories. Share the same permanent QR destination at tables, counters or takeaway packaging. Supported item markers and Today's Special can help highlight selected menu items.
 
-## Page sections
+## Hotels and resorts
 
-### Restaurants
+Make relevant restaurant or café menu information accessible to guests on their own devices. Present business contact and location details supported by the business profile.
 
-Present food categories, item descriptions and prices in a mobile-friendly menu. Use availability controls to reflect the items currently being served.
+## Cloud kitchens and takeaway businesses
 
-### Cafés and coffee shops
+Share a phone-friendly menu digitally without relying only on printed sheets. Maintain item descriptions and availability. eMenu does not provide order taking, checkout, delivery dispatch or order tracking.
 
-Keep drinks, snacks, add-ons and seasonal items organised. Give customers a simple way to open the menu from a QR code.
+## Multi-category food businesses
 
-### Hotels and resorts
+Use structured categories and item details for longer menus, or choose the separate upload workflow when the existing designed menu is best maintained as files or images.
 
-Provide guests with an accessible digital menu for relevant dining services. Organise menu information so guests can browse it on their phones.
+## Choose your menu workflow
 
-### Cloud kitchens and takeaway businesses
+### Structured item-based editor
+- Categories and item ordering.
+- Names, descriptions, prices and item images.
+- Vegetarian, bestseller and special markers.
+- Availability and day-based display controls.
+- Available templates and customer preview.
 
-Share a digital menu without requiring customers to handle a printed menu. Keep item descriptions and availability current.
+### Existing-menu file upload
+- PNG, JPG and WebP image formats.
+- Up to 20 images per menu.
+- Maximum 15MB per image.
+- Add, replace or remove uploaded files.
+- Separate from template, preview and Today's Menu controls.
 
-### Multi-category food businesses
+## What eMenu helps with
 
-Use categories and item details to organise a wider menu. Choose the menu workflow and plan that matches the actual account entitlements.
+- Digital menu creation and publishing.
+- Menu categories, item information and supported availability controls.
+- Customer-facing mobile menu access through a QR destination.
+- Business profile and contact information.
+
+## What eMenu does not replace
+
+The current eMenu scope does not include online ordering, checkout, payment processing, POS billing, stock control, inventory management, delivery dispatch or order tracking.
 
 ## Frequently asked questions
 
-### Is eMenu only for restaurants?
+### Can a small restaurant or café use eMenu?
+Yes. eMenu is designed for restaurants, cafés, hotels and food businesses that want to publish a mobile-friendly menu and share it through a QR code.
 
-It is designed for food-service menu publishing and can also suit cafés, hotels and other food businesses.
+### Do customers need to install an app?
+No. Customers scan the QR code and open the public menu in their normal phone browser.
 
-### Can I use my existing menu artwork?
+### Can I change an item when it is sold out?
+The item-based editor includes availability controls, including Today's Menu behaviour. Available controls depend on the menu workflow and account entitlement.
 
-The product includes a separate existing-menu image upload workflow. Supported file types and limits should be checked in the current product interface.
+### Can I upload a menu that is already designed?
+Yes. The separate upload workflow accepts PNG, JPG and WebP menu images, with up to 20 images per menu and a 15MB limit per image.
 
-### Does eMenu process customer payments?
+### Does eMenu take orders or customer payments?
+No. The current eMenu scope is digital menu creation, publishing and QR sharing. Online ordering, checkout, payment processing, POS billing and inventory management are not included claims.
 
-Do not assume payment processing from the digital-menu feature set; confirm any payment workflow separately.
+### Will the QR code need to be replaced after a menu update?
+The product is designed around a permanent QR destination, so customers can continue using the same code while the menu content behind it is maintained.
 
-## AEO answer summary
+## Related eMenu pages
+- [eMenu overview](/emenu/)
+- [Features](/emenu/features.html)
+- [How it works](/emenu/howitworks.html)
+- [Pricing](/emenu/pricing.html)
+- [Request a demo](/emenu/request-demo.html)
 
-Different food businesses organise menus differently. eMenu provides menu categories, item information, availability controls and a QR-based customer view that can support these everyday use cases.
+## Visual asset note
+This page uses contextual business photography to illustrate customer environments. These are not presented as eMenu application screenshots. Genuine product UI captures should be added only after capturing the current application screens.
 
-## Internal links
-
-- Product overview: /emenu/
-- Features: /emenu/features.html
-- Pricing: /emenu/pricing.html
-- Signup: /emenu/signup.html?product=emenu&plan=free
-- Demo / enquiry: /emenu/request-demo.html
-
-## Structured data
-
-- WebPage
-- FAQPage
-- SoftwareApplication reference where appropriate; keep claims aligned with the current shipped product.
-
-## Image and screenshot requirements
-
-- Do not use generated or fabricated product UI.
-- Add only genuine screenshots captured from the corresponding running product build.
-- No screenshot is embedded in this first content pass because a verified capture from the live application was not available during this repository update.
-- For every future screenshot, record source screen, capture date, viewport, feature represented, and descriptive alt text.
-- Use genuine, licensed or original photography only. Do not present stock photography as a product screen.
-
-## Verification before publication
-
-- Confirm feature behavior against the current application.
-- Confirm Free and Standard entitlement for each claim.
-- Confirm all CTA destinations remain unchanged.
-- Test desktop and mobile navigation.
-- Validate canonical, metadata, JSON-LD and internal links.
-- Confirm screenshot assets are real and correspond to the feature.
-
-
-<!-- HTML heading parity -->
-## Page structure
-
-- emenu practical guidance for your next step
-- explore emenu with zenventora
