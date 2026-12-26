@@ -51,3 +51,25 @@ Rule: Work one page at a time. A page is not complete until HTML, Markdown, visu
 - Product capability boundaries explicitly exclude ordering, payments, POS billing, inventory and delivery dispatch.
 - Shared card typography guardrail is present in `product-pages.css`.
 - Visual browser/device QA has not yet been performed.
+
+## Rebuild batch 2026-12-26 (branch: feat/product-site-rebuild-20261226)
+
+Completed content/structure updates in this branch:
+- eMenu: `usecases.html/.md`, `howitworks.html/.md`, `resources.html/.md`, `features.html/.md` (feature workflow map added). Existing product home and pricing content reviewed; further page-specific visual/SEO audit remains.
+- SiteRadar: `usecases.html/.md`, `howitworks.html/.md`, `resources.html/.md`, `features.html/.md` (feature workflow map added). Existing home and pricing content reviewed; further page-specific visual/SEO audit remains.
+- POS: `usecases.html/.md`, `howitworks.html/.md`, `resources.html/.md`, `features.html/.md` (feature workflow map added), `retail.html/.md`, `restaurant.html/.md`. Existing home and pricing content reviewed; further page-specific visual/SEO audit remains.
+- Shared typography cache version refreshed on all product pages so card heading guardrails are loaded consistently.
+
+Visual integrity:
+- Contextual business photography is used only as illustrative environment imagery and explicitly captioned as not being product UI.
+- Feature-page workflow maps are conceptual diagrams, not live screenshots.
+- Genuine product application screenshots remain outstanding because the active eMenu and SiteRadar app interfaces were not accessible through the connected browser in this session, and no verified screenshot assets were found in the marketing repository.
+- POS source/spec and plan mapping were reviewed. eMenu app source and SiteRadar active application source still need direct verification before expanding capability claims.
+- Resources hubs remain noindex; do not add them to sitemap until finished editorial guide pages are independently reviewed.
+
+QA status:
+- HTML/Markdown files were updated together for the pages listed above.
+- Static source checks are pending.
+- Browser/device QA at 360, 390, 430, 768, 1024 and 1440px is pending.
+- Live forms, auth handoff, product screenshots and deployed visual QA are pending.
+- Do not merge or deploy until automated checks and manual review are complete.
