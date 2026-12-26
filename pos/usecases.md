@@ -82,3 +82,31 @@ The product is designed as a mobile-first React web/PWA foundation. Actual devic
 
 ## Visual note
 Photos on this page illustrate business environments only. They are not ZenVentora POS screenshots. Real application screenshots must be captured from the current running build before being presented as product UI.
+
+
+<!-- HTML heading parity -->
+# Choose a POS workflow that matches the way your business runs.
+
+## Two distinct operating patterns on one POS foundation.
+
+## See how the workflows map to real daily operations.
+
+## Keep the records around each sale connected.
+
+### Products and customers
+
+### Purchases and suppliers
+
+### Inventory and returns
+
+### Reports and settings
+
+## Designed for focused small-business operations.
+
+### Current product direction
+
+### Do not assume these capabilities
+
+## Choosing the right POS workflow
+
+## Start with the workflow your team uses every day.
