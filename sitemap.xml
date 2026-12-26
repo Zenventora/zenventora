@@ -1,34 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://zenventora.in/</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://zenventora.in/contact.html</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://zenventora.in/partner-with-us.html</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://zenventora.in/privacy-policy.html</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://zenventora.in/terms-and-conditions.html</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://zenventora.in/emenu/</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://zenventora.in/emenu/features.html</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://zenventora.in/emenu/pricing.html</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://zenventora.in/emenu/request-demo.html</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://zenventora.in/online-solutions/</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://zenventora.in/online-solutions/enquiry.html</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://zenventora.in/pos/</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://zenventora.in/pos/features.html</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://zenventora.in/pos/pricing.html</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://zenventora.in/siteradar/</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://zenventora.in/siteradar/features.html</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://zenventora.in/siteradar/pricing.html</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://zenventora.in/siteradar/demo.html</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://zenventora.in/solutions/hospital-management/</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://zenventora.in/solutions/restaurant-management/</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://zenventora.in/webinars/</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://zenventora.in/website/</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://zenventora.in/website/enquiry.html</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://zenventora.in/emenu/howitworks.html</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://zenventora.in/emenu/usecases.html</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://zenventora.in/pos/retail.html</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://zenventora.in/pos/restaurant.html</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://zenventora.in/pos/howitworks.html</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://zenventora.in/pos/usecases.html</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://zenventora.in/siteradar/howitworks.html</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://zenventora.in/siteradar/usecases.html</loc><lastmod>2026-12-26</lastmod></url>
-</urlset>
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <sitemap><loc>https://zenventora.in/sitemap-main.xml</loc><lastmod>2026-12-23</lastmod></sitemap>
+  <sitemap><loc>https://zenventora.in/sitemap-emenu.xml</loc><lastmod>2026-12-26</lastmod></sitemap>
+  <sitemap><loc>https://zenventora.in/sitemap-pos.xml</loc><lastmod>2026-12-26</lastmod></sitemap>
+  <sitemap><loc>https://zenventora.in/sitemap-siteradar.xml</loc><lastmod>2026-12-26</lastmod></sitemap>
+</sitemapindex>
