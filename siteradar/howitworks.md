@@ -1,3 +1,11 @@
+---
+title: "How SiteRadar Works | Website Crawl, SEO Audit and Issue Review"
+source: "/siteradar/howitworks.html"
+canonical: "https://zenventora.in/siteradar/howitworks.html"
+robots: "index,follow,max-image-preview:large"
+last_reviewed: "2026-12-26"
+---
+
 # How SiteRadar Works | Website Crawl, SEO Audit and Issue Review
 
 - Product: SiteRadar
@@ -93,3 +101,10 @@ SiteRadar follows a focused on-demand workflow. Add a website, run the available
 - Test desktop and mobile navigation.
 - Validate canonical, metadata, JSON-LD and internal links.
 - Confirm screenshot assets are real and correspond to the feature.
+
+
+<!-- HTML heading parity -->
+## Page structure
+
+- siteradar practical guidance for your next step
+- explore siteradar with zenventora
