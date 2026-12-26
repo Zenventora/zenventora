@@ -76,3 +76,31 @@ Customer self-service QR table ordering is not part of the current verified prod
 
 ## Visual note
 Photos illustrate restaurant service environments only. They are not ZenVentora POS application screenshots. Genuine app captures must be taken from the current running build before being presented as product UI.
+
+
+<!-- HTML heading parity -->
+# Restaurant POS built around the pace of table service.
+
+## From an occupied table to a completed bill.
+
+### Send the KOT
+
+### Review and settle
+
+## Coordinate the floor, orders and kitchen.
+
+## Extend the workflow when your service needs more control.
+
+### Recipes and raw materials
+
+### Restaurant reports and charges
+
+## Core dine-in tools first. Advanced service modules as you grow.
+
+### Core dine-in operations
+
+### Advanced restaurant service
+
+## Restaurant POS questions
+
+## Bring table service and order records into one workflow.
