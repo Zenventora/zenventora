@@ -56,3 +56,29 @@ Online ordering, checkout, payment processing and POS billing are not part of th
 - [Pricing](/emenu/pricing.html)
 - [Use cases](/emenu/usecases.html)
 - [Resources](/emenu/resources.html)
+
+
+<!-- HTML heading parity -->
+# From your menu details to a QR code guests can scan.
+
+## The full workflow, from setup to the next action.
+
+## Know what the workflow includes.
+
+### What to expect
+
+### What not to assume
+
+## eMenu setup questions
+
+## Ready to take the next step?
+
+### Products
+
+### Services
+
+### Solutions
+
+### Company
+
+### Follow ZenVentora
