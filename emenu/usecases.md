@@ -87,3 +87,27 @@ The product is designed around a permanent QR destination, so customers can cont
 ## Visual asset note
 This page uses contextual business photography to illustrate customer environments. These are not presented as eMenu application screenshots. Genuine product UI captures should be added only after capturing the current application screens.
 
+
+
+<!-- HTML heading parity -->
+# A QR menu that fits the way your food business serves.
+
+## Different service styles. One clear customer menu.
+
+## Build item by item, or publish your existing menu artwork.
+
+## What eMenu helps with—and what it does not replace.
+
+### Not part of the current eMenu scope
+
+## Make your menu easier to find and easier to keep current.
+
+### Products
+
+### Services
+
+### Solutions
+
+### Company
+
+### Follow ZenVentora
