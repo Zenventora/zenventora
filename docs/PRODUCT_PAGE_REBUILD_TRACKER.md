@@ -78,3 +78,28 @@ QA status:
 ## CI follow-up
 - First draft PR parity run identified missing HTML headings in Markdown companions. Visible heading lists have been added to the affected Markdown files; a fresh parity run is required to confirm the fix.
 - The current batch is still draft and not approved for merge/deployment. Browser QA and genuine app screenshots remain outstanding.
+
+## Sitemap architecture update — 2026-12-26
+
+Implemented a root sitemap index with direct references to four standalone URL-set sitemaps:
+- `/sitemap-main.xml` — corporate/general ZenVentora pages.
+- `/sitemap-emenu.xml` — indexable eMenu pages.
+- `/sitemap-pos.xml` — indexable POS pages, including Retail and Restaurant.
+- `/sitemap-siteradar.xml` — indexable SiteRadar pages.
+
+The root `/sitemap.xml` is now a `sitemapindex`, not a `urlset`. It references individual sitemap files directly (no nested sitemap indexes). All `loc` values are absolute HTTPS canonical URLs on zenventora.in.
+
+Excluded intentionally from product URL sets:
+- Signup pages (`noindex,follow`).
+- Product Resources hubs (`noindex,follow` until complete editorial guides are ready for indexing).
+- POS demo page (`noindex,follow`).
+- Duplicate, query-string and non-canonical URLs.
+
+`robots.txt` already references `https://zenventora.in/sitemap.xml`, so the root index remains the single discovery entry point. Per-URL `lastmod` values reflect the known content update dates; no `changefreq` or `priority` fields are added.
+
+Sitemap links:
+- https://zenventora.in/sitemap.xml
+- https://zenventora.in/sitemap-main.xml
+- https://zenventora.in/sitemap-emenu.xml
+- https://zenventora.in/sitemap-pos.xml
+- https://zenventora.in/sitemap-siteradar.xml
