@@ -198,3 +198,16 @@ Source page: [https://zenventora.in/siteradar/features.html](https://zenventora.
 URL discovery → Static HTML fetch → Technical SEO checks → Page-level evidence → Manual issue triage.
 
 This is a conceptual workflow illustration, not a screenshot of the live SiteRadar application. The current crawler does not render JavaScript and does not provide Lighthouse/CrUX, full accessibility/security scans, scheduled audits or automatic fixes.
+
+
+## From crawl discovery to an issue your team can fix
+
+### Discover URLs
+
+### Fetch static HTML
+
+### Check page signals
+
+### Record evidence
+
+### Triage findings
