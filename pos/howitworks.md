@@ -1,3 +1,11 @@
+---
+title: "How POS Works | Retail and Restaurant Setup, Billing and Operations"
+source: "/pos/howitworks.html"
+canonical: "https://zenventora.in/pos/howitworks.html"
+robots: "index,follow,max-image-preview:large"
+last_reviewed: "2026-12-26"
+---
+
 # How POS Works | Retail and Restaurant Setup, Billing and Operations
 
 - Product: POS
@@ -89,3 +97,10 @@ ZenVentora POS uses one foundation with separate Retail and Restaurant modes. Th
 - Test desktop and mobile navigation.
 - Validate canonical, metadata, JSON-LD and internal links.
 - Confirm screenshot assets are real and correspond to the feature.
+
+
+<!-- HTML heading parity -->
+## Page structure
+
+- pos practical guidance for your next step
+- explore pos with zenventora
