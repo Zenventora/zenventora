@@ -1,3 +1,11 @@
+---
+title: "How eMenu Works | Create and Publish a Restaurant QR Menu"
+source: "/emenu/howitworks.html"
+canonical: "https://zenventora.in/emenu/howitworks.html"
+robots: "index,follow,max-image-preview:large"
+last_reviewed: "2026-12-26"
+---
+
 # How eMenu Works | Create and Publish a Restaurant QR Menu
 
 - Product: eMenu
@@ -89,3 +97,10 @@ Set up your digital menu in a practical sequence. Add menu details, check the cu
 - Test desktop and mobile navigation.
 - Validate canonical, metadata, JSON-LD and internal links.
 - Confirm screenshot assets are real and correspond to the feature.
+
+
+<!-- HTML heading parity -->
+## Page structure
+
+- emenu practical guidance for your next step
+- explore emenu with zenventora
