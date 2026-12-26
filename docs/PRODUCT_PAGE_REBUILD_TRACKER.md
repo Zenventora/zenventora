@@ -73,3 +73,8 @@ QA status:
 - Browser/device QA at 360, 390, 430, 768, 1024 and 1440px is pending.
 - Live forms, auth handoff, product screenshots and deployed visual QA are pending.
 - Do not merge or deploy until automated checks and manual review are complete.
+
+
+## CI follow-up
+- First draft PR parity run identified missing HTML headings in Markdown companions. Visible heading lists have been added to the affected Markdown files; a fresh parity run is required to confirm the fix.
+- The current batch is still draft and not approved for merge/deployment. Browser QA and genuine app screenshots remain outstanding.
