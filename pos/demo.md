@@ -27,3 +27,10 @@ The request is submitted through the existing ZenVentora enquiry service as an e
 - Privacy consent (required)
 
 Source page: https://zenventora.in/pos/demo.html
+
+
+<!-- HTML heading parity -->
+## Page structure
+
+- tell us about your business
+- see how pos can work for your business

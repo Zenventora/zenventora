@@ -68,3 +68,10 @@ Source page: [https://zenventora.in/pos/signup.html](https://zenventora.in/pos/s
 ## Updated page structure
 
 - Contact ZenVentora about POS
+
+
+<!-- HTML heading parity -->
+## Page structure
+
+- run your business with a smarter pos
+- create your pos account

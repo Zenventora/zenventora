@@ -212,3 +212,12 @@ These routes have Markdown companions for maintenance and AI context, but are in
 ## Maintenance rule
 
 When any HTML page changes, update its sibling Markdown file in the same commit. Keep page claims, features, pricing, availability, dates, links, headings and FAQs consistent. Update this index and the XML sitemap whenever indexable canonical routes are added, renamed, redirected or retired. Automated parity checks run through GitHub Actions.
+
+- [emenu/howitworks.md](https://zenventora.in/emenu/howitworks.md)
+- [emenu/usecases.md](https://zenventora.in/emenu/usecases.md)
+- [pos/howitworks.md](https://zenventora.in/pos/howitworks.md)
+- [pos/retail.md](https://zenventora.in/pos/retail.md)
+- [pos/restaurant.md](https://zenventora.in/pos/restaurant.md)
+- [pos/usecases.md](https://zenventora.in/pos/usecases.md)
+- [siteradar/howitworks.md](https://zenventora.in/siteradar/howitworks.md)
+- [siteradar/usecases.md](https://zenventora.in/siteradar/usecases.md)

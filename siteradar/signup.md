@@ -69,3 +69,10 @@ Source page: [https://zenventora.in/siteradar/signup.html](https://zenventora.in
 ## Updated page structure
 
 - Contact ZenVentora about SiteRadar
+
+
+<!-- HTML heading parity -->
+## Page structure
+
+- see your website clearly fix what matters
+- create your siteradar account

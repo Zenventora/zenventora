@@ -13,3 +13,10 @@ Request a walkthrough of ZenVentora eMenu for your restaurant, café or food bus
 Contact options shown beside the form: sales email and phone. WhatsApp CTA has been removed from this demo page.
 
 Source page: https://zenventora.in/emenu/request-demo.html
+
+
+<!-- HTML heading parity -->
+## Page structure
+
+- tell us about your business
+- see how a live qr menu can work for your business

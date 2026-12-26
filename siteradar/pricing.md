@@ -33,3 +33,11 @@ Both plan cards and the product header use **Sign up**. The selected plan and bi
 Site Radar remains on-demand; scheduled audits and other roadmap features are not represented as currently available.
 
 Source page: https://zenventora.in/siteradar/pricing.html
+
+
+<!-- HTML heading parity -->
+## Page structure
+
+- find the issues fix what matters
+- free to start standard when you need more
+- want to see how an audit works
