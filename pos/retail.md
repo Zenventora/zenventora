@@ -1,3 +1,11 @@
+---
+title: "Retail POS Software | Billing, Inventory and Stock Management"
+source: "/pos/retail.html"
+canonical: "https://zenventora.in/pos/retail.html"
+robots: "index,follow,max-image-preview:large"
+last_reviewed: "2026-12-26"
+---
+
 # Retail POS Software | Billing, Inventory and Stock Management
 
 - Product: POS
@@ -89,3 +97,10 @@ Retail businesses need more than a checkout screen. Explore the Retail business 
 - Test desktop and mobile navigation.
 - Validate canonical, metadata, JSON-LD and internal links.
 - Confirm screenshot assets are real and correspond to the feature.
+
+
+<!-- HTML heading parity -->
+## Page structure
+
+- pos practical guidance for your next step
+- explore pos with zenventora
