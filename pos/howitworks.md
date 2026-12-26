@@ -60,3 +60,19 @@ Offline billing and full statutory tax filing are not part of the current verifi
 - [Pricing](/pos/pricing.html)
 - [Use cases](/pos/usecases.html)
 - [Resources](/pos/resources.html)
+
+
+<!-- HTML heading parity -->
+# Set up your POS around the way your business serves customers.
+
+## The full workflow, from setup to the next action.
+
+## Know what the workflow includes.
+
+### What to expect
+
+### What not to assume
+
+## POS setup questions
+
+## Ready to take the next step?
