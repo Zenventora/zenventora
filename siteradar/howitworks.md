@@ -1,110 +1,58 @@
 ---
-title: "How SiteRadar Works | Website Crawl, SEO Audit and Issue Review"
+title: "How SiteRadar Website Audits Work | Crawl, Inspect & Triage | ZenVentora"
 source: "/siteradar/howitworks.html"
 canonical: "https://zenventora.in/siteradar/howitworks.html"
 robots: "index,follow,max-image-preview:large"
 last_reviewed: "2026-12-26"
 ---
 
-# How SiteRadar Works | Website Crawl, SEO Audit and Issue Review
+# How SiteRadar Website Audits Work | Crawl, Inspect & Triage | ZenVentora
 
-- Product: SiteRadar
-- Canonical: https://zenventora.in/siteradar/howitworks.html
-- Language: en-IN
-- Primary audience: Website owners, agencies, developers and SEO teams
-- Primary intent: How SiteRadar Works
-- SEO title: How SiteRadar Works | Website Crawl, SEO Audit and Issue Review
-- Meta description: Learn how to add a website, run an on-demand SiteRadar crawl, review technical SEO findings and manage issues in a private workspace.
-- Primary CTA: Get Started Free → /siteradar/signup.html?product=siteradar&plan=free
-- Secondary CTA: Talk to our team → /siteradar/demo.html
-- Authentication: Preserve the existing ZenVentora Accounts signup/sign-in and product handoff. Do not change URL parameters, product identifiers, returnTo values or session behavior.
+SiteRadar follows a manual, evidence-led audit cycle. Add a website you own or are authorised to review, start a crawl, inspect page-level findings and track what your team has resolved.
 
-## H1
+## SiteRadar audit workflow
 
-From website URL to an organised audit.
+### 1. Create your account and workspace
 
-## Introduction
+Use the existing ZenVentora Accounts sign-in flow, then create a workspace for the website review you want to organise.
 
-SiteRadar follows a focused on-demand workflow. Add a website, run the available crawl, inspect page-level evidence and track issues in your workspace.
+### 2. Add the public website
 
-## Page sections
+Enter the public website you own or have permission to audit. SiteRadar validates the target and applies crawl safeguards before making requests.
 
-### 1. Create your SiteRadar account
+### 3. Start an on-demand crawl
 
-Use the existing ZenVentora Accounts signup and sign-in flow. SiteRadar receives the product context through the current account handoff.
+The crawler uses robots.txt, sitemap.xml and same-origin internal links to discover pages within your plan's page allowance. The current crawler inspects static HTML responses.
 
-### 2. Create a workspace and add a website
+### 4. Review the audit summary and pages
 
-Complete workspace onboarding and add a public website you own or are authorised to audit.
+Inspect the run status, discovered pages, HTTP responses, title and description, H1 count, canonical, word count, internal links and image-alt evidence available for each page.
 
-### 3. Run an on-demand Link Audit
+### 5. Triage issues and run another audit
 
-Start a manual crawl. The current crawler discovers pages through robots.txt, sitemap.xml and same-domain links within configured safeguards and plan allowances.
+Prioritise Critical, Warning and Info findings. Mark issues Open, Resolved or Ignored, make the changes in your website platform and manually run a fresh audit.
 
-### 4. Run a Page Audit when needed
+## Product boundaries
 
-Inspect an individual page and its available metadata, headings, word count, internal links and image-alt signals.
-
-### 5. Review evidence and manage issues
-
-Review Critical, Warning and Info findings, inspect affected URLs and mark issues Open, Resolved or Ignored.
-
-### 6. Re-audit after changes
-
-Run another audit when you have made website changes. Scheduled recurring audits and automatic remediation are not part of the current release.
+The current SiteRadar scope is on-demand static HTML crawling, technical SEO checks, page evidence and issue triage. JavaScript rendering, Lighthouse/CrUX, scheduled audits, notifications, automatic fixes and ranking guarantees are not included.
 
 ## Frequently asked questions
 
-### Does SiteRadar render JavaScript websites?
+### Does SiteRadar render JavaScript?
 
-The current crawler audits server-delivered static HTML and does not render client-side JavaScript before checking.
+No. The current crawler inspects static HTML responses and does not render client-side JavaScript in a browser engine.
 
-### Does the health score equal Lighthouse?
+### Is the audit score a Lighthouse or Google ranking score?
 
-No. The score is derived from the findings returned by the current crawl checks; it is not a Lighthouse or Core Web Vitals score.
+No. The SiteRadar score is calculated from the product's current audit findings. It is not a Lighthouse, Core Web Vitals or Google ranking score.
 
-### Does SiteRadar fix issues automatically?
+### Does SiteRadar automatically fix issues or schedule audits?
 
-No. It identifies and organises findings; website changes are made by the site owner or development team.
+No. The current workflow is manually started and reports findings for your team to fix. Scheduled audits and automatic remediation are not included.
 
-## AEO answer summary
-
-SiteRadar follows a focused on-demand workflow. Add a website, run the available crawl, inspect page-level evidence and track issues in your workspace.
-
-## Internal links
-
-- Product overview: /siteradar/
-- Features: /siteradar/features.html
-- Pricing: /siteradar/pricing.html
-- Signup: /siteradar/signup.html?product=siteradar&plan=free
-- Demo / enquiry: /siteradar/demo.html
-
-## Structured data
-
-- WebPage
-- FAQPage
-- SoftwareApplication reference where appropriate; keep claims aligned with the current shipped product.
-
-## Image and screenshot requirements
-
-- Do not use generated or fabricated product UI.
-- Add only genuine screenshots captured from the corresponding running product build.
-- No screenshot is embedded in this first content pass because a verified capture from the live application was not available during this repository update.
-- For every future screenshot, record source screen, capture date, viewport, feature represented, and descriptive alt text.
-- Use genuine, licensed or original photography only. Do not present stock photography as a product screen.
-
-## Verification before publication
-
-- Confirm feature behavior against the current application.
-- Confirm Free and Standard entitlement for each claim.
-- Confirm all CTA destinations remain unchanged.
-- Test desktop and mobile navigation.
-- Validate canonical, metadata, JSON-LD and internal links.
-- Confirm screenshot assets are real and correspond to the feature.
-
-
-<!-- HTML heading parity -->
-## Page structure
-
-- siteradar practical guidance for your next step
-- explore siteradar with zenventora
+## Related pages
+- [SiteRadar overview](/siteradar/)
+- [Features](/siteradar/features.html)
+- [Pricing](/siteradar/pricing.html)
+- [Use cases](/siteradar/usecases.html)
+- [Resources](/siteradar/resources.html)
