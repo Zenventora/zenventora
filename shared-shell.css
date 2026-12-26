@@ -91,7 +91,7 @@ html body .zv-product-identity span{
 html body .zv-product-links{
   display:flex!important;flex:0 1 auto!important;min-width:0!important;
   align-items:center!important;justify-content:flex-end!important;align-self:stretch!important;
-  gap:clamp(24px,3.1vw,46px)!important;
+  gap:clamp(12px,1.55vw,22px)!important;
 }
 html body .zv-product-links a{
   position:relative!important;display:inline-flex!important;flex:0 0 auto!important;
@@ -116,7 +116,7 @@ html body .zv-product-card-logo{
   html body .zv-product-identity{gap:10px!important;font-size:1.12rem!important}
   html body .zv-product-identity img{width:40px!important;height:40px!important;flex-basis:40px!important}
   html body .zv-product-identity span{padding-left:11px!important}
-  html body .zv-product-links{gap:clamp(16px,2.2vw,28px)!important}
+  html body .zv-product-links{gap:clamp(10px,1.5vw,18px)!important}
   html body .zv-product-links a{min-height:62px!important;font-size:.88rem!important}
 }
 @media(max-width:640px){
