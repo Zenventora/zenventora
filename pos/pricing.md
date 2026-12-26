@@ -32,3 +32,14 @@ Both plan cards and the product header use **Sign up**. The selected plan and bi
 Demo enquiries use the dedicated POS demo form. Website/Online Solutions service enquiries and other solution flows remain separate.
 
 Source page: https://zenventora.in/pos/pricing.html
+
+
+<!-- HTML heading parity -->
+## Page structure
+
+- start simple run your business with clarity
+- free for the essentials standard for the full workflow
+- choose the workflow that matches your business
+- retail pos
+- restaurant pos
+- need help choosing the right pos workflow
