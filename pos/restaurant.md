@@ -1,3 +1,11 @@
+---
+title: "Restaurant POS Software | Tables, Orders, KOT and Kitchen Workflow"
+source: "/pos/restaurant.html"
+canonical: "https://zenventora.in/pos/restaurant.html"
+robots: "index,follow,max-image-preview:large"
+last_reviewed: "2026-12-26"
+---
+
 # Restaurant POS Software | Tables, Orders, KOT and Kitchen Workflow
 
 - Product: POS
@@ -93,3 +101,10 @@ A restaurant workflow is different from a retail checkout. Explore the Restauran
 - Test desktop and mobile navigation.
 - Validate canonical, metadata, JSON-LD and internal links.
 - Confirm screenshot assets are real and correspond to the feature.
+
+
+<!-- HTML heading parity -->
+## Page structure
+
+- pos practical guidance for your next step
+- explore pos with zenventora
