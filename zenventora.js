@@ -11,7 +11,9 @@ const siteSupabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
   auth: {
     autoRefreshToken: true,
     persistSession: true,
-    detectSessionInUrl: false
+    // Let Supabase handle its native OAuth/PKCE callback formats (including
+    // #access_token=...&type=bearer). Custom Accounts handoffs are handled below.
+    detectSessionInUrl: true
   }
 });
 
@@ -333,10 +335,13 @@ async function consumeAccountHandoff() {
   // stranded in the URL and incorrectly render the visitor as signed out.
   if (!accessToken) return null;
 
-  // Supabase callback fragments can use account_handoff, bearer, signup,
-  // recovery, or omit type entirely depending on the auth provider/flow.
-  // The access/refresh pair is the actual session credential; do not reject
-  // a valid pair solely because its descriptive type differs.
+  // Native Supabase OAuth callbacks (type=bearer) are consumed by the
+  // SDK itself because detectSessionInUrl is enabled. Avoid calling setSession
+  // a second time with the same rotating refresh token.
+  if (handoffType === "bearer") return null;
+
+  // Accounts-to-site handoffs use our explicit type. Also accept an untyped
+  // complete token pair for older handoff URLs.
   if (!refreshToken) {
     console.error("ZenVentora callback has an access token but no refresh token.", { handoffType });
     return null;
