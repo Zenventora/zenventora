@@ -323,10 +323,16 @@ if (document.readyState === "loading") {
 
 async function consumeAccountHandoff() {
   const params = new URLSearchParams(window.location.hash.replace(/^#/, ""));
-  if (params.get("type") !== "account_handoff") return null;
-
   const accessToken = params.get("access_token");
   const refreshToken = params.get("refresh_token");
+  const handoffType = params.get("type");
+
+  // Accounts normally sends type=account_handoff. Some Supabase OAuth return
+  // paths use type=bearer (or omit type) while still returning the same token
+  // pair. Accept a complete token pair so the browser does not leave credentials
+  // stranded in the URL and incorrectly render the visitor as signed out.
+  if (!accessToken || !refreshToken) return null;
+  if (handoffType && !["account_handoff", "bearer"].includes(handoffType)) return null;
 
   // Remove credentials from the visible URL and browser history immediately.
   const cleanUrl = new URL(window.location.href);
@@ -337,11 +343,6 @@ async function consumeAccountHandoff() {
     document.title,
     cleanUrl.pathname + cleanUrl.search
   );
-
-  if (!accessToken || !refreshToken) {
-    console.error("ZenVentora account handoff is incomplete.");
-    return null;
-  }
 
   const { data, error } = await siteSupabase.auth.setSession({
     access_token: accessToken,
