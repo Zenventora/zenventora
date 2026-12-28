@@ -331,8 +331,16 @@ async function consumeAccountHandoff() {
   // paths use type=bearer (or omit type) while still returning the same token
   // pair. Accept a complete token pair so the browser does not leave credentials
   // stranded in the URL and incorrectly render the visitor as signed out.
-  if (!accessToken || !refreshToken) return null;
-  if (handoffType && !["account_handoff", "bearer"].includes(handoffType)) return null;
+  if (!accessToken) return null;
+
+  // Supabase callback fragments can use account_handoff, bearer, signup,
+  // recovery, or omit type entirely depending on the auth provider/flow.
+  // The access/refresh pair is the actual session credential; do not reject
+  // a valid pair solely because its descriptive type differs.
+  if (!refreshToken) {
+    console.error("ZenVentora callback has an access token but no refresh token.", { handoffType });
+    return null;
+  }
 
   // Remove credentials from the visible URL and browser history immediately.
   const cleanUrl = new URL(window.location.href);
@@ -351,6 +359,11 @@ async function consumeAccountHandoff() {
 
   if (error || !data.session) {
     console.error("ZenVentora account handoff could not be completed:", error);
+    // Keep the signed-out UI honest, but expose a diagnostic event for browser
+    // inspection instead of silently pretending the handoff succeeded.
+    window.dispatchEvent(new CustomEvent("zenventora:session-handoff-failed", {
+      detail: { message: error?.message || "Supabase did not return a session." }
+    }));
     return null;
   }
 
