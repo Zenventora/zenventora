@@ -391,20 +391,11 @@ async function init() {
   const { data } = await siteSupabase.auth.getSession();
   if (data.session) {
     applySession(data.session);
-  } else if (!handoffSession &&
-             !new URLSearchParams(window.location.search).has("account_sync_attempt") &&
-             !new URLSearchParams(window.location.search).has("account_signed_out")) {
-    // Always perform a brief first-party check at Accounts. A shared cookie
-    // marker is not reliable across every iOS/Safari privacy configuration.
-    const returnUrl = new URL(window.location.href);
-    returnUrl.searchParams.set("account_sync_attempt", "1");
-    // Check the Accounts session on its own first-party origin. This avoids
-    // relying on third-party iframe storage (blocked by Safari/Firefox privacy).
-    const bridgeUrl = new URL(ACCOUNT_ORIGIN + "/session-bridge.html");
-    bridgeUrl.searchParams.set("returnTo", returnUrl.toString());
-    window.location.replace(bridgeUrl.toString());
-    return;
   } else if (!handoffSession) {
+    // Public website pages must render normally for signed-out visitors.
+    // Only an explicit Sign in / Get Started action should navigate to Accounts.
+    // The hidden session bridge below may still hydrate an existing session,
+    // but it must never redirect the visitor away from the marketing website.
     updateCtas(null);
   }
 
