@@ -72,12 +72,12 @@
   async function init() {
     const callback=takeCallback(); if(callback)save(callback);
     let s=read();
-    if(!s && !new URLSearchParams(location.search).has(GUARD)){bridge();return;}
+    // A public homepage visit must never force a redirect to Accounts.
+    // Accounts is opened only when the visitor explicitly clicks Sign in.
     if(!s){signedOut();return;}
     const result=await currentUser(s);
     if(result){save(result.session);render(result.user);return;}
     clear();
-    if(!new URLSearchParams(location.search).has(GUARD)){bridge();return;}
     signedOut();
   }
   const start=()=>init().catch(error=>{console.error("ZenVentora profile card error:",error);signedOut();});
