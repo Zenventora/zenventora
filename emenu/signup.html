@@ -93,44 +93,17 @@ button.primary{width:100%;height:49px;border:0;border-radius:10px;background:#0e
     document.body.appendChild(handoff);
     handoff.submit();
   }
-  async function setupGoogleSignup(){
-    const host=document.getElementById('googleButton');
-    if(!host)return;
-    try{
-      const response=await fetch('https://emenu.zenventora.in/api/auth/public-config',{cache:'no-store'});
-      if(!response.ok)throw new Error('Google sign-up is not configured on the eMenu service.');
-      const config=await response.json();
-      if(!config.googleClientId)throw new Error('Google sign-up is not configured yet. Please use email signup.');
-      await new Promise((resolve,reject)=>{
-        if(window.google?.accounts?.id){resolve();return;}
-        const script=document.createElement('script');
-        script.src='https://accounts.google.com/gsi/client';
-        script.async=true;script.defer=true;script.onload=resolve;script.onerror=()=>reject(new Error('Could not load Google sign-up.'));
-        document.head.appendChild(script);
-      });
-      window.google.accounts.id.initialize({
-        client_id:config.googleClientId,
-        callback:async(result)=>{
-          const button=document.getElementById('submit');
-          try{
-            if(!result.credential)throw new Error('Google did not return a verified sign-in credential.');
-            button.disabled=true;button.textContent='Connecting your account…';
-            const {data,error}=await supabase.auth.signInWithIdToken({provider:'google',token:result.credential});
-            if(error)throw error;
-            await finish(data.session);
-          }catch(err){
-            message(err.message||'Google signup failed. Please try email signup.','error');
-            button.disabled=false;button.textContent='Get Started Free';
-          }
-        }
-      });
-      window.google.accounts.id.renderButton(host,{type:'standard',theme:'outline',size:'large',text:'signup_with',shape:'rectangular',width:350});
-    }catch(err){
-      host.innerHTML='<span class="google-unavailable">Google signup is temporarily unavailable. Please use email signup.</span>';
-      host.setAttribute('role','status');
-    }
+  // Delegate Google authentication to the canonical ZenVentora Accounts flow.
+  // This avoids a separate GIS client/origin configuration on the product domain.
+  const googleHost=document.getElementById('googleButton');
+  if(googleHost){
+    const googleLink=document.createElement('a');
+    googleLink.className='google';
+    googleLink.href='https://accounts.zenventora.in/login?product=emenu&returnTo='+encodeURIComponent('https://emenu.zenventora.in')+'&oauth=google';
+    googleLink.textContent='Continue with Google';
+    googleHost.appendChild(googleLink);
   }
-  void setupGoogleSignup();
+
   form.addEventListener('submit',async function(e){
     e.preventDefault();if(!form.reportValidity())return;
     const name=document.getElementById('name').value.trim(),phone=document.getElementById('phone').value.trim(),email=document.getElementById('email').value.trim().toLowerCase(),password=document.getElementById('password').value;
